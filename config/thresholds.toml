@@ -1,0 +1,249 @@
+# RAG thresholds: CEA (Technical Standards for Grid) Regulations 2010 voltage bands
+# [V], IEGC 2023 frequency band [S], utility practice [U]. Code reads these; never hard-code a band.
+
+[frequency]
+iegc_low_hz = 49.90
+iegc_high_hz = 50.05
+amber_low_hz = 49.80
+amber_high_hz = 50.20
+critical_low_hz = 49.20
+critical_high_hz = 50.30
+
+# Voltage: green = nominal ±3%; amber = inside the CEA band; red = outside it.
+[voltage.kv765]
+nominal = 765
+min = 728
+max = 800
+[voltage.kv400]
+nominal = 400
+min = 380
+max = 420
+[voltage.kv220]
+nominal = 220
+min = 198
+max = 245
+[voltage.kv132]
+nominal = 132
+min = 122
+max = 145
+[voltage.kv33]
+nominal = 33
+min = 30.03   # -9%
+max = 34.98   # +6%
+[voltage.kv11]
+nominal = 11
+min = 10.01
+max = 11.66
+[voltage.lt230]
+nominal = 0.230
+min = 0.216                  # statutory ±6 % (CEA Supply Code): outside = amber
+max = 0.244
+red_min = 0.207              # beyond ±10 %: red (equipment-damaging excursion). Real CEEW UP LT data: median 245 V,
+red_max = 0.253              # 54 % of readings above 244 V, so ±6 % alone flags chronic over-voltage as an emergency
+green_pct = 3.0
+
+[loading_pct]
+amber = 80
+red = 100
+
+[transformer]
+top_oil_amber_c = 85
+top_oil_red_c = 100
+winding_amber_c = 100
+winding_red_c = 110
+c2h2_red_ppm = 35
+
+[tower]
+tilt_amber_deg = 0.5
+tilt_red_deg = 1.5
+
+[comms]
+stale_missed_intervals = 9   # x alert_rules STALE interval_s (10 s) = 90 s: devices report every 5-25 s under load; SCADA comm-loss alarms allow >= 1 min
+
+[cyber_risk]
+amber = 40
+red = 70
+
+[rollup]
+# A node is red if any critical-tier child is red or > red_pct of its reporting devices are red;
+# amber if any child is amber or > amber_pct of devices are amber.
+red_pct = 5.0
+amber_pct = 5.0
+# data-quality signals stay in the alert queue but do not colour the hierarchy (a frozen reading is not a grid fault;
+# SITE alerts are derived from the device alerts already counted)
+exclude_rules = ["FLATLINE", "SITE"]
+
+[voltage_match]
+# a device is judged against an AC voltage band only if its nominal is within this share of the band's nominal
+# (±800 kV / ±500 kV HVDC stations have no AC band: not evaluated rather than red)
+max_rel_diff = 0.02
+
+[event_memory]
+# M34/M35 alert rules
+recurrence_p7d = 0.35        # REC-1
+precedent_escalation_p = 0.6 # PRE-1 red at or above
+p_natural_max = 0.15         # CP-2: below this a trip is "unlikely natural"
+cp_window_min = 15           # shared with CP-1
+# CP-1 counts only trusted security detections (not shadow-mode models; priority at or above cp1_min_priority) and
+# only physical alerts that can be caused by an attack (not data-quality or consumer power-quality signals)
+cp1_min_priority = "P3"
+cp1_physical_exclude = ["FLATLINE", "STALE", "LT-VOLT", "SITE"]
+campaign_match_p = 0.7       # CAMP-1
+campaign_min_steps = 3
+
+[cyber_alert]
+# Sentinel scoring and escalation. Priority = weighted score of these inputs (0-1 each) mapped to P1..P4.
+w_confidence = 0.30
+w_technique_impact = 0.20
+w_killchain_stage = 0.15
+w_asset_criticality = 0.15
+w_exposure_kev = 0.10
+w_downstream_essential = 0.10
+p1_min = 0.75
+p2_min = 0.55
+p3_min = 0.35
+ack_p1_min = 5
+ack_p2_min = 15
+ack_p3_min = 240
+p1_page_nldc_after_min = 15
+story_window_min = 60
+storm_cap_per_scope_per_min = 50
+watchdog_silent_area_min = 5
+novelty_min = 0.8
+# novelty must persist: an unknown attack is sustained, a single odd flow is noise (1 Nov: 66 of 105 live novelty
+# alerts on normal traffic were one-off blips just over 0.8). Fires on the novelty_min_hits-th hit within the window.
+novelty_min_hits = 3
+novelty_window_s = 300
+# A model below its plan gate runs in shadow mode: its detections are recorded at P4, never notify and never open
+# CERT-In stories, until the model passes (registry gate_pass). Rules remain the primary detector meanwhile.
+ml_shadow_unless_gate = true
+
+[incidents]
+# CERT-In Directions 28 Apr 2022 (ii): report within 6 h of noticing. CEA 2021 Art 12(c),(d): sabotage on a
+# critical/protected system within 24 h of occurrence. Warnings are emitted at T-60 and T-15 minutes.
+certin_report_h = 6
+sabotage_report_h = 24
+warn_minutes = [60, 15]
+evidence_retain_days_after_close = 90   # CEA Art 12(e)
+clock_tick_s = 30
+# One attack across many devices is one incident: a reportable story joins an open, not yet reported incident of the
+# same attack (same title, class and CERT-In category) in the same control area noticed within this window.
+story_correlation_window_s = 86400
+
+[maintenance]
+# Predictive work orders (M33 / M12 / M13) and REC-1 (uses [event_memory].recurrence_p7d).
+m33_p_fail_30d = 0.5
+rul_days_max = 90
+health_index_min = 50        # M12 health index, 0-100 scale
+dt_failure_p = 0.5           # M13 distribution-transformer failure probability (tau)
+predictive_due_days = 7      # predictive work order due date after proposal
+est_speed_kmh = 40           # straight-line ETA (also used by assets team-to-contact) when GraphHopper is down (labelled "estimated")
+graphhopper_url = "http://127.0.0.1:8989"
+sla_hours = { critical = 4, high = 24, medium = 72, low = 168 }
+
+[compliance]
+# 07 §6: NTP drift warn 500 ms, critical 2 s; servers traceable to NPL/NIC (CERT-In Directions (i)).
+ntp_servers = ["time.nplindia.org", "samay1.nic.in", "samay2.nic.in"]
+ntp_warn_ms = 500
+ntp_crit_ms = 2000
+ntp_sample_interval_s = 300
+log_retention_min_days = 180
+log_storage_region = "IN"
+log_source_active_h = 1
+patch_sla_days = 30          # CEA Art 14(b): critical/high closed within one month
+feed_max_age_h = 24          # MON-06 threat-intel freshness
+evaluation_interval_s = 3600
+pass_pct = 95                # % controls: pass at or above, partial at or above partial_pct, else fail (design choice)
+partial_pct = 60
+lab_test_classes = ["rtu", "ied", "dt_meter", "feeder_meter_agg", "water_rtu"]   # MoP 08-Jun-2021 Table-A
+drill_max_age_days = 365     # CEA Art 10(g)
+score_green = 85             # area/overall score RAG
+score_amber = 60
+
+[cyber]
+# Cyber service (WP-S7). SLA: KEV-listed or critical CVE on a criticality >= 4 asset -> 30 days (CEA Cyber
+# Security Regulations 2021 Art 14(b)); other bands are utility practice [U]. Days count from the device's first_seen.
+sla_kev_or_critical_on_crit_days = 30
+sla_crit_min = 4
+critical_cvss_min = 9.0
+sla_days = { critical = 30, high = 90, medium = 180, low = 365 }
+sla_due_soon_days = 7
+# Device posture hygiene score = 100 - sum(penalties), clamped to [0, 100] (formula documented in karna_cyber.domain).
+posture_green_min = 80
+posture_amber_min = 60
+[cyber.posture_penalty]
+default_creds = 20
+insecure_protocol_each = 8
+insecure_protocol_cap = 16
+extra_port_each = 5
+extra_port_cap = 15
+unsigned_firmware = 15
+eol = 15
+internet_exposed = 15
+vendor_remote_access = 10
+no_logging = 5
+ntp_none = 5
+ntp_local = 2
+[cyber.protocol_ports]
+# Baseline listening ports per protocol a device declares; any other open port is "beyond the baseline".
+https = [443]
+http = [80]
+hl7 = [2575]
+dicom = [104]
+c37118 = [4712, 4713]
+modbus = [502]
+mqtt = [1883, 8883]
+snmp = [161]
+netconf = [830]
+ssl_vpn = [443]
+onvif = [80, 554]
+rtsp = [554]
+s7comm = [102]
+dnp3 = [20000]
+ipsec = [500, 4500]
+opcua = [4840]
+vnc = [5900]
+iec61850_mms = [102]
+iec61850_goose = []
+iccp = [102]
+ssh = [22]
+iec104 = [2404]
+dlms = [4059]
+rdp = [3389]
+nbiot = [5683]
+can = []
+
+[ingest]
+# Device telemetry security and batching (clock skew ±30 s and nonce TTL 120 s are in karna_security.telemetry)
+quarantine_failures = 5        # counted rejects (bad_sig, stale_ts, replay_nonce, seq, topic_mismatch, schema, no_key) ...
+quarantine_window_s = 60       # ... inside this window quarantine the device
+flush_rows = 5000              # store append batch: every 250 ms or 5k rows
+flush_interval_ms = 250
+state_coalesce_s = 5           # tel.state.<device>: at most one per device per 5 s
+sec_event_cap_per_min = 10     # sec.event.<reason> per device per minute (rest counted)
+
+[decoy]
+touch_event_sla_s = 5          # every decoy touch -> decoy.touch.* within 5 s
+[cyber.vendor_weights]
+# Vendor scorecard (0-100) = sum(weight x share of the vendor's in-scope devices with the property)
+#   - prior_reference_country x share from a prior-reference country (MoP order 2 Jul 2020), clamped to [0, 100].
+trusted_source = 25
+lab_certificate = 15
+iec62443_certified = 15
+firmware_signed = 15
+sbom_available = 10
+hbom_available = 10
+not_eol = 10
+prior_reference_country = 20
+[cyber.exposure]
+# Comms edge kinds from fleet__topology_edge walked (undirected) from INTERNET; electrical/supply are not comms.
+edge_kinds = ["exposure", "remote_access", "network", "control"]
+max_hops = 3
+crown_jewel_classes = ["ems_scada", "historian", "ami_hes", "iccc_server", "pmu", "water_plc", "transport_scada"]
+
+[geo]
+# India bounding box used to reject points in the wrong order or outside the country (GeoJSON [lon, lat]).
+lon_min = 67.0
+lon_max = 98.5
+lat_min = 5.5
+lat_max = 37.5

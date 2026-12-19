@@ -1,0 +1,38 @@
+# Which Karna fleet evidence shows that an ATT&CK for ICS data source is collected (monitoring-coverage matrix,
+# MON-04). A data source counts as collected in a scope when at least one device matching its rule exists there.
+# Rules are evaluated over fleet__device columns only (no invented sensors).
+host_classes: &host [hmi, ems_scada, historian, jump_host, iccc_server, cloud_workload, ami_hes, vendor_vpn]
+sources:
+  "Network Traffic":       {rule: live, note: "live devices are tapped by ingest/sentinel (sec.flow)"}
+  "Firmware":              {rule: firmware_hash, note: "firmware sha256 recorded and checked against the ledger"}
+  "Asset":                 {rule: inventory, note: "fleet asset inventory"}
+  "Operational Databases": {rule: logging, classes: [historian, ems_scada], note: "historian / EMS logging"}
+  "Process":               {rule: logging, classes: *host}
+  "Command":               {rule: logging, classes: *host}
+  "File":                  {rule: logging, classes: *host}
+  "Module":                {rule: logging, classes: *host}
+  "Script":                {rule: logging, classes: *host}
+  "Scheduled Job":         {rule: logging, classes: *host}
+  "Service":               {rule: logging, classes: *host}
+  "Windows Registry":      {rule: logging, classes: [hmi, ems_scada, historian, jump_host]}
+  "Drive":                 {rule: logging, classes: *host}
+  "Network Share":         {rule: logging, classes: *host}
+  "Logon Session":         {rule: logging, classes: null, note: "any logging-capable device forwards auth logs"}
+  "User Account":          {rule: logging, classes: null}
+  "Application Log":       {rule: logging, classes: null}
+
+# Data components whose name does not start with their data source's name (ATT&CK v18 ICS).
+component_source:
+  DC0021: Process               # OS API Execution
+  DC0078: Network Traffic       # Network Traffic Flow
+  DC0082: Network Traffic       # Network Connection Creation
+  DC0085: Network Traffic       # Network Traffic Content
+  DC0107: Operational Databases # Process History/Live Data
+  DC0108: Operational Databases # Device Alarm
+  DC0109: Operational Databases # Process/Event Alarm
+  DC0110: Asset                 # Asset Inventory
+  DC0111: Asset                 # Software
+  DC0002: User Account          # User Account Authentication
+  DC0067: Logon Session
+  DC0088: Logon Session
+  DC0038: Application Log

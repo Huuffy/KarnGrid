@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>ICS/OT News - SecurityWeek</title>
+	<atom:link href="https://www.securityweek.com/category/ics-ot/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.securityweek.com/category/ics-ot/</link>
+	<description>Cybersecurity News, Insights &#38; Analysis</description>
+	<lastBuildDate>Wed, 28 Oct 2026 17:02:40 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.4</generator>
+
+<image>
+	<url>https://www.securityweek.com/wp-content/uploads/2023/01/cropped-SecurityWeek-Icon-32x32.jpeg</url>
+	<title>ICS/OT News - SecurityWeek</title>
+	<link>https://www.securityweek.com/category/ics-ot/</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Long-Hidden Flaws Patched in EPICS Research Facility Control Software</title>
+		<link>https://www.securityweek.com/long-hidden-flaws-patched-in-epics-research-facility-control-software/</link>
+		
+		<dc:creator><![CDATA[Eduard Kovacs]]></dc:creator>
+		<pubDate>Wed, 28 Oct 2026 10:48:00 +0000</pubDate>
+				<category><![CDATA[ICS/OT]]></category>
+		<category><![CDATA[Vulnerabilities]]></category>
+		<category><![CDATA[EPICS]]></category>
+		<category><![CDATA[Featured]]></category>
+		<category><![CDATA[ICS]]></category>
+		<category><![CDATA[vulnerability]]></category>
+		<guid isPermaLink="false">https://www.securityweek.com/?p=50361</guid>
+
+					<description><![CDATA[<p>Four EPICS Base flaws found by an autonomous system could let attackers crash processes at particle accelerators and fusion labs.</p>
+<p>The post <a href="https://www.securityweek.com/long-hidden-flaws-patched-in-epics-research-facility-control-software/">Long-Hidden Flaws Patched in EPICS Research Facility Control Software</a> appeared first on <a href="https://www.securityweek.com">SecurityWeek</a>.</p>
+]]></description>
+		
+		
+		
+			</item>
+<item>
+		<title>Maritime Coalition Launches Free Vulnerability Database for Ship and Port Systems</title>
+		<link>https://www.securityweek.com/maritime-coalition-launches-free-vulnerability-database-for-ship-and-port-systems/</link>
+		
+		<dc:creator><![CDATA[Eduard Kovacs]]></dc:creator>
+		<pubDate>Tue, 27 Oct 2026 07:14:27 +0000</pubDate>
+				<category><![CDATA[ICS/OT]]></category>
+		<category><![CDATA[Vulnerabilities]]></category>
+		<category><![CDATA[Blue Initiative]]></category>
+		<category><![CDATA[Featured]]></category>
+		<category><![CDATA[ICS]]></category>
+		<category><![CDATA[OT]]></category>
+		<category><![CDATA[port]]></category>
+		<category><![CDATA[ship]]></category>
+		<category><![CDATA[vulnerability]]></category>
+		<category><![CDATA[vulnerability index]]></category>
+		<guid isPermaLink="false">https://www.securityweek.com/?p=50310</guid>
+
+					<description><![CDATA[<p>Blue Initiative indexes nearly 30,000 IT and OT vulnerabilities relevant to ships and ports, 37 of them in maritime-specific products.</p>
+<p>The post <a href="https://www.securityweek.com/maritime-coalition-launches-free-vulnerability-database-for-ship-and-port-systems/">Maritime Coalition Launches Free Vulnerability Database for Ship and Port Systems</a> appeared first on <a href="https://www.securityweek.com">SecurityWeek</a>.</p>
+]]></description>
+		
+		
+		
+			</item>
+<item>
+		<title>Industrial Vendors Check Products for PHP2Shell Vulnerabilities</title>
+		<link>https://www.securityweek.com/industrial-vendors-check-products-for-php2shell-vulnerabilities/</link>
+		
+		<dc:creator><![CDATA[Eduard Kovacs]]></dc:creator>
+		<pubDate>Mon, 26 Oct 2026 14:52:14 +0000</pubDate>
+				<category><![CDATA[ICS/OT]]></category>
+		<category><![CDATA[ICS]]></category>
+		<category><![CDATA[OT]]></category>
+		<category><![CDATA[PHP2Shell]]></category>
+		<guid isPermaLink="false">https://www.securityweek.com/?p=50303</guid>
+
+					<description><![CDATA[<p>Siemens, Schneider Electric, ABB and others have confirmed that some of their products are affected by the PHP2Shell vulnerabilities.</p>
+<p>The post <a href="https://www.securityweek.com/industrial-vendors-check-products-for-php2shell-vulnerabilities/">Industrial Vendors Check Products for PHP2Shell Vulnerabilities</a> appeared first on <a href="https://www.securityweek.com">SecurityWeek</a>.</p>
+]]></description>
+		
+		
+		
+			</item>
+<item>
+		<title>Indurex Raises $8 Million to Expand Industrial Cybersecurity Platform</title>
+		<link>https://www.securityweek.com/indurex-raises-8-million-to-expand-industrial-cybersecurity-platform/</link>
+		
+		<dc:creator><![CDATA[Mike Lennon]]></dc:creator>
+		<pubDate>Thu, 22 Oct 2026 13:00:00 +0000</pubDate>
+				<category><![CDATA[Cybersecurity Funding]]></category>
+		<category><![CDATA[ICS/OT]]></category>
+		<category><![CDATA[ICS]]></category>
+		<category><![CDATA[OT]]></category>
+		<guid isPermaLink="false">https://www.securityweek.com/?p=50241</guid>
+
+					<description><![CDATA[<p>The Amsterdam-based company plans to use the funding for research and development and commercial expansion in Europe and the Middle East.</p>
+<p>The post <a href="https://www.securityweek.com/indurex-raises-8-million-to-expand-industrial-cybersecurity-platform/">Indurex Raises $8 Million to Expand Industrial Cybersecurity Platform</a> appeared first on <a href="https://www.securityweek.com">SecurityWeek</a>.</p>
+]]></description>
+		
+		
+		
+			</item>
+<item>
+		<title>Accenture, Dragos, SANS Launch $10M Initiative to Defend Small US Utilities</title>
+		<link>https://www.securityweek.com/accenture-dragos-sans-launch-10m-initiative-to-defend-small-us-utilities/</link>
+		
+		<dc:creator><![CDATA[Eduard Kovacs]]></dc:creator>
+		<pubDate>Wed, 21 Oct 2026 04:22:11 +0000</pubDate>
+				<category><![CDATA[ICS/OT]]></category>
+		<category><![CDATA[Accenture]]></category>
+		<category><![CDATA[Dragos]]></category>
+		<category><![CDATA[ICS]]></category>
+		<category><![CDATA[OT]]></category>
+		<category><![CDATA[SANS]]></category>
+		<guid isPermaLink="false">https://www.securityweek.com/?p=50171</guid>
+
+					<description><![CDATA[<p>The first phase will cover up to 500 utilities, which will get free security tools, equipment, deployment help and training.</p>
+<p>The post <a href="https://www.securityweek.com/accenture-dragos-sans-launch-10m-initiative-to-defend-small-us-utilities/">Accenture, Dragos, SANS Launch $10M Initiative to Defend Small US Utilities</a> appeared first on <a href="https://www.securityweek.com">SecurityWeek</a>.</p>
+]]></description>
+		
+		
+		
+			</item>
+<item>
+		<title>Siemens Software Center Vulnerability Exploited in ClickFix Malware Attacks</title>
+		<link>https://www.securityweek.com/siemens-software-center-vulnerability-exploited-in-clickfix-malware-attacks/</link>
+		
+		<dc:creator><![CDATA[Eduard Kovacs]]></dc:creator>
+		<pubDate>Mon, 19 Oct 2026 18:15:39 +0000</pubDate>
+				<category><![CDATA[ICS/OT]]></category>
+		<category><![CDATA[Malware & Threats]]></category>
+		<category><![CDATA[Vulnerabilities]]></category>
+		<category><![CDATA[DLL hijacking]]></category>
+		<category><![CDATA[exploited]]></category>
+		<category><![CDATA[Featured]]></category>
+		<category><![CDATA[malware]]></category>
+		<category><![CDATA[Siemens]]></category>
+		<category><![CDATA[vulnerability]]></category>
+		<guid isPermaLink="false">https://www.securityweek.com/?p=50131</guid>
+
+					<description><![CDATA[<p>Attackers paired a genuine, signed copy of Siemens Software Center with malicious DLLs to infect Windows PCs via ClickFix lures.</p>
+<p>The post <a href="https://www.securityweek.com/siemens-software-center-vulnerability-exploited-in-clickfix-malware-attacks/">Siemens Software Center Vulnerability Exploited in ClickFix Malware Attacks</a> appeared first on <a href="https://www.securityweek.com">SecurityWeek</a>.</p>
+]]></description>
+		
+		
+		
+			</item>
+	</channel>
+</rss>

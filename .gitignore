@@ -1,0 +1,64 @@
+# ---- secrets, runtime state, local stores (keys, sessions, audit, pids, logs) ----
+store/
+.env
+.env.*
+!frontend/.env.development
+*.pem
+*.key
+# ---- data lake (rebuilt by tools/data; data/seed is tracked) ----
+data/raw/
+data/interim/
+data/processed/
+data/sim/
+# ---- native infrastructure binaries, scan targets, caches ----
+infra/
+targets/
+ledger/lib/
+ledger/out/
+ledger/cache/
+ledger/broadcast/
+# ---- trained model files (rebuilt with `python -m karna_ml train`); registry kept ----
+ml/artefacts/*
+!ml/artefacts/registry.json
+ml/logs/
+# ---- tests ----
+tests/
+**/tests/
+e2e/
+ml/tests/
+tools/tests/
+**/*.test.ts
+**/*.test.tsx
+**/__tests__/
+frontend/jest.setup.ts
+frontend/playwright.config.*
+# ---- docs and reference material ----
+docs/
+frontend/G2_REPORT.md
+ledger/G1_REPORT.md
+*.pdf
+dashboard.jpeg
+# ---- Python ----
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+reports/
+# ---- Node / Expo ----
+node_modules/
+frontend/dist/
+frontend/.expo/
+frontend/web-build/
+frontend/test-results/
+frontend/playwright-report/
+*.log
+# ---- OS / editors ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+ledger/test/
+.qdrant-initialized

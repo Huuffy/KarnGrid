@@ -1,0 +1,16 @@
+[project]
+name = "karna-cyber"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["karna-common", "karna-contracts", "uvicorn[standard]>=0.32", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/karna_cyber"]
+
+[tool.uv.sources]
+karna-common = { workspace = true }
+karna-contracts = { workspace = true }

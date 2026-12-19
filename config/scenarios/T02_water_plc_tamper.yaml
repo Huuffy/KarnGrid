@@ -1,0 +1,24 @@
+# T2 Water SCADA: PLC process tampering in Kerala (domain: SCADA water distribution).
+# Replays real labelled HAI 23.05 and BATADAL attack rows (false data / setpoint tampering) on live water PLCs and
+# RTUs; one RTU then goes silent. Ground truth: sim.truth.T2.
+id: T2
+title: "Water: PLC setpoint tampering in Kerala"
+attacks: [A-WATER-FDI]
+seed: 202
+time_scale: 1.0
+duration_s: 360
+story: HAI-style false data drives a pumping PLC while BATADAL-style tank attacks hit RTUs; an RTU drops off; the operator isolates the PLC at L3 so pumps hold their last safe setpoints.
+targets:
+  plcs: {select: {class: water_plc, sldc_code: KL}, pick: 3}
+  rtus: {select: {class: water_rtu, sldc_code: KA}, pick: 2}
+steps:
+  - {id: recon, at_s: 0, action: replay_flows, target: plcs, dataset: ml/iot_wustl/wustl_iiot_2021, label: recon_scan, count: 15, rate_per_s: 1, techniques: [T0846]}
+  - {id: tamper, at_s: 20, action: replay_flows, target: plcs, dataset: ml/m21_water_process/hai_2305, label: attack, count: 240, rate_per_s: 2, techniques: [T0836, T0832]}
+  - {id: tank, at_s: 150, action: replay_flows, target: rtus, dataset: ml/m8_batadal/batadal, label: attack, count: 30, rate_per_s: 1, techniques: [T0832]}
+  - {id: offline, at_s: 200, action: effect, target: rtus, kind: silence, duration_s: 180, canonical_class: tamper_fdi, techniques: [T0826]}
+expected_detections:
+  sentinel:
+    - {step: tamper, canonical_class: tamper_fdi, within_s: 60, min_priority: P3}
+    - {step: tank, canonical_class: tamper_fdi, within_s: 60, min_priority: P3}
+  alerts:
+    - {step: offline, rule: STALE, within_s: 180}

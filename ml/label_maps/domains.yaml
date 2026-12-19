@@ -1,0 +1,168 @@
+# Canonical label maps for the four core-domain ML training sets (ITS, water, AMI, municipal).
+# Produced/consumed by tools/data/process/domains/*.py. Keys under `map` are the raw labels
+# exactly as they appear in the source (after trimming whitespace); values are the canonical
+# `label`. `family` maps each canonical label onto the shared M3 canonical taxonomy
+# (botnet / dos_ddos / recon / injection / mitm_spoof / brute_force / backdoor_c2 / ransomware /
+# defacement / phishing / malware / anomaly / normal) so cross-dataset dashboards can roll up.
+version: 1
+tasks:
+  m19_v2x_misbehaviour:            # data/processed/ml/m19_v2x_misbehaviour/veremi_ext
+    model: M19
+    label_raw: "VeReMi attack type code of the SENDER vehicle (traceJSON-...-A<code>-...)"
+    map:
+      "0": normal
+      "8": random_speed_offset
+      "17": data_replay_sybil
+    veremi_codes:   # full VeReMi Extension code book (only 0, 8, 17 present in the fetched subsets)
+      0: Genuine
+      1: ConstPos
+      2: ConstPosOffset
+      3: RandomPos
+      4: RandomPosOffset
+      5: ConstSpeed
+      6: ConstSpeedOffset
+      7: RandomSpeed
+      8: RandomSpeedOffset
+      9: EventualStop
+      10: Disruptive
+      11: DataReplay
+      12: DelayedMessages
+      13: DoS
+      14: DoSRandom
+      15: DoSDisruptive
+      16: GridSybil
+      17: DataReplaySybil
+      18: DoSRandomSybil
+      19: DoSDisruptiveSybil
+    family: {normal: normal, random_speed_offset: mitm_spoof, data_replay_sybil: mitm_spoof}
+
+  m7_can_ids:                      # data/processed/ml/m7_can_ids/car_hacking (CICIoV2024-harmonised columns)
+    model: M7
+    label_raw: "Car-Hacking flag (R=normal, T=injected) + capture file"
+    map:
+      normal_run_data|R: normal
+      DoS_dataset|R: normal
+      Fuzzy_dataset|R: normal
+      gear_dataset|R: normal
+      RPM_dataset|R: normal
+      DoS_dataset|T: dos
+      Fuzzy_dataset|T: fuzzy
+      gear_dataset|T: spoofing_gear
+      RPM_dataset|T: spoofing_rpm
+    ciciov_equivalent:   # label / category / specific_class columns as in CICIoV2024 decimal_*.csv
+      normal: [BENIGN, BENIGN, BENIGN]
+      dos: [ATTACK, DoS, DoS]
+      fuzzy: [ATTACK, FUZZY, FUZZY]        # no CICIoV equivalent class; kept distinct
+      spoofing_gear: [ATTACK, SPOOFING, GAS]   # CICIoV has GAS/RPM/SPEED/STEERING_WHEEL; gear kept as GEAR
+      spoofing_rpm: [ATTACK, SPOOFING, RPM]
+    family: {normal: normal, dos: dos_ddos, fuzzy: injection, spoofing_gear: mitm_spoof, spoofing_rpm: mitm_spoof}
+
+  m21_water_process:               # ml/m21_water_process/{hai_2305,wadi,swat}
+    model: M21
+    map:
+      hai|0: normal
+      hai|1: attack
+      wadi|1: normal
+      wadi|-1: attack
+      swat|Normal: normal
+      swat|Attack: attack
+      swat|A ttack: attack
+    family: {normal: normal, attack: anomaly}
+
+  m8_batadal:                      # ml/m8_batadal/batadal
+    model: M8
+    map:
+      "0": normal
+      "1": attack
+      "-999": unlabelled      # dataset04: attacks only partially labelled; -999 = not labelled (mostly normal)
+      "": unlabelled          # test dataset ships without ATT_FLAG
+    family: {normal: normal, attack: anomaly, unlabelled: normal}
+
+  m22_leak:                        # ml/m22_leak/battledim
+    model: M22
+    label_raw: "number of active leaks at the timestamp (BattLeDIM ground truth, leak flow > 0)"
+    map: {"0": no_leak, ">=1": leak}
+    family: {no_leak: normal, leak: anomaly}
+
+  m18_theft:                       # ml/m18_theft/lcl_synthetic  (synthetic=true rows)
+    model: M18
+    map:
+      none: normal
+      min_reduction: theft
+      weekly_pct: theft
+      progressive: theft
+      cut_off: theft
+      peak_reduction: theft
+      peak_shift: theft
+      swap: theft
+    family: {normal: normal, theft: mitm_spoof}
+
+  m24_dlms_session:                # ml/m24_dlms_session/dlms_pcaps
+    model: M24
+    label_raw: "AARQ mechanism id (0 none, 1 LLS, 2 HLS, 3 MD5, 4 SHA1, 5 GMAC, 6 SHA256, 7 ECDSA)"
+    map:
+      "0": none
+      "1": lls
+      "2": hls
+      "3": hls_md5
+      "4": hls_sha1
+      "5": hls_gmac
+      "6": hls_sha256
+      "7": hls_ecdsa
+      "": no_aarq
+    risk: {none: high, lls: high, hls: medium, hls_md5: medium, hls_sha1: medium, hls_gmac: low, hls_sha256: low, hls_ecdsa: low, no_aarq: unknown}
+    family: {none: normal, lls: normal, hls: normal, hls_gmac: normal, no_aarq: normal}
+
+  m25_http:                        # ml/m25_http/{csic2010,cicids2017_web,web_payloads}
+    model: M25
+    map:
+      csic2010|Normal: normal
+      csic2010|Anomalous: anomalous_web
+      "cicids2017_web|Benign": normal
+      "cicids2017_web|Web Attack - Brute Force": brute_force
+      "cicids2017_web|Web Attack - XSS": xss
+      "cicids2017_web|Web Attack - Sql Injection": sqli
+      web_payloads|sqli: sqli
+      web_payloads|xss: xss
+      web_payloads|csrf: csrf
+      web_payloads|ssrf: ssrf
+      web_payloads|cmdinj: command_injection
+    family: {normal: normal, anomalous_web: injection, brute_force: brute_force, xss: injection,
+             sqli: injection, csrf: injection, ssrf: injection, command_injection: injection}
+
+  m26_ddos:                        # ml/m26_ddos/cicddos2019
+    model: M26
+    map:
+      Benign: normal
+      Syn: syn_flood
+      UDP: udp_flood
+      UDP-lag: udp_lag
+      UDPLag: udp_lag
+      WebDDoS: web_ddos
+      TFTP: reflection_tftp
+      Portmap: reflection_portmap
+      NetBIOS: reflection_netbios
+      DrDoS_NetBIOS: reflection_netbios
+      LDAP: reflection_ldap
+      DrDoS_LDAP: reflection_ldap
+      MSSQL: reflection_mssql
+      DrDoS_MSSQL: reflection_mssql
+      DrDoS_DNS: reflection_dns
+      DrDoS_NTP: reflection_ntp
+      DrDoS_SNMP: reflection_snmp
+      DrDoS_UDP: udp_flood
+    family_default: dos_ddos
+    family: {normal: normal}
+
+  m27_url:                         # ml/m27_url/urls_unified
+    model: M27
+    map:
+      phiusiil|0: phishing      # PhiUSIIL: label 1 = legitimate, 0 = phishing
+      phiusiil|1: benign
+      malicious_urls|benign: benign
+      malicious_urls|phishing: phishing
+      malicious_urls|defacement: defacement
+      malicious_urls|malware: malware
+      phishtank|verified: phishing
+      openphish|feed: phishing
+    family: {benign: normal, phishing: phishing, defacement: defacement, malware: malware}

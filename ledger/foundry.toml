@@ -1,0 +1,13 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+evm_version = "cancun"        # genesis has no pragueTime, so no Prague opcodes
+optimizer = true
+optimizer_runs = 200
+offline = false
+
+[fmt]
+line_length = 120

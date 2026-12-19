@@ -1,0 +1,138 @@
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://cert-portal.siemens.com/productcert/rss/advisories.atom</id>
+  <title>Siemens ProductCERT Security Advisories</title>
+  <updated>2026-10-30T00:00:00+00:00</updated>
+  <author>
+    <name>Siemens ProductCERT</name>
+    <email>productcert@siemens.com</email>
+  </author>
+  <link href="https://cert-portal.siemens.com/productcert/rss/advisories.atom" rel="self"/>
+  <generator>Siemens ProductCERT</generator>
+  <subtitle>Siemens Security Advisories</subtitle>
+  <entry>
+    <id>https://cert-portal.siemens.com/productcert/html/ssa-566435.html</id>
+    <title>SSA-566435 V1.4 (Last Update: 2026-10-30): PHP2Shell Vulnerabilities in Siemens Software Products</title>
+    <updated>2026-10-30T00:00:00+00:00</updated>
+    <link href="https://cert-portal.siemens.com/productcert/html/ssa-566435.html" rel="alternate"/>
+    <summary>&lt;p&gt;On October 21, 2026, the PHP project and security researchers
+disclosed two critical, unauthenticated remote code execution
+vulnerabilities in the core PHP language runtime known as &#8220;php2shell&#8221;
+(tracked as CVE-2026-109618 and CVE-2026-109619). This advisory covers
+the status of impact of various Siemens software products.&lt;/p&gt;
+</summary>
+  </entry>
+<entry>
+    <id>https://cert-portal.siemens.com/productcert/html/ssa-045512.html</id>
+    <title>SSA-045512 V1.0: Node2Shell Vulnerabilities in Siemens Products</title>
+    <updated>2026-10-30T00:00:00+00:00</updated>
+    <link href="https://cert-portal.siemens.com/productcert/html/ssa-045512.html" rel="alternate"/>
+    <summary>&lt;p&gt;On October 21, 2026, the Node.js project released security updates
+addressing a critical vulnerability in the Brotli decoder bundled with
+Node.js, commonly referred to as &#8220;Node2Shell&#8221; (tracked as
+CVE-2026-111497). The vulnerability is an out-of-bounds write that could
+allow a remote attacker to cause memory corruption and potentially
+execute arbitrary code. This advisory covers the status of impact of
+various Siemens software products.&lt;/p&gt;
+</summary>
+  </entry>
+<entry>
+    <id>https://cert-portal.siemens.com/productcert/html/ssa-898633.html</id>
+    <title>SSA-898633 V1.0: Node2Shell Vulnerability in Palo Alto Networks PAN-OS on RUGGEDCOM APE1808 Devices</title>
+    <updated>2026-10-30T00:00:00+00:00</updated>
+    <link href="https://cert-portal.siemens.com/productcert/html/ssa-898633.html" rel="alternate"/>
+    <summary>&lt;p&gt;Palo Alto Networks has published [1] information on a vulnerability
+in PAN-OS related to the Node2Shell vulnerability. This advisory lists
+the related Siemens Industrial products affected by this
+vulnerability.&lt;/p&gt;
+&lt;p&gt;Customers are advised to consult and implement the workarounds
+provided in Palo Alto Networks&#8217; upstream security notifications.&lt;/p&gt;
+&lt;p&gt;[1] &lt;a href="https://security.paloaltonetworks.com/CVE-2026-111497"
+class="uri"&gt;https://security.paloaltonetworks.com/CVE-2026-111497&lt;/a&gt;&lt;/p&gt;
+</summary>
+  </entry>
+<entry>
+    <id>https://cert-portal.siemens.com/productcert/html/ssa-443410.html</id>
+    <title>SSA-443410 V1.0: Node2Shell Vulnerability in Industrial Edge Management Applications</title>
+    <updated>2026-10-30T00:00:00+00:00</updated>
+    <link href="https://cert-portal.siemens.com/productcert/html/ssa-443410.html" rel="alternate"/>
+    <summary>&lt;p&gt;Siemens is currently assessing the impact of Node2Shell
+(CVE-2026-111497) on Industrial Edge. Please check your Industrial Edge
+Management (IEM) setup:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;No Management Applications installed: No action is required.
+Although the affected Brotli library is included in the IEM software
+stack, the affected functionality is not used or exposed. The same
+applies to IEDK.&lt;/li&gt;
+&lt;li&gt;Management Applications installed: Follow the specific mitigations
+until a fix is available.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For Siemens-managed services, Industrial Edge Hub and Industrial Edge
+Management Cloud, appropriate Firewall/WAF protection has already been
+implemented.&lt;/p&gt;
+&lt;p&gt;Siemens is preparing further fixes and recommends specific
+mitigations for products where fixes are not or not yet available.&lt;/p&gt;
+</summary>
+  </entry>
+<entry>
+    <id>https://cert-portal.siemens.com/productcert/html/ssa-166980.html</id>
+    <title>SSA-166980 V1.2 (Last Update: 2026-10-29): PHP2Shell Vulnerabilities in Siemens Products</title>
+    <updated>2026-10-29T00:00:00+00:00</updated>
+    <link href="https://cert-portal.siemens.com/productcert/html/ssa-166980.html" rel="alternate"/>
+    <summary>&lt;p&gt;On October 21, 2026, the PHP project and security researchers
+disclosed two critical, unauthenticated remote code execution
+vulnerabilities in the core PHP language runtime known as &#8220;php2shell&#8221;
+(tracked as CVE-2026-109618 and CVE-2026-109619). This advisory covers
+the status of impact of various Siemens software products.&lt;/p&gt;
+&lt;p&gt;As a general security measure, Siemens strongly recommends to protect
+network access to devices with appropriate mechanisms. In order to
+operate the devices in a protected IT environment, Siemens recommends to
+configure the environment according to Siemens&#8217; operational guidelines,
+and to follow the recommendations in the product manuals.&lt;/p&gt;
+&lt;p&gt;Siemens is actively monitoring the situation and assessing the
+implications of these vulnerabilities on our portfolio. Because this
+evaluation is ongoing, our findings are subject to change as new
+technical details and vendor updates emerge. We will publish updated
+findings, guidance, and remediation recommendations as soon as they
+become available.&lt;/p&gt;
+</summary>
+  </entry>
+<entry>
+    <id>https://cert-portal.siemens.com/productcert/html/ssa-566512.html</id>
+    <title>SSA-566512 V1.1 (Last Update: 2026-10-28): PHP2Shell Vulnerabilities in Palo Alto Networks PAN-OS on RUGGEDCOM APE1808 Devices</title>
+    <updated>2026-10-28T00:00:00+00:00</updated>
+    <link href="https://cert-portal.siemens.com/productcert/html/ssa-566512.html" rel="alternate"/>
+    <summary>&lt;p&gt;Palo Alto Networks has published [1] information on vulnerabilities
+in PAN-OS related to PHP2Shell vulnerabilities. This advisory lists the
+related Siemens Industrial products affected by these
+vulnerabilities.&lt;/p&gt;
+&lt;p&gt;Customers are advised to consult and implement the workarounds
+provided in Palo Alto Networks&#8217; upstream security notifications.&lt;/p&gt;
+&lt;p&gt;[1] &lt;a href="https://security.paloaltonetworks.com/CVE-2026-109618"
+class="uri"&gt;https://security.paloaltonetworks.com/CVE-2026-109618&lt;/a&gt;&lt;/p&gt;
+</summary>
+  </entry>
+<entry>
+    <id>https://cert-portal.siemens.com/productcert/html/ssa-566435.html</id>
+    <title>SSA-566435 V1.3 (Last Update: 2026-10-28): PHP2Shell Vulnerabilities in Siemens Software Products</title>
+    <updated>2026-10-28T00:00:00+00:00</updated>
+    <link href="https://cert-portal.siemens.com/productcert/html/ssa-566435.html" rel="alternate"/>
+    <summary>&lt;p&gt;On October 21, 2026, the PHP project and security researchers
+disclosed two critical, unauthenticated remote code execution
+vulnerabilities in the core PHP language runtime known as &#8220;php2shell&#8221;
+(tracked as CVE-2026-109618 and CVE-2026-109619). This advisory covers
+the status of impact of various Siemens software products.&lt;/p&gt;
+</summary>
+  </entry>
+<entry>
+    <id>https://cert-portal.siemens.com/productcert/html/ssa-566435.html</id>
+    <title>SSA-566435 V1.2 (Last Update: 2026-10-27): PHP2Shell Vulnerabilities in Siemens Software Products</title>
+    <updated>2026-10-27T00:00:00+00:00</updated>
+    <link href="https://cert-portal.siemens.com/productcert/html/ssa-566435.html" rel="alternate"/>
+    <summary>&lt;p&gt;On October 21, 2026, the PHP project and security researchers
+disclosed two critical, unauthenticated remote code execution
+vulnerabilities in the core PHP language runtime known as &#8220;php2shell&#8221;
+(tracked as CVE-2026-109618 and CVE-2026-109619). This advisory covers
+the status of impact of various Siemens software products.&lt;/p&gt;
+</summary>
+  </entry>
+</feed>

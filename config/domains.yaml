@@ -1,0 +1,120 @@
+# Target domains. Every device class and every cyber surface maps to exactly one target, so every screen can filter
+# by target (default All). Grid is the platform underneath; "essential" covers hospital/telecom sites fed by the grid.
+targets:
+  grid:  {label: "Power grid", hue: "#7FA2FF"}
+  its:   {label: "Intelligent Traffic Systems", hue: "#3CC7B4"}
+  water: {label: "SCADA water distribution", hue: "#45B3F0"}
+  ami:   {label: "Smart Grid AMI", hue: "#E7C46A"}
+  muni:  {label: "Municipal cloud portals", hue: "#C08AF2"}
+device_class:
+  rtu: grid
+  ied: grid
+  pmu: grid
+  transformer_monitor: grid
+  tower_iot: grid
+  ems_scada: grid
+  historian: grid
+  hmi: grid
+  jump_host: grid
+  vendor_vpn: grid
+  transport_scada: its
+  cctv_nvr: its
+  streetlight_ccms: its
+  iccc_server: its
+  water_plc: water
+  water_rtu: water
+  dt_meter: ami
+  feeder_meter_agg: ami
+  ami_hes: ami
+  cloud_workload: muni
+  iomt_gateway: grid
+  telecom_controller: grid
+surface:
+  iec104: grid
+  dnp3: grid
+  pmu: grid
+  host: grid
+  5g: grid
+  iomt: grid
+  can: its
+  v2x: its
+  iot: its
+  water: water
+  dlms: ami
+  http: muni
+  ddos: muni
+  url: muni
+  cloud: muni
+site_sector:
+  its: its
+  water: water
+  muni: muni
+# Map connection links (services/assets links.py). Every segment is a fleet topology edge between real coordinates.
+links:
+  control_hubs: [ems_scada, iccc_server, ami_hes]      # a control-link endpoint: SLDC SCADA, city ICCC, AMI head-end
+  supply_sector:                                       # grid__essential_sites.sector -> the group its supply line is drawn in
+    transport: its
+    water: water
+    cloud: muni
+    health: essential
+    emergency: essential
+    telecom: essential
+  extra_groups:
+    essential: {label: "Hospitals, emergency and telecom", hue: "#E9E4D4"}
+  # Many devices at one place reporting to one hub are drawn as one line per cell: coordinate decimals of the cell
+  # (2 = about 1 km, 1 = about 11 km). AMI has ~120k meters, so its lines are grouped per ~11 km.
+  dedupe_decimals: {default: 2, ami: 1}
+  layers:
+    - key: grid_lines
+      group: grid
+      label: "Grid: substation to substation"
+      default_on: true
+      explain: "Transmission and sub-transmission lines between substations (OSM). A cut here can reroute or lose supply."
+    - key: supply
+      groups: [its, water, muni, essential]
+      label: "Grid feeds {group}"
+      default_on: true
+      default_off_groups: [essential]     # 64k hospital/emergency/telecom lines
+      explain: "The substation that feeds each site. If that substation trips, the site runs on backup or stops."
+    - key: control
+      groups: [grid, its, water, ami, muni]
+      label: "{group}: site to control centre"
+      default_on: true
+      default_off_groups: [grid, ami]     # 23k / 123k lines: dense stars that hide the rest; one tap shows them
+      explain: "How each site's controller reports to and is commanded from its control centre (SLDC SCADA, city ICCC, AMI head-end)."
+    - key: remote_access
+      group: grid
+      label: "Vendor remote access"
+      default_on: false
+      explain: "Vendor VPN paths into field devices: the route most real attacks used (Ukraine 2015, Aliquippa 2023)."
+
+# Display labels for sites that OpenStreetMap leaves unnamed (95% of traffic signals, most water towers, half the
+# substations): "<kind label>, <nearest real OSM place>" (tools/data/_naming.py). A real OSM name always wins.
+site_labels:
+  traffic_signal: "Traffic signal"
+  cctv: "CCTV camera"
+  speed_camera: "Speed camera"
+  bus_station: "Bus station"
+  bus_depot: "Bus depot"
+  metro_station: "Metro station"
+  rail_station: "Railway station"
+  airport: "Airport"
+  airstrip: "Airstrip"
+  water_tower: "Water tower"
+  storage_tank: "Water storage tank"
+  covered_reservoir: "Covered reservoir"
+  water_treatment: "Water treatment plant"
+  wastewater_treatment: "Wastewater treatment plant"
+  pumping_station: "Pumping station"
+  government_office: "Government office"
+  townhall: "Town hall"
+  hospital: "Hospital"
+  police: "Police station"
+  fire_station: "Fire station"
+  data_centre: "Data centre"
+  exchange: "Telephone exchange"
+  mast: "Telecom mast"
+  tower: "Telecom tower"
+  substation: "Substation"
+naming:
+  max_place_km: 25          # beyond this the label uses the state instead of a place

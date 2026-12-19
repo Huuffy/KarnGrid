@@ -1,0 +1,202 @@
+# Sentinel detection rules. Changing these requires cyberalert:admin + step-up (audited).
+# Rule types:
+#   event     : sec.event.<kind> occurrences (count within window_s) on one device
+#   flow      : field conditions on a sec.flow feature dict (ops: eq, ne, in, not_in, gt, gte, lt, lte, contains)
+#   ioc       : flow destination (dst_ip / host / url) found in the IOC set (Feodo, URLhaus India, intel.ioc.new)
+#   decoy     : any decoy.touch.* (honeypots / honeytokens) — nothing legitimate ever touches a decoy
+#   beacon    : near-periodic connections from one device to one destination (C2 beaconing)
+# Techniques use current ATT&CK IDs; revoked IDs are resolved through cyber__attack_ics_revoked_map at load.
+rules:
+  - id: SR-IEC104-UNAUTH-CMD
+    type: flow
+    surfaces: [iec104]
+    where: {asdu_type: {in: [C_SC_NA_1, C_DC_NA_1, C_SE_NA_1, C_SE_NB_1, C_RP_NA_1, C_SC_TA_1]}, src_is_master: {eq: false}}
+    canonical_class: injection_command
+    techniques: [T0855, T0831]
+    confidence: 0.9
+    title: "IEC-104 control command from a host that is not the SCADA master"
+  - id: SR-DNP3-RESTART
+    type: flow
+    surfaces: [dnp3]
+    where: {function_code: {in: [13, 14, 18, 21]}, src_is_master: {eq: false}}
+    canonical_class: injection_command
+    techniques: [T0816, T0855]
+    confidence: 0.85
+    title: "DNP3 restart/stop function code from an unknown master"
+  - id: SR-MODBUS-WRITE
+    type: flow
+    surfaces: [water, iot]
+    where: {modbus_function: {in: [5, 6, 15, 16]}, src_is_master: {eq: false}}
+    canonical_class: injection_command
+    techniques: [T0836, T0855]
+    confidence: 0.8
+    title: "Modbus write to a PLC from an unexpected host"
+  - id: SR-MQTT-ACL
+    type: event
+    kinds: [mqtt_acl_violation]
+    count: 3
+    window_s: 60
+    canonical_class: protocol_abuse
+    techniques: [T0885]
+    confidence: 0.75
+    title: "MQTT topic/ACL violations"
+  - id: SR-HMAC-REJECT
+    type: event
+    kinds: [hmac_reject, replay_nonce, stale_ts, seq]
+    count: 5
+    window_s: 60
+    canonical_class: mitm_spoof
+    techniques: [T0830, T0856]
+    confidence: 0.8
+    title: "Repeated telemetry signature/replay failures (spoofing or tampering)"
+  - id: SR-QUARANTINE
+    type: event
+    kinds: [quarantine]
+    count: 1
+    window_s: 60
+    canonical_class: mitm_spoof
+    techniques: [T0830]
+    confidence: 0.7
+    title: "Device quarantined by ingest"
+  - id: SR-DEFAULT-CREDS
+    type: event
+    kinds: [default_creds_login, auth_fail]
+    count: 10
+    window_s: 120
+    canonical_class: brute_force
+    techniques: [T0812, T0859]
+    confidence: 0.8
+    title: "Default-credential / brute-force login attempts"
+  - id: SR-FW-MISMATCH
+    type: event
+    kinds: [firmware_mismatch, firmware_unsigned]
+    count: 1
+    window_s: 60
+    canonical_class: tamper_fdi
+    techniques: [T0839, T0857]
+    confidence: 0.9
+    title: "Firmware hash does not match the ledger record"
+  - id: SR-DLMS-DISCONNECT-BURST
+    type: flow
+    surfaces: [dlms]
+    where: {disconnect_commands_per_min: {gte: 50}}
+    canonical_class: injection_command
+    techniques: [T0831, T0855]
+    confidence: 0.85
+    title: "Burst of DLMS remote-disconnect commands"
+  - id: SR-IOC-EGRESS
+    type: ioc
+    surfaces: [iot, iomt, 5g, http, cloud, host, url, iec104, dnp3]
+    canonical_class: malware_backdoor_c2
+    techniques: [T0869, T0884]
+    confidence: 0.85
+    title: "Egress to a known malicious host (Feodo / URLhaus India / intel)"
+  - id: SR-BEACON
+    type: beacon
+    surfaces: [iot, iomt, host, cloud, 5g]
+    min_events: 8
+    max_cv: 0.1
+    canonical_class: malware_backdoor_c2
+    techniques: [T0869]
+    confidence: 0.7
+    title: "Periodic beaconing to one destination (possible C2)"
+  - id: SR-DECOY
+    type: decoy
+    canonical_class: recon_scan
+    techniques: [T0846, T0888]
+    confidence: 0.95
+    title: "A decoy or honeytoken was touched"
+  # CAN, web and DDoS rules below test the real protocol fields the replayed datasets carry. Measured on those
+  # datasets (attack rows detected / normal rows flagged): CAN DoS 100% / 0%, CAN unknown ID 98% / 0%,
+  # web injection 20% / 0.3%, UDP reflection 29% / 0.2%. The rest stays with ML (shadow until its gate passes).
+  - id: SR-CAN-DOS
+    type: flow
+    surfaces: [can]
+    where: {can_id: {eq: 0}}
+    canonical_class: dos_ddos
+    techniques: [T0814]
+    confidence: 0.9
+    title: "CAN bus flooded with highest-priority ID 0x000 (bus denial of service)"
+  - id: SR-CAN-UNKNOWN-ID
+    type: flow
+    surfaces: [can]
+    # allowlist = the 38 arbitration IDs seen in the vehicle's normal traffic (Car-Hacking dataset, label normal)
+    where: {can_id: {not_in: [0, 2, 160, 161, 261, 304, 305, 320, 339, 399, 497, 608, 672, 688, 704, 790, 809, 848, 880, 1072, 1087, 1088, 1201, 1264, 1349, 1440, 1442, 1520, 1544, 1680, 1697, 1706, 1819, 1999, 2009, 2010, 2014, 2024, 2025]}}
+    canonical_class: injection_command
+    techniques: [T0855]
+    confidence: 0.8
+    title: "CAN frame with an arbitration ID outside the vehicle's allowlist (fuzzing/injection)"
+  - id: SR-WEB-INJECT-URL
+    type: flow
+    surfaces: [http]
+    where: {url: {regex: '(%27|--|%3c|%3e|%22|select|union|script|alert\(|\.\./|%2e%2e|exec|drop|%00|/etc/|cmd=|;)'}}
+    canonical_class: injection_command
+    techniques: [T0819]
+    confidence: 0.7
+    title: "Injection pattern (SQLi/XSS/traversal) in a municipal portal URL"
+  - id: SR-WEB-INJECT-BODY
+    type: flow
+    surfaces: [http]
+    where: {content: {regex: '(%27|--|%3c|%3e|%22|select|union|script|alert\(|\.\./|%2e%2e|exec|drop|%00|/etc/|cmd=)'}}
+    canonical_class: injection_command
+    techniques: [T0819]
+    confidence: 0.7
+    title: "Injection pattern (SQLi/XSS/traversal) in a municipal portal request body"
+  - id: SR-UDP-REFLECTION
+    type: flow
+    surfaces: [ddos]
+    where: {protocol: {eq: 17}, flow_packets_s: {gte: 30000}}
+    canonical_class: dos_ddos
+    techniques: [T0814]
+    confidence: 0.75
+    title: "UDP reflection/amplification flood against a portal (>= 30k packets/s)"
+  # Water process (HAI 23.05, real testbed): a valve that does not follow its command = manipulated control or
+  # spoofed feedback. Measured on HAI: 8.1% of attack rows / 0.05% of normal rows (all four rules together).
+  - id: SR-WATER-VALVE-LCV
+    type: flow
+    surfaces: [water]
+    where: {"absdiff(p1_lcv01d,p1_lcv01z)": {gt: 10}}
+    canonical_class: tamper_fdi
+    techniques: [T0836, T0832]
+    confidence: 0.75
+    title: "Level valve not following its command (commanded vs measured > 10%)"
+  - id: SR-WATER-VALVE-PCV
+    type: flow
+    surfaces: [water]
+    where: {"absdiff(p1_pcv02d,p1_pcv02z)": {gt: 0.6}}
+    canonical_class: tamper_fdi
+    techniques: [T0836, T0832]
+    confidence: 0.7
+    title: "Pressure valve not following its command (commanded vs measured > 0.6%)"
+  - id: SR-WATER-VALVE-PCV1
+    type: flow
+    surfaces: [water]
+    where: {"absdiff(p1_pcv01d,p1_pcv01z)": {gt: 4}}
+    canonical_class: tamper_fdi
+    techniques: [T0836, T0832]
+    confidence: 0.75
+    title: "Pressure valve PCV01 not following its command (> 4%)"
+  - id: SR-WATER-VALVE-FCV
+    type: flow
+    surfaces: [water]
+    where: {"absdiff(p1_fcv03d,p1_fcv03z)": {gt: 2.5}}
+    canonical_class: tamper_fdi
+    techniques: [T0836, T0832]
+    confidence: 0.7
+    title: "Flow valve FCV03 not following its command (> 2.5%)"
+  - id: SR-CAN-INJECT
+    type: flow
+    surfaces: [can]
+    where: {can_id_known: {eq: false}}
+    canonical_class: injection_command
+    techniques: [T0855]
+    confidence: 0.75
+    title: "CAN frame with an ID outside the vehicle allowlist"
+  - id: SR-WEB-ATTACK
+    type: flow
+    surfaces: [http]
+    where: {waf_rule_hits: {gte: 1}}
+    canonical_class: injection_command
+    techniques: [T1190]
+    confidence: 0.7
+    title: "Web attack signature (SQLi/XSS/RCE/upload) on a municipal portal"

@@ -1,0 +1,27 @@
+# OWASP ASVS 5.0 self-assessment of Karna itself (S17): requirement -> implementation -> test id. A requirement is
+# "verified" only when every listed test function exists in the repository (checked at request time);
+# unlisted requirements are shown as "not assessed" (never as passing).
+V6.2.1:  {impl: "NIST-style password policy (length >= 15 for admins, >= 8 users)", tests: ["libs/security/tests/test_security.py::test_password_policy_nist"]}
+V6.2.4:  {impl: "breached/common password check in policy", tests: ["libs/security/tests/test_security.py::test_password_policy_nist"]}
+V6.3.1:  {impl: "uniform failures, throttling, soft lockout", tests: ["services/identity/tests/test_identity.py::test_uniform_failures_and_throttle", "services/identity/tests/test_identity.py::test_soft_lockout"]}
+V6.3.3:  {impl: "TOTP MFA for privileged accounts", tests: ["services/identity/tests/test_identity.py::test_mfa_flow_and_replay"]}
+V6.5.5:  {impl: "TOTP single use (replay guard)", tests: ["libs/security/tests/test_security.py::test_totp_replay_guard"]}
+V7.2.1:  {impl: "every service re-verifies EdDSA tokens against identity JWKS", tests: ["libs/common/tests/test_common.py::test_require_paths"]}
+V7.2.4:  {impl: "refresh rotation with reuse detection", tests: ["services/identity/tests/test_identity.py::test_refresh_rotation_and_reuse_detection_native"]}
+V7.4.1:  {impl: "logout revokes session and refresh family", tests: ["services/identity/tests/test_identity.py::test_logout_revokes"]}
+V7.5.1:  {impl: "RFC 9470 step-up for sensitive actions", tests: ["services/identity/tests/test_identity.py::test_step_up_password_and_totp", "services/incidents/tests/test_incidents.py::test_submit_needs_step_up"]}
+V8.2.1:  {impl: "require() on every route, deny by default", tests: ["libs/common/tests/test_common.py::test_route_coverage_catches_unguarded", "services/compliance/tests/test_compliance.py::test_guarded"]}
+V8.2.2:  {impl: "scoped LakeReader; out-of-scope objects return 404", tests: ["libs/common/tests/test_common.py::test_scope_predicates", "services/incidents/tests/test_incidents.py::test_scope_404_and_listing", "services/maintenance/tests/test_maintenance.py::test_field_ownership_flow_and_windows"]}
+V8.3.1:  {impl: "authorisation enforced server-side in each service", tests: ["libs/common/tests/test_common.py::test_principal_visibility"]}
+V9.1.1:  {impl: "EdDSA-signed JWT verification", tests: ["libs/security/tests/test_security.py::test_issue_verify_roundtrip"]}
+V9.1.2:  {impl: "algorithm allow-list (EdDSA only)", tests: ["libs/security/tests/test_security.py::test_jwt_negatives"]}
+V9.2.1:  {impl: "exp/nbf enforced", tests: ["libs/security/tests/test_security.py::test_jwt_negatives"]}
+V11.3.2: {impl: "AES-256-GCM field encryption", tests: ["libs/security/tests/test_security.py::test_field_crypto"]}
+V11.4.2: {impl: "Argon2id password hashing", tests: ["libs/security/tests/test_security.py::test_argon2id_roundtrip_and_params"]}
+V13.3.1: {impl: "signing-key rotation with overlap", tests: ["libs/security/tests/test_security.py::test_key_rotation_keeps_old_key_verifiable"]}
+V16.3.1: {impl: "auth events written to the hash-chained audit log", tests: ["services/identity/tests/test_identity.py::test_jwks_and_audit_chain"]}
+V16.4.2: {impl: "append-only audit log (triggers) + hash chain + ledger anchors", tests: ["libs/common/tests/test_common.py::test_audit_chain_append_only", "libs/security/tests/test_security.py::test_chain_detects_any_rewrite"]}
+V2.4.1:  {impl: "rate limiter on auth endpoints", tests: ["libs/common/tests/test_common.py::test_rate_limiter"]}
+V3.3.1:  {impl: "Secure/HttpOnly/SameSite refresh cookies", tests: ["services/identity/tests/test_identity.py::test_login_web_sets_secure_cookies_and_me"]}
+V5.2.1:  {impl: "evidence/photo upload size limits", tests: ["services/compliance/tests/test_compliance.py::test_attestation_upload_and_manual_control"]}
+V5.3.2:  {impl: "uploads stored by sha256, never by user filename", tests: ["services/incidents/tests/test_incidents.py::test_evidence_custody_and_merkle"]}

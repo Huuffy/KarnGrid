@@ -1,0 +1,45 @@
+# Rules Karna reports and keeps records under, and how each is met in the app (shown on the CERT-In page).
+# Wording states what each instrument requires; Karna claims no mandate beyond its text. Synthetic contacts only.
+title: "Rules we report under"
+note: "Karna drafts reports and keeps the evidence; a person files them. Nothing is sent automatically."
+obligations:
+  - id: CERTIN-6H
+    rule: "Report a cyber incident within 6 hours of noticing it"
+    source: "CERT-In Directions No. 20(3)/2022-CERT-In, 28 April 2022 (IT Act 2000, section 70B(6)); Annexure I lists the 20 reportable types"
+    how: "Every reportable attack opens an incident with a 6-hour clock from the time it was noticed. The incident suggests its Annexure I category; the report form is filled from Karna's data and completed by the reporting officer."
+    where: "Command (CERT-In clock rail) and this page, Reports tab"
+  - id: CERTIN-POC
+    rule: "Name a Point of Contact for CERT-In"
+    source: "CERT-In Directions, 28 April 2022"
+    how: "The Point of Contact is a stored contact; every report carries it. If none is set, the form says so instead of inventing one."
+    where: "Reports tab, Reporter and point of contact"
+  - id: CERTIN-LOGS
+    rule: "Keep ICT system logs for a rolling 180 days, within India, and provide them when CERT-In asks"
+    source: "CERT-In Directions, 28 April 2022"
+    how: "Security events, network flows and the audit log are kept for 180 days on local storage. The compliance check MON-02 verifies the retention setting."
+    where: "Assurance; config/policy.toml retention"
+  - id: CERTIN-NTP
+    rule: "Synchronise system clocks with the NTP servers of NIC or NPL"
+    source: "CERT-In Directions, 28 April 2022"
+    how: "Clock drift is sampled and checked (compliance MON-03), so incident times in reports can be trusted."
+    where: "Compliance evidence"
+  - id: CEA-POWER
+    rule: "Power-sector cyber security: a CISO, a Cyber Crisis Management Plan, incident reporting to CERT-In and CSIRT-Power, supply-chain testing"
+    source: "Central Electricity Authority, Guidelines on Cyber Security in Power Sector, 2021"
+    how: "Reports copy CSIRT-Power; the crisis plan versions, drills and contacts are kept with the incidents; device records carry vendor origin and lab certificates."
+    where: "Reports tab; Assets and exposure (origin, certificates)"
+  - id: NCIIPC
+    rule: "Protect critical information infrastructure and work with NCIIPC"
+    source: "IT Act 2000, sections 70 and 70A"
+    how: "Critical and protected systems are flagged on the incident; the report states whether the affected system is critical to the mission."
+    where: "Reports tab, Affected system"
+  - id: DPDP-BREACH
+    rule: "Tell the Data Protection Board and the affected people about a personal data breach"
+    source: "Digital Personal Data Protection Act 2023, section 8(6), and its Rules"
+    how: "A data breach or data leak incident (categories 11 and 12) on a municipal portal or metering system is marked as needing a DPDP notification. Personal data is minimised and never written to the ledger."
+    where: "Reports tab, Incident"
+  - id: MOP-ORIGIN
+    rule: "Equipment from prior-reference countries needs government permission, and imported equipment is tested in certified labs"
+    source: "Ministry of Power order, 2 July 2020"
+    how: "Every device record carries its country of origin, a prior-reference-country flag and its lab certificate, so exposure can be filtered and reported."
+    where: "Assets and exposure, filter Prior-reference country"

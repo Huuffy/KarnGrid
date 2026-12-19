@@ -1,0 +1,183 @@
+# Data-usage registry: EVERY processed dataset must have >= 1 real consumer.
+# Enforced by tools/data/check_data_usage.py (gate DV-8): lake datasets with no entry, entries with no consumers,
+# and consumers that are not defined in `consumers:` all fail the build.
+#
+# Consumer id prefixes:
+#   svc:<service>   model:<Mxx>   screen:<Sxx>   scenario:<Dx|Cx|Tx>   sim:<pack>   wp:<WP>   test:<suite>
+# Provenance: real | historical | replayed | synthetic
+
+consumers:
+  svc: [identity, assets, ingest, alerts, incidents, maintenance, cyber, risk_ml, compliance, realtime, ledger,
+        connectors, devsecops, intel, decoy, store, simulator, sentinel]
+  model: [M1, M2, M3, M3b, M3c, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20,
+          M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M35, M36]   # M10, M20, M23 train on simulator-generated data (see 05_ml.md)
+  screen: [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S31,
+           S22, S23, S24, S25, S26, S27, S28, S29, S30]
+  scenario: [D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, C1, C2, C3, C4, C5, C6, T1, T2, T3, T4]
+  sim: [grid_fleet, national_replay, its_pack, water_pack, ami_pack, muni_pack, ids_replay, decoy, attacker_sim]
+  wp: [I1, L1, D1, D2, D3, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16,
+       C-ITS, C-WAT, C-AMI, C-MUN, C-ICCC, F1, F2, F3, F4, F5, F6]
+  test: [data, ml, scenario, security, authz, cyber-alert]
+
+datasets:
+  # ---------------------------------------------------------------- reference / geography / grid assets
+  ref/nldc:            {prov: real, use: "root of scope tree", consumers: [svc:identity, svc:assets, screen:S2, wp:D1]}
+  ref/rldc:            {prov: real, use: "5 regional scopes, region walls, RLS-equivalent scope filter", consumers: [svc:identity, svc:assets, screen:S3, wp:D1, svc:compliance]}
+  ref/sldc:            {prov: real, use: "37 state control areas: state scope, S4, essential-site/state joins", consumers: [svc:identity, svc:assets, screen:S4, wp:D1, svc:incidents, svc:maintenance, svc:compliance]}
+  ref/discom:          {prov: real, use: "72 DISCOMs: owner inference targets, AMI pack operators, crew org units", consumers: [svc:assets, sim:ami_pack, wp:D2, wp:D3]}
+  ref/sldc_discom:     {prov: real, use: "state→DISCOM mapping for owner rule and crew placement", consumers: [svc:assets, wp:D2, wp:D3]}
+  ref/powergrid_region: {prov: real, use: "PGCIL owner units (RTAMC) for transmission crews", consumers: [svc:maintenance, wp:D3]}
+  ref/hierarchy_node:  {prov: real, use: "breadcrumb/rollup tree for every wall and RAG rollup", consumers: [svc:assets, svc:compliance, screen:S2, screen:S3, screen:S4]}
+  geo/state_boundaries: {prov: real, use: "SoI boundary layers (3 simplifications) + point-in-polygon scoping", consumers: [svc:assets, screen:S2, screen:S3, screen:S4, wp:F2, screen:S27]}
+  grid/substations:    {prov: real, use: "17,125 substations (voltage/owner inferred): map, hierarchy, fleet anchor, attack-path nodes", consumers: [svc:assets, sim:grid_fleet, model:M17, screen:S2, screen:S5, screen:S9, wp:D2, sim:attacker_sim, model:M31, model:M32, screen:S28, scenario:D10, svc:incidents]}
+  grid/lines:          {prov: real, use: "electrical dependency graph, blast radius, line layer", consumers: [svc:assets, svc:risk_ml, screen:S2, screen:S9, screen:S14, wp:D2, sim:attacker_sim, model:M31, scenario:D12, screen:S5]}
+  grid/towers_ge400kv: {prov: real, use: "tower tile layer; ~2k towers get tower-IoT sensors", consumers: [svc:assets, sim:grid_fleet, screen:S2]}
+  grid/plants:         {prov: real, use: "generation layer; generation loss in blast radius; pandapower diversion buses", consumers: [svc:assets, svc:risk_ml, screen:S2, screen:S15, scenario:D12]}
+  grid/essential_sites: {prov: real, use: "86k hospitals/water/transport/telecom/emergency/DC sites with feeding substation + backup_hours; cross-domain impact; domain site placement", consumers: [svc:assets, svc:risk_ml, sim:water_pack, sim:its_pack, screen:S14, screen:S26, scenario:C5, scenario:D2, model:M32, screen:S28, scenario:D12]}
+  grid/places:         {prov: real, use: "crew bases and DISCOM/STU office placement; search", consumers: [svc:assets, svc:maintenance, wp:D3, screen:S18, svc:incidents]}
+
+  # ---------------------------------------------------------------- real grid operations
+  ops/frequency_10s:   {prov: real, use: "national pulse replay (10 s, last 12 months); RAG vs IEGC band; AMI grid-aware interlock input", consumers: [sim:national_replay, svc:realtime, svc:assets, screen:S2, screen:S24, scenario:C3, svc:connectors]}
+  ops/frequency_15min: {prov: real, use: "frequency charts; M15/M11 features", consumers: [screen:S2, screen:S15, model:M11, model:M15, svc:connectors]}
+  ops/frequency_daily: {prov: real, use: "39 NLDC daily stats 2022→: history KPIs (FVI, % in band, excursions)", consumers: [svc:assets, screen:S2, screen:S15, svc:compliance, model:M34, svc:connectors]}
+  ops/pmu_freq_1s:     {prov: real, use: "ROCOF/anomaly model; PMU device replay at 1 s", consumers: [model:M11, sim:grid_fleet, scenario:D5, model:M30, scenario:D11]}
+  ops/nldc_scada_1min: {prov: real, use: "national mix/demand/inertia replay; load-forecast training", consumers: [sim:national_replay, model:M15, screen:S2]}
+  ops/nldc_hourly_2024_2025: {prov: real, use: "load-forecast training/backtest for 2024–25", consumers: [model:M15, screen:S15]}
+  ops/psp_15min:       {prov: real, use: "15-min national frequency/demand/mix last 12 months; region charts", consumers: [sim:national_replay, screen:S2, screen:S3, model:M15, scenario:D12, screen:S15, model:M34, svc:connectors]}
+  ops/posoco_daily_long: {prov: real, use: "2013→2026 state/region energy: state demand split for fleet load anchoring; trends", consumers: [sim:grid_fleet, model:M15, screen:S3, screen:S4]}
+  ops/posoco_daily_wide: {prov: real, use: "wide daily table for forecasting features", consumers: [model:M15]}
+  ops/grid_events:     {prov: historical, use: "real GD/GI events (tripped elements, MW lost): history panel, incident replay templates, natural-fault side of D5", consumers: [svc:incidents, screen:S3, screen:S7, scenario:D5, scenario:D2, model:M4, model:M33, screen:S2, screen:S13, model:M34, screen:S8, screen:S29, svc:connectors]}
+  weather/hourly:      {prov: real, use: "load-forecast features; transformer thermal model; heatwave scenario", consumers: [model:M15, model:M12, sim:grid_fleet, model:M33, scenario:D12, screen:S4, screen:S15, model:M34, svc:connectors]}
+
+  # ---------------------------------------------------------------- meters / AMI
+  meters/smart_meter_3min:  {prov: real, use: "CEEW UP LT V/I/f/kWh replay for simulated smart meters", consumers: [sim:ami_pack, screen:S24]}
+  meters/smart_meter_15min: {prov: real, use: "M18 features; AMI load-profile tiles", consumers: [model:M18, screen:S24]}
+  meters/smart_meter_outages: {prov: real, use: "real outage runs → outage KPI and read-gap realism", consumers: [sim:ami_pack, screen:S24]}
+  ami/london_lcl_halfhourly: {prov: real, use: "theft-pattern base (M18) and consumer load shapes", consumers: [model:M18, sim:ami_pack]}
+  ami/london_lcl_households: {prov: real, use: "household → ACORN tariff/segment for synthetic consumer mix", consumers: [sim:ami_pack]}
+  ami/london_lcl_acorn:      {prov: real, use: "ACORN socio-economic profiles → consumer-segment load templates in the AMI pack", consumers: [sim:ami_pack]}
+  ami/msedcl_rfp_sla:        {prov: real, use: "real AMISP SLA thresholds → S24 SLA tiles and alert rules", consumers: [screen:S24, svc:alerts, wp:C-AMI]}
+  ami/msedcl_rfp_performance: {prov: real, use: "performance/penalty schedule → S24 penalty exposure tile", consumers: [screen:S24, wp:C-AMI]}
+  ami/dlms_sessions:         {prov: real, use: "DLMS auth mechanism mix (none/LLS/HLS/GMAC) → security-mix KPI; M24 features", consumers: [model:M24, screen:S24, model:M36, svc:sentinel]}
+  ami/dlms_apdus:            {prov: real, use: "APDU templates for generating DLMS attack traffic (downgrade, disconnect bursts)", consumers: [sim:ami_pack, model:M24, scenario:C3, model:M36, svc:sentinel]}
+  ami/vut_extended_load_profile: {prov: real, use: "3-phase V/I/P/Q template for DT/feeder meter telemetry", consumers: [sim:ami_pack]}
+
+  # ---------------------------------------------------------------- core domains
+  its/veremi_ext:              {prov: replayed, use: "V2X/bus-GPS message stream incl. FDI/replay/Sybil", consumers: [sim:its_pack, model:M19, scenario:C1]}
+  its/veremi_ext_ground_truth: {prov: replayed, use: "ground truth for M19 eval and scenario scoring", consumers: [model:M19, test:scenario]}
+  its/delhi_otd_gtfs/agency:   {prov: real, use: "bus operator metadata (DTC/cluster)", consumers: [sim:its_pack, screen:S22]}
+  its/delhi_otd_gtfs/calendar: {prov: real, use: "service calendar for bus schedule simulation", consumers: [sim:its_pack]}
+  its/delhi_otd_gtfs/routes:   {prov: real, use: "3,507 real Delhi bus routes", consumers: [sim:its_pack, screen:S22]}
+  its/delhi_otd_gtfs/stops:    {prov: real, use: "11,205 stops → bus map, off-route GPS detection geometry", consumers: [sim:its_pack, screen:S22, model:M19]}
+  its/delhi_otd_gtfs/trips:    {prov: real, use: "132k trips → bus fleet schedule", consumers: [sim:its_pack]}
+  its/delhi_otd_gtfs/stop_times: {prov: real, use: "scheduled times → on-time % KPI, PIS ETA fallback, schedule-deviation feature", consumers: [sim:its_pack, screen:S22, model:M19]}
+  its/anpr_indian_plates:      {prov: real, use: "real plate images as ANPR evidence objects: image hashing, evidence-tamper demo (ITS-8), challan pipeline", consumers: [sim:its_pack, scenario:C6, svc:ledger, screen:S22]}
+  its/traffic_prediction:      {prov: real, use: "hourly junction counts → congestion forecast M29 and S22 congestion tile (demo)", consumers: [model:M29, screen:S22]}
+  its/traffic_violations:      {prov: synthetic, use: "e-challan mock records (some future dates; treated as mock) → challan pipeline + cancellation-rate KPI", consumers: [sim:its_pack, screen:S22]}
+  water/battledim_scada:       {prov: real, use: "5-min network SCADA template (pressures, flows, tank) for the water pack; M22 inputs", consumers: [sim:water_pack, model:M22, screen:S23]}
+  water/battledim_leaks:       {prov: real, use: "leak ground truth series for M22 eval", consumers: [model:M22, test:ml]}
+  water/battledim_leak_events: {prov: real, use: "33 real leak events → leak replay events in the water pack", consumers: [sim:water_pack, screen:S23]}
+  water/quality_habitations:   {prov: real, use: "550k habitations with fluoride/arsenic/iron/salinity/nitrate → S23 quality context layer, population-at-risk weighting in impact", consumers: [screen:S23, svc:risk_ml]}
+  water/quality_cpcb_nwmp:     {prov: real, use: "CPCB source-water baselines → plausible dosing/quality bounds per state for WAT-1 detection", consumers: [svc:alerts, sim:water_pack, screen:S23]}
+  water/smartmeter_zenodo:     {prov: real, use: "AMR consumer-meter shape → water consumer demand + NRW computation", consumers: [sim:water_pack]}
+  water/smartmeter_zenodo_15min: {prov: real, use: "15-min demand for DMA balance/NRW KPI", consumers: [sim:water_pack, screen:S23]}
+  muni/cloudtrail_flaws:       {prov: historical, use: "1.23M real AWS attacker/user events → M28 training + municipal cloud replay", consumers: [model:M28, sim:muni_pack, scenario:C4, screen:S25, model:M36, svc:sentinel]}
+  muni/cloudtrail_invictus:    {prov: historical, use: "attack-simulation CloudTrail → M28 held-out test", consumers: [model:M28, test:ml, model:M36, svc:sentinel]}
+  muni/urls_unified:           {prov: real, use: "phishing/defacement/malware URLs with India flag → lookalike & defacement panels, intel matching", consumers: [svc:intel, screen:S25, scenario:C6, model:M36, svc:sentinel]}
+
+  # ---------------------------------------------------------------- ML training sets
+  ml/grid_events:                        {prov: historical, use: "M34 features: parsed elements, asset links (substations/lines), weak cause labels, weather/frequency/PSP context, leakage-free history; precedents and recurrence watch", consumers: [model:M34, svc:risk_ml, screen:S7, svc:intel]}
+  ml/ics_iec104/iec104_cic_15s:          {prov: replayed, use: "M1 primary training/eval; replay pool for RTU taps", consumers: [model:M1, sim:ids_replay, scenario:D2, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/ics_iec104/iec104_apdu_15s:         {prov: replayed, use: "M1 APDU-feature variant (protocol-aware)", consumers: [model:M1, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/ics_iec104/iec104_cic_alt_timeouts: {prov: replayed, use: "M1 flow-timeout ablation (30–180 s) in model card", consumers: [model:M1, test:ml, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/ics_iec104/iec104_apdu_alt_timeouts: {prov: replayed, use: "M1 APDU timeout ablation", consumers: [model:M1, test:ml, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/ics_dnp3/dnp3_cic_120s:             {prov: replayed, use: "M2 training/eval; DNP3 replay pool", consumers: [model:M2, sim:ids_replay, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/ics_msu/msu_power_system:           {prov: replayed, use: "M4 cyber-vs-natural-fault", consumers: [model:M4, scenario:D5, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_edge/edge_iiotset_ml:           {prov: replayed, use: "M3 IoT IDS (MQTT/Modbus sensors)", consumers: [model:M3, sim:ids_replay, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_ton/ton_iot_network:            {prov: replayed, use: "M3 smart-city IoT", consumers: [model:M3, sim:ids_replay, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_xiiotid/x_iiotid:               {prov: replayed, use: "M3 + M3b kill-chain stage labels", consumers: [model:M3, model:M3b, sim:attacker_sim, model:M31, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_wustl/wustl_iiot_2021:          {prov: replayed, use: "M3 IIoT (backdoor/CommInj/recon)", consumers: [model:M3, sim:ids_replay, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_ciciot2023/ciciot2023_partial:  {prov: replayed, use: "M3 incl. Mirai variants; camera botnet replay (ITS-3)", consumers: [model:M3, sim:ids_replay, scenario:D1, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_nbaiot/nbaiot_device2:          {prov: replayed, use: "M3c per-device-class behaviour baseline", consumers: [model:M3c, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_iot23/iot23_conn:               {prov: replayed, use: "M3 C&C/Mirai conn logs; C2-beacon rule thresholds", consumers: [model:M3, svc:alerts, scenario:D8, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_mqtt/mqttset_reduced:           {prov: replayed, use: "M3 MQTT-specific attacks; MQTT broker abuse rules", consumers: [model:M3, svc:alerts, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iot_diad/cic_iot_diad2024_sample:   {prov: replayed, use: "M3 extra brute-force test set (out-of-distribution check)", consumers: [model:M3, test:ml, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/cloud_beth/beth_process:            {prov: replayed, use: "M9 cloud host anomaly (AMI head-end/MDM workloads) + M28 support", consumers: [model:M9, model:M28, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iomt_wustl_ehms/wustl_ehms_2020:    {prov: replayed, use: "M5 IoMT IDS; hospital IoMT replay", consumers: [model:M5, sim:ids_replay, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/iomt_ecu_ioht/ecu_ioht:             {prov: replayed, use: "M5 second IoMT set", consumers: [model:M5, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/telecom_5g/nidd_5g:                 {prov: replayed, use: "M6 telecom IDS; telecom site replay", consumers: [model:M6, sim:ids_replay, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/can_ciciov/ciciov2024_windows:      {prov: replayed, use: "M7 windowed CAN IDS (primary)", consumers: [model:M7, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/can_ciciov/ciciov2024_decimal:      {prov: replayed, use: "benign CAN ID/payload allowlist → 'unknown CAN ID' rule baseline for M7", consumers: [model:M7, svc:alerts, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m7_can_ids/car_hacking:             {prov: replayed, use: "M7 second CAN set (DoS/fuzzy/spoof); bus telematics replay", consumers: [model:M7, sim:its_pack, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m8_batadal/batadal:                 {prov: replayed, use: "M8 water distribution anomaly", consumers: [model:M8, sim:water_pack, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m19_v2x_misbehaviour/veremi_ext:    {prov: replayed, use: "M19 training/eval", consumers: [model:M19, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m21_water_process/hai_2305:         {prov: replayed, use: "M21 + water-process replay (P3)", consumers: [model:M21, sim:water_pack, scenario:C2, model:M30, screen:S29, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m21_water_process/swat:             {prov: replayed, use: "M21; dosing (P2) replay for WAT-1", consumers: [model:M21, sim:water_pack, scenario:C2, model:M30, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m21_water_process/wadi:             {prov: replayed, use: "M21 distribution-side attacks", consumers: [model:M21, sim:water_pack, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m22_leak/battledim:                 {prov: replayed, use: "M22 leak detector", consumers: [model:M22]}
+  ml/m18_theft/lcl_synthetic:            {prov: synthetic, use: "M18 7 theft/FDI patterns", consumers: [model:M18, sim:ami_pack, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/ami_theft_sgcc/consumers:           {prov: real, use: "M18 real theft labels", consumers: [model:M18, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/ami_theft_sgcc/daily_kwh:           {prov: real, use: "M18 real daily consumption", consumers: [model:M18, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m24_dlms_session/dlms_pcaps:        {prov: replayed, use: "M24 DLMS session classifier seed", consumers: [model:M24, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m25_http/csic2010:                  {prov: replayed, use: "M25 HTTP request classifier", consumers: [model:M25, sim:muni_pack, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m25_http/cicids2017_web:            {prov: replayed, use: "M25 web flows (brute force/XSS/SQLi)", consumers: [model:M25, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m25_http/web_payloads:              {prov: replayed, use: "M25 payload augmentation + WAF rule tests", consumers: [model:M25, test:security, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m26_ddos/cicddos2019:               {prov: replayed, use: "M26 DDoS detector; DDoS replay (MUN-2, ITS-7)", consumers: [model:M26, sim:muni_pack, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/m27_url/urls_unified:               {prov: real, use: "M27 phishing/defacement URL classifier", consumers: [model:M27, model:M36, svc:sentinel, test:cyber-alert]}
+  ml/transformer_rul/labels:             {prov: real, use: "M12 RUL/fault labels", consumers: [model:M12]}
+  ml/transformer_rul/dga_series:         {prov: real, use: "M12 DGA series; transformer monitor replay", consumers: [model:M12, sim:grid_fleet]}
+  ml/transformer_hi/health_index:        {prov: real, use: "M12 health-index regressor", consumers: [model:M12, model:M33]}
+  ml/dt_failure/cauca_dt:                {prov: real, use: "M13 DT failure risk", consumers: [model:M13, model:M33]}
+  ml/line_fault/fault_type:              {prov: real, use: "M14 fault-type classifier on trip events", consumers: [model:M14]}
+  ml/line_fault/fault_detect:            {prov: real, use: "M14 fault detection", consumers: [model:M14]}
+
+  # ---------------------------------------------------------------- cyber / intel / catalogue
+  cyber/cve:              {prov: real, use: "single CVE row (CVSS/EPSS/KEV/CSAF/CIAD) for vuln workbench and M16", consumers: [svc:cyber, model:M16, model:M17, screen:S10, svc:intel]}
+  cyber/epss:             {prov: real, use: "exploit probability + percentile", consumers: [svc:cyber, model:M16, svc:sentinel, screen:S30, svc:connectors]}
+  cyber/kev:              {prov: real, use: "known-exploited flag + due date (SLA)", consumers: [svc:cyber, model:M16, screen:S10, scenario:D10, svc:sentinel, screen:S30, svc:connectors, svc:intel]}
+  cyber/csaf_advisory:    {prov: real, use: "ICS advisories incl. sector tags (energy/water/transport/healthcare)", consumers: [svc:cyber, svc:intel, screen:S10, screen:S20]}
+  cyber/csaf_product:     {prov: real, use: "vendor/product/version → device firmware matching; fleet CPEs", consumers: [svc:cyber, sim:grid_fleet, wp:D3, scenario:D10]}
+  cyber/csaf_vulnerability: {prov: real, use: "CVE↔product status, CVSS, CWE", consumers: [svc:cyber, model:M16, svc:intel]}
+  cyber/csaf_remediation: {prov: real, use: "55k vendor fixes → recommendation text and what-if actions", consumers: [svc:risk_ml, svc:cyber, screen:S6, screen:S10]}
+  cyber/csaf_vendor_map:  {prov: real, use: "vendor normalisation for fleet generation and matching", consumers: [svc:cyber, wp:D3, screen:S11, svc:intel]}
+  cyber/certin_ciad:      {prov: real, use: "real CERT-In advisories in intel feed and compliance evidence", consumers: [svc:intel, svc:compliance, screen:S20, screen:S10, model:M35, svc:sentinel, screen:S30, svc:connectors]}
+  cyber/certin_ciad_cve:  {prov: real, use: "CIAD↔CVE links → 'CERT-In advised' badge on vulns", consumers: [svc:cyber, screen:S10]}
+  cyber/attack_ics_technique: {prov: real, use: "technique labels everywhere (alerts, playbooks, scenarios)", consumers: [svc:alerts, svc:incidents, screen:S7, screen:S9, svc:sentinel, screen:S30, svc:compliance, svc:intel]}
+  cyber/attack_ics_revoked_map: {prov: real, use: "resolve revoked IDs (T0855→T1692.001) at load and display time", consumers: [svc:alerts, svc:incidents, test:data, model:M35, svc:sentinel, screen:S30]}
+  cyber/attack_ics_tactic:      {prov: real, use: "kill-chain columns in attack-path and coverage matrix", consumers: [screen:S9, screen:S20]}
+  cyber/attack_ics_mitigation:  {prov: real, use: "53 ICS mitigations → recommendations", consumers: [svc:risk_ml, screen:S21, svc:incidents]}
+  cyber/attack_ics_asset:       {prov: real, use: "ATT&CK asset types ↔ fleet device classes (which techniques apply to which device)", consumers: [svc:risk_ml, wp:D3, sim:attacker_sim]}
+  cyber/attack_ics_group:       {prov: real, use: "threat-actor context (Sandworm/CyberAv3ngers…) in incident attribution panel", consumers: [svc:incidents, screen:S8, model:M35]}
+  cyber/attack_ics_software:    {prov: real, use: "malware context (Industroyer, Pipedream…) linked to scenarios", consumers: [svc:incidents, screen:S8, model:M35]}
+  cyber/attack_ics_campaign:    {prov: real, use: "real campaign narratives for scenario briefings", consumers: [svc:incidents, screen:S8, model:M35]}
+  cyber/attack_ics_detection_strategy: {prov: real, use: "detection-coverage matrix: which techniques Karna detects", consumers: [svc:compliance, screen:S20, svc:sentinel, screen:S30]}
+  cyber/attack_ics_analytic:    {prov: real, use: "analytics backing detection strategies → rule authoring reference", consumers: [svc:alerts, screen:S20, svc:compliance]}
+  cyber/attack_ics_data_component: {prov: real, use: "log/data source requirements → monitoring-coverage KPI (MON controls)", consumers: [svc:compliance, screen:S12, svc:sentinel, screen:S30]}
+  cyber/attack_ics_data_source: {prov: real, use: "data sources ↔ log_source registry", consumers: [svc:compliance]}
+  cyber/attack_ics_relationship: {prov: real, use: "graph edges for technique↔mitigation↔group joins", consumers: [svc:risk_ml, svc:incidents, sim:attacker_sim, model:M35, svc:compliance]}
+  cyber/attack_ics_object:      {prov: real, use: "raw STIX object index for lookups/tooltips", consumers: [svc:intel]}
+  catalog/control:        {prov: real, use: "unified precautions catalogue (2,214 controls)", consumers: [svc:compliance, screen:S21, svc:devsecops, svc:incidents, svc:intel]}
+  catalog/control_map:    {prov: real, use: "10,559 crosswalk edges → coverage across frameworks", consumers: [svc:compliance, screen:S21, screen:S12, svc:intel]}
+  catalog/certin_control: {prov: real, use: "50 CERT-In controls evaluated per scope", consumers: [svc:compliance, screen:S12]}
+  catalog/nist_csf2:      {prov: real, use: "CSF 2.0 hub", consumers: [svc:compliance, screen:S21]}
+  catalog/nist_800_53r5:  {prov: real, use: "control text for evidence and recommendations", consumers: [svc:compliance, screen:S21]}
+  catalog/d3fend_technique: {prov: real, use: "countermeasures for detected techniques", consumers: [svc:risk_ml, screen:S9, screen:S21, svc:intel]}
+  catalog/d3fend_tactic:  {prov: real, use: "D3FEND tactic grouping in S21", consumers: [screen:S21]}
+  catalog/d3fend_attack_map: {prov: real, use: "ATT&CK→D3FEND 'how to defend' links on alerts/incidents", consumers: [svc:risk_ml, svc:incidents, screen:S8, svc:sentinel, screen:S30, svc:intel]}
+  catalog/d3fend_nist_map: {prov: real, use: "D3FEND↔800-53 crosswalk", consumers: [svc:compliance]}
+  catalog/owasp_asvs5:    {prov: real, use: "ASVS controls: Karna self-assessment (S17) + municipal portal checks", consumers: [svc:compliance, screen:S17, screen:S25]}
+  catalog/owasp_top10:    {prov: real, use: "OWASP Web/API/IoT/LLM categories for WAF/finding classification", consumers: [svc:devsecops, screen:S25]}
+  intel/urlhaus_in:       {prov: real, use: "676k malware URLs on Indian IPs → egress threat-intel matching; India botnet panel", consumers: [svc:intel, model:M17, screen:S20, scenario:D8, screen:S2, svc:sentinel, screen:S30]}
+  intel/feodo_c2:         {prov: real, use: "C2 IP blocklist → egress matching", consumers: [svc:intel, svc:alerts, svc:sentinel, screen:S30]}
+  intel/intel_item:       {prov: real, use: "news/advisory items → threat-news feed seed + Qdrant embeddings", consumers: [svc:intel, screen:S20, model:M35]}
+  # ---- WP-D3 synthetic fleet on the real asset base (tools/data/process/fleet/build_fleet.py) ----
+  fleet/device:           {prov: synthetic, use: "206k devices on real substations/sites/towers/cities: Purdue, zone, protocols, real CSAF vendor/product/CPE, firmware, exposure, credentials, responsible crew; 35.6k live", consumers: [wp:D3, svc:assets, svc:cyber, svc:risk_ml, svc:ingest, svc:sentinel, svc:compliance, sim:grid_fleet, sim:attacker_sim, model:M17, model:M31, model:M32, screen:S5, screen:S6, screen:S9, screen:S11, screen:S30, svc:incidents, svc:maintenance, svc:intel]}
+  fleet/device_vulnerability: {prov: synthetic, use: "(inferred) device → real CSAF advisory CVEs released after its firmware date (or EOL)", consumers: [svc:cyber, svc:risk_ml, svc:sentinel, screen:S6, screen:S10, model:M17, svc:intel]}
+  fleet/topology_edge:    {prov: synthetic, use: "electrical (real lines + feeders/DTs), supply to essential sites, site LAN, control (RTU→SLDC→RLDC→NLDC ICCP), vendor remote access, internet exposure", consumers: [svc:risk_ml, svc:assets, sim:attacker_sim, model:M31, model:M32, screen:S9, screen:S14, scenario:D10, svc:cyber]}
+  fleet/feeder:           {prov: synthetic, use: "11/33 kV feeders under real distribution substations", consumers: [svc:assets, sim:grid_fleet, sim:ami_pack, screen:S5, screen:S14]}
+  fleet/distribution_transformer: {prov: synthetic, use: "DTs per feeder (kVA, install year) for DT meters, M13 DT failure and AMI DT balance", consumers: [svc:assets, sim:grid_fleet, sim:ami_pack, model:M13, screen:S24]}
+  fleet/org_unit:         {prov: synthetic, use: "DISCOM circle→division→sub-division in real towns; STU/PGCIL maintenance units at real EHV substations", consumers: [svc:assets, svc:maintenance, screen:S6, screen:S13]}
+  fleet/crew:             {prov: synthetic, use: "crews with bases and skills: team to contact, dispatch nearest team, routing", consumers: [svc:assets, svc:maintenance, screen:S7, screen:S13, screen:S18]}
+  fleet/roster:           {prov: synthetic, use: "SYNTHETIC people; phones AES-GCM encrypted + blind index; masked without crew:pii:read", consumers: [svc:assets, svc:maintenance, svc:sentinel, screen:S18]}
+  fleet/smart_city:       {prov: synthetic, use: "(real cities, inferred list) top-100 cities by population (proxy for the Smart Cities Mission list, disclosed) + 4 demo cities", consumers: [svc:assets, sim:its_pack, sim:water_pack, sim:ami_pack, sim:muni_pack, screen:S26, wp:C-ICCC]}
+  geo/domain_sites:       {prov: real, use: "56k real OSM sites for the target domains: ITS (signals, CCTV, speed cameras, bus stations/depots), water (treatment, pumping, towers, tanks, reservoirs), municipal (town halls, government offices); domain asset register + map layers", consumers: [svc:assets, screen:S2, screen:S22, screen:S23, screen:S25, screen:S26, screen:S31]}

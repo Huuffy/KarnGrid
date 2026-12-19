@@ -1,0 +1,3161 @@
+{
+  "schema": 1,
+  "models": {
+    "M34": {
+      "name": "M34",
+      "title": "Grid-event precedent and recurrence",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LSA+structured cosine; LightGBM (monotone, isotonic, quantile); panel LightGBM; IsolationForest",
+      "module": "karna_ml.models.m34_grid_events",
+      "surface": null,
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "precedent.p_at_5_cause",
+          "op": ">=",
+          "target": 0.6,
+          "value": 0.9221528861154444,
+          "pass": true,
+          "desc": "top-5 precedents share the cause class"
+        },
+        {
+          "metric": "escalation.auroc",
+          "op": ">=",
+          "target": 0.8,
+          "value": 0.8586965798939219,
+          "pass": true,
+          "desc": "P(escalation to GD) AUROC on test"
+        },
+        {
+          "metric": "recurrence_30d.pr_auc",
+          "op": ">=",
+          "target": 0.01891300130262465,
+          "value": 0.2297132959258345,
+          "pass": true,
+          "desc": "PR-AUC >= 2x prevalence"
+        },
+        {
+          "metric": "recurrence_30d.top_decile_lift",
+          "op": ">=",
+          "target": 3.0,
+          "value": 8.323794589592492,
+          "pass": true,
+          "desc": "top-decile lift >= 3"
+        },
+        {
+          "metric": "p_natural.auroc_vs_injected",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.8603962068069628,
+          "pass": true,
+          "desc": "natural vs cyber-induced (simulator injections; pending)"
+        }
+      ],
+      "metrics_headline": {
+        "precedent.p_at_5_cause": 0.9221528861154444,
+        "escalation.auroc": 0.8586965798939219,
+        "recurrence_30d.pr_auc": 0.2297132959258345,
+        "recurrence_30d.top_decile_lift": 8.323794589592492,
+        "p_natural.auroc_vs_injected": 0.8603962068069628
+      },
+      "provenance_chip": "historical",
+      "datasets": [
+        {
+          "dataset": "ml/grid_events",
+          "view": "ml__grid_events",
+          "prov": "historical",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily Frequency Profile",
+            "Grid Controller of India (NLDC), Daily PSP report",
+            "Grid Controller of India (NLDC), Monthly Grid Events"
+          ],
+          "rows_out": 8236,
+          "manifest_created_at": "2026-11-01T00:46:07+00:00"
+        },
+        {
+          "dataset": "ops/grid_events",
+          "view": "ops__grid_events",
+          "prov": "historical",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Monthly Grid Events"
+          ],
+          "rows_out": 8321,
+          "manifest_created_at": "2026-11-01T00:42:32+00:00"
+        },
+        {
+          "dataset": "grid/substations",
+          "view": "grid__substations",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 17125,
+          "manifest_created_at": "2026-11-01T00:34:56+00:00"
+        },
+        {
+          "dataset": "grid/lines",
+          "view": "grid__lines",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 47985,
+          "manifest_created_at": "2026-11-01T00:35:27+00:00"
+        },
+        {
+          "dataset": "weather/hourly",
+          "view": "weather__hourly",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 1674768,
+          "manifest_created_at": "2026-11-01T00:44:10+00:00"
+        },
+        {
+          "dataset": "ops/frequency_daily",
+          "view": "ops__frequency_daily",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily Frequency Profile"
+          ],
+          "rows_out": 1532,
+          "manifest_created_at": "2026-11-01T00:45:28+00:00"
+        },
+        {
+          "dataset": "ops/psp_15min",
+          "view": "ops__psp_15min",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily PSP report"
+          ],
+          "rows_out": 35038,
+          "manifest_created_at": "2026-11-01T00:45:28+00:00"
+        }
+      ],
+      "split": "time split: train < 2024-07-01 IST, val 2024-07..2025-06, test 2025-07..2026-09",
+      "artefact_dir": "ml/artefacts/M34/1",
+      "sha256": {
+        "escalation.txt": "ffb36f26c8481ebae2260518ab5c2731dacaccb98fc7980e9e9c015f14d52f49",
+        "escalation_isotonic.joblib": "cd91ec3772fe7bb2daeaf03e0a1690e78e49c5ce51178f06591356cef3c79cf8",
+        "features.json": "666a36b9d520fbb97d8ba57709463edc6b4bcf65f86d86a40a865998a7ee93bc",
+        "metrics.json": "5ad25c2fbcde794f285e22f4e333db811714340e6c14431d1ac99b643955d621",
+        "mw_q50.txt": "00b74ea0bd37a586407db987e80b1879676cd9914005f7ca4ae32ccf2734b951",
+        "mw_q90.txt": "cfcaa40eab8a06e2814465e99b56fd2e46690fbf5f4e75985175090754749e5f",
+        "p_natural_iforest.joblib": "b188142349f65608f79d4d68884f81427ab6efae9fcf58e823fa268fd187549a",
+        "p_natural_ref_scores.npy": "42fa2b7ba9e890a61c5b61df2af096c0ed79d9fd41fa60e012051ac9a91c0d81",
+        "precedent_index.joblib": "099963777b9dbe320f7534581be6554493e0ccc27b8ccb3157c2bbcede70f92c",
+        "precedent_library.parquet": "2d82e88526d3e80118edec83c6ee2680adf352d643df771f26a5bd271b6af4fd",
+        "precedent_vectors.npz": "8587cafb15337a9e7a75a9f3c1c93cc034d562524a3642ca3034bd210e0095e2",
+        "qdrant_grid_events.jsonl": "f3609057125c801e0e98c366631562ea55a0b71f34496fddbee05f36eda62b6c",
+        "recurrence_30d.txt": "36178bc51ae76ae81392f5155581cfe0f404734d0c46211e892a91a047927ef7",
+        "recurrence_30d_latest.parquet": "dee97c0c9232103187a4fd008ca86c0f634a6fc4cc09e3fc6bae497c632b8808",
+        "recurrence_7d.txt": "858ca1da45e700d3940e534b171367d76ee85ca1d5c4d4edbbcfbe9696769506",
+        "recurrence_7d_latest.parquet": "0d07f0fb999feafbed529d952dd0539537f11e40506c4522bc930dba2ddcaa83",
+        "shap_summary.json": "620d31d1df7ef94364d1ce5f62686edcb3eaf72d489a99b963b303a84d0c2339"
+      },
+      "notes": "",
+      "peak_rss_mb": 357.0,
+      "created_at": "2026-11-01T02:05:13+00:00",
+      "previous": []
+    },
+    "M35": {
+      "name": "M35",
+      "title": "Cyber-campaign precedent matcher",
+      "version": "1",
+      "status": "uncalibrated",
+      "algorithm": "weighted Smith-Waterman alignment (IDF rewards) + logistic link",
+      "module": "karna_ml.models.m35_campaign",
+      "surface": null,
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "scenario_suite.family_top1_by_step3",
+          "op": ">=",
+          "target": 0.8,
+          "value": null,
+          "pass": null,
+          "desc": "correct family ranked first by the 3rd matched step (simulator D1-D12)"
+        },
+        {
+          "metric": "scenario_suite.false_matches_per_day",
+          "op": "<=",
+          "target": 1.0,
+          "value": null,
+          "pass": null,
+          "desc": "false matches per day on the normal replay"
+        }
+      ],
+      "metrics_headline": {
+        "library_entries": 39,
+        "self_consistency_top1": 0.9337121212121212,
+        "gate": "pending_simulator"
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "cyber/attack_ics_campaign",
+          "view": "cyber__attack_ics_campaign",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 11,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/attack_ics_group",
+          "view": "cyber__attack_ics_group",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 16,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/attack_ics_software",
+          "view": "cyber__attack_ics_software",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 32,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/attack_ics_relationship",
+          "view": "cyber__attack_ics_relationship",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 1832,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/attack_ics_revoked_map",
+          "view": "cyber__attack_ics_revoked_map",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 50,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/attack_ics_technique",
+          "view": "cyber__attack_ics_technique",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 127,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/attack_ics_tactic",
+          "view": "cyber__attack_ics_tactic",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 12,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/attack_ics_asset",
+          "view": "cyber__attack_ics_asset",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 18,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/certin_ciad",
+          "view": "cyber__certin_ciad",
+          "prov": "real",
+          "licence": "CERT-In public advisories (Govt of India); store for internal reference with attribution",
+          "citation": "CERT-In Vulnerability Notes (CIAD)",
+          "rows_out": 391,
+          "manifest_created_at": "2026-11-01T00:33:07+00:00"
+        },
+        {
+          "dataset": "intel/intel_item",
+          "view": "intel__intel_item",
+          "prov": "real",
+          "licence": "news: headline+link only (publisher copyright); NVD/OSV public; Siemens ProductCERT terms",
+          "citation": "feeds snapshot 2026-10-31 (THN, BleepingComputer, SecurityWeek ICS, Siemens ProductCERT, NVD, OSV)",
+          "rows_out": 2575,
+          "manifest_created_at": "2026-11-01T00:34:30+00:00"
+        },
+        {
+          "dataset": "catalog/d3fend_attack_map",
+          "view": "catalog__d3fend_attack_map",
+          "prov": "real",
+          "licence": "MITRE D3FEND - MIT-style licence, attribution required",
+          "citation": "MITRE D3FEND v1.6.0 ontology (2026-08-31) - inferred via shared digital artifacts (same method as d3fend.mitre.org inferred relationships)",
+          "rows_out": 9292,
+          "manifest_created_at": "2026-11-01T00:34:24+00:00"
+        },
+        {
+          "dataset": "catalog/d3fend_technique",
+          "view": "catalog__d3fend_technique",
+          "prov": "real",
+          "licence": "MITRE D3FEND - MIT-style licence, attribution required",
+          "citation": "MITRE D3FEND v1.6.0 ontology (2026-08-31)",
+          "rows_out": 271,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        }
+      ],
+      "split": "no training split: library built from all real ATT&CK ICS objects; calibration on simulator runs",
+      "artefact_dir": "ml/artefacts/M35/1",
+      "sha256": {
+        "features.json": "97c7d300c74a3a89dc6ab48e7c907485506a516b15e611556b2246a21d51f11b",
+        "metrics.json": "9d4fc677db12ab488f12ea30551d79588cdd632339bdf070c1ff771beda4861e",
+        "model.json": "3c357e13175e2f191737b689021181b21197e07ccdfec3d14758e9e7ae30bc59",
+        "shap_summary.json": "23f6b4e98e7a53045fe57e24bdc178eb9bf529d7011e53ef07653516f2048f00"
+      },
+      "notes": "v1 uncalibrated: probability link is a default logistic; calibrate(load_from_simulator(path)) when D1-D12 runs exist",
+      "peak_rss_mb": 2040.0,
+      "created_at": "2026-11-01T01:35:34+00:00",
+      "previous": []
+    },
+    "M1": {
+      "name": "M1",
+      "title": "IEC-104 IDS",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "iec104",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.iec104_fused.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.9,
+          "value": 0.5771576450976014,
+          "pass": false,
+          "desc": ""
+        },
+        {
+          "metric": "sources.iec104_fused.canonical.normal_recall",
+          "op": ">=",
+          "target": 0.98,
+          "value": 1.0,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.iec104_fused.canonical.macro_f1": 0.5771576450976014,
+        "sources.iec104_fused.canonical.normal_recall": 1.0
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/ics_iec104/iec104_cic_15s",
+          "view": "ml__ics_iec104__iec104_cic_15s",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "P. Radoglou-Grammatikis et al., IEC 60870-5-104 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7108614",
+          "rows_out": 15630,
+          "manifest_created_at": "2026-11-01T00:55:33+00:00"
+        },
+        {
+          "dataset": "ml/ics_iec104/iec104_apdu_15s",
+          "view": "ml__ics_iec104__iec104_apdu_15s",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "P. Radoglou-Grammatikis et al., IEC 60870-5-104 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7108614",
+          "rows_out": 14346,
+          "manifest_created_at": "2026-11-01T00:55:37+00:00"
+        },
+        {
+          "dataset": "ml/ics_iec104/iec104_cic_alt_timeouts",
+          "view": "ml__ics_iec104__iec104_cic_alt_timeouts",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "P. Radoglou-Grammatikis et al., IEC 60870-5-104 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7108614",
+          "rows_out": 39031,
+          "manifest_created_at": "2026-11-01T00:55:35+00:00"
+        },
+        {
+          "dataset": "ml/ics_iec104/iec104_apdu_alt_timeouts",
+          "view": "ml__ics_iec104__iec104_apdu_alt_timeouts",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "P. Radoglou-Grammatikis et al., IEC 60870-5-104 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7108614",
+          "rows_out": 37574,
+          "manifest_created_at": "2026-11-01T00:55:39+00:00"
+        }
+      ],
+      "split": "dataset-provided balanced train/test (split by capture file)",
+      "artefact_dir": "ml/artefacts/M1/1",
+      "sha256": {
+        "features.json": "142b49bf5f8017b678622384e0eb4a957201d91bcecdcea0e4e81cfd0dd0c1fd",
+        "metrics.json": "4a890b41d174cedbc7cc7f61d7ae1bf423dd7c5754fc704d2d9d4345aef6fd3f",
+        "shap_summary.json": "f3b00b4c4a912430550b94637dadd31d8765bd52efc7bdea964038494320a857",
+        "sources/iec104_apdu/features.json": "8fba9322a4b6b67ac23e58f28e9839a5fba8baba72437f4b31f3db34e782af8d",
+        "sources/iec104_apdu/model.txt": "e09e7d72cac09715d71825ad7ec2c66227454a964114126213696911b5316833",
+        "sources/iec104_apdu_alt_timeouts/features.json": "9d73b9629f8ee9bda8fea0c1ebd29fcaaf1bc6f41eec5f25b37e22ec310661c4",
+        "sources/iec104_apdu_alt_timeouts/model.txt": "fb7ccb01e786cc5b06eb32f9adc00471bde9857148513cb0b1c6b183cd55bb41",
+        "sources/iec104_cic/features.json": "a68fc2718344b52a6eefb768fc814069418135d7b96b6f0e79e5973f5cf2d605",
+        "sources/iec104_cic/model.txt": "f74198a8a5a9b9a5878743ba25acfda5be8779b22f9345c78fc1b9f9badf3d12",
+        "sources/iec104_cic_alt_timeouts/features.json": "a4d28306dfd813f7ca8c9c71a302501b33ec86efd1fae2386ca2ab77687df66d",
+        "sources/iec104_cic_alt_timeouts/model.txt": "497364bc3ad41b1fa10175406f1cc4ca5da16abd07750813bf99969c64b7fb9c",
+        "sources/iec104_fused/features.json": "58133f3d061f91d620960908695b3856463887dc11ef31a768579cf632db2f60",
+        "sources/iec104_fused/model.txt": "df90461bf96db2b2c2e1ad46aa89ec8ee64c41cfb4637bdf43ac86e00b582006"
+      },
+      "notes": "",
+      "peak_rss_mb": 2040.0,
+      "created_at": "2026-11-01T01:37:12+00:00",
+      "previous": []
+    },
+    "M2": {
+      "name": "M2",
+      "title": "DNP3 IDS",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "dnp3",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "sources.dnp3.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.9,
+          "value": 0.9170691698520969,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.dnp3.canonical.macro_f1": 0.9170691698520969
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/ics_dnp3/dnp3_cic_120s",
+          "view": "ml__ics_dnp3__dnp3_cic_120s",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "P. Radoglou-Grammatikis et al., DNP3 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7348493",
+          "rows_out": 41590,
+          "manifest_created_at": "2026-11-01T00:55:45+00:00"
+        }
+      ],
+      "split": "split by capture (provided)",
+      "artefact_dir": "ml/artefacts/M2/1",
+      "sha256": {
+        "features.json": "2a8932bc3be2cfa102d5e15499e4587e2579f2525b710652122d747b40acd857",
+        "metrics.json": "5793e67ad4061696059412db0061c64bd18ee36560150488e44ea0976a171ee9",
+        "shap_summary.json": "386005e5f58aaee62505672333410d67eac5aced80166deb91ea6c1aaedad47b",
+        "sources/dnp3/features.json": "5474f897d895817e4520bb58681b528a5caca06865135aefa89fadb96e4896fa",
+        "sources/dnp3/model.txt": "62a2221fb5fc89da26de67e8531af92b0c7df3d029388d1e589c27a12a50e0d5"
+      },
+      "notes": "",
+      "peak_rss_mb": 2040.0,
+      "created_at": "2026-11-01T01:37:18+00:00",
+      "previous": []
+    },
+    "M3": {
+      "name": "M3",
+      "title": "IoT/IIoT network IDS (one model per source family)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "iot",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.edge_iiot.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.7477612090185777,
+          "pass": false,
+          "desc": "edge_iiot: canonical macro-F1"
+        },
+        {
+          "metric": "sources.edge_iiot.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.97,
+          "value": 0.982875948237394,
+          "pass": true,
+          "desc": "edge_iiot: attack-vs-normal F1"
+        },
+        {
+          "metric": "sources.ton_iot.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.882214898071993,
+          "pass": true,
+          "desc": "ton_iot: canonical macro-F1"
+        },
+        {
+          "metric": "sources.ton_iot.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.97,
+          "value": 0.9975012055587217,
+          "pass": true,
+          "desc": "ton_iot: attack-vs-normal F1"
+        },
+        {
+          "metric": "sources.x_iiotid.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.8882382889004117,
+          "pass": true,
+          "desc": "x_iiotid: canonical macro-F1"
+        },
+        {
+          "metric": "sources.x_iiotid.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.97,
+          "value": 0.9708943609893931,
+          "pass": true,
+          "desc": "x_iiotid: attack-vs-normal F1"
+        },
+        {
+          "metric": "sources.wustl_iiot.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.9856804617988292,
+          "pass": true,
+          "desc": "wustl_iiot: canonical macro-F1"
+        },
+        {
+          "metric": "sources.wustl_iiot.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.97,
+          "value": 0.9996199645300228,
+          "pass": true,
+          "desc": "wustl_iiot: attack-vs-normal F1"
+        },
+        {
+          "metric": "sources.ciciot2023.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.6962354782660639,
+          "pass": false,
+          "desc": "ciciot2023: canonical macro-F1"
+        },
+        {
+          "metric": "sources.ciciot2023.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.97,
+          "value": 0.9982595499861155,
+          "pass": true,
+          "desc": "ciciot2023: attack-vs-normal F1"
+        },
+        {
+          "metric": "sources.iot23.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.7988066825775657,
+          "pass": false,
+          "desc": "iot23: canonical macro-F1"
+        },
+        {
+          "metric": "sources.iot23.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.97,
+          "value": 0.9976370510396976,
+          "pass": true,
+          "desc": "iot23: attack-vs-normal F1"
+        },
+        {
+          "metric": "sources.mqttset.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.868333225160292,
+          "pass": true,
+          "desc": "mqttset: canonical macro-F1"
+        },
+        {
+          "metric": "sources.mqttset.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.97,
+          "value": 0.9997560975609756,
+          "pass": true,
+          "desc": "mqttset: attack-vs-normal F1"
+        },
+        {
+          "metric": "sources.nbaiot.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 1.0,
+          "pass": true,
+          "desc": "nbaiot: canonical macro-F1"
+        },
+        {
+          "metric": "sources.nbaiot.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.97,
+          "value": 1.0,
+          "pass": true,
+          "desc": "nbaiot: attack-vs-normal F1"
+        }
+      ],
+      "metrics_headline": {
+        "sources.edge_iiot.canonical.macro_f1": 0.7477612090185777,
+        "sources.edge_iiot.canonical.binary_attack_f1": 0.982875948237394,
+        "sources.ton_iot.canonical.macro_f1": 0.882214898071993,
+        "sources.ton_iot.canonical.binary_attack_f1": 0.9975012055587217,
+        "sources.x_iiotid.canonical.macro_f1": 0.8882382889004117,
+        "sources.x_iiotid.canonical.binary_attack_f1": 0.9708943609893931,
+        "sources.wustl_iiot.canonical.macro_f1": 0.9856804617988292,
+        "sources.wustl_iiot.canonical.binary_attack_f1": 0.9996199645300228,
+        "sources.ciciot2023.canonical.macro_f1": 0.6962354782660639,
+        "sources.ciciot2023.canonical.binary_attack_f1": 0.9982595499861155,
+        "sources.iot23.canonical.macro_f1": 0.7988066825775657,
+        "sources.iot23.canonical.binary_attack_f1": 0.9976370510396976,
+        "sources.mqttset.canonical.macro_f1": 0.868333225160292,
+        "sources.mqttset.canonical.binary_attack_f1": 0.9997560975609756,
+        "sources.nbaiot.canonical.macro_f1": 1.0,
+        "sources.nbaiot.canonical.binary_attack_f1": 1.0
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/iot_edge/edge_iiotset_ml",
+          "view": "ml__iot_edge__edge_iiotset_ml",
+          "prov": "replayed",
+          "licence": "CC BY-NC-SA 4.0 (Kaggle)",
+          "citation": "M. A. Ferrag et al., Edge-IIoTset, IEEE Access 10 (2022), doi:10.1109/ACCESS.2022.3165809",
+          "rows_out": 152245,
+          "manifest_created_at": "2026-11-01T00:56:11+00:00"
+        },
+        {
+          "dataset": "ml/iot_ton/ton_iot_network",
+          "view": "ml__iot_ton__ton_iot_network",
+          "prov": "replayed",
+          "licence": "CC BY 4.0 (Kaggle mirror; cite UNSW)",
+          "citation": "N. Moustafa, TON_IoT datasets, UNSW Canberra (2021); A. Alsaedi et al., IEEE Access 8 (2020)",
+          "rows_out": 105621,
+          "manifest_created_at": "2026-11-01T00:56:17+00:00"
+        },
+        {
+          "dataset": "ml/iot_xiiotid/x_iiotid",
+          "view": "ml__iot_xiiotid__x_iiotid",
+          "prov": "replayed",
+          "licence": "academic use; cite authors",
+          "citation": "M. Al-Hawawreh, E. Sitnikova, N. Aboutorab, X-IIoTID: A Connectivity-Agnostic and Device-Agnostic Intrusion Data Set for Industrial IoT, IEEE IoT J. 9(5) 2022",
+          "rows_out": 734613,
+          "manifest_created_at": "2026-11-01T00:57:20+00:00"
+        },
+        {
+          "dataset": "ml/iot_wustl/wustl_iiot_2021",
+          "view": "ml__iot_wustl__wustl_iiot_2021",
+          "prov": "replayed",
+          "licence": "academic use; cite WUSTL",
+          "citation": "M. Zolanvari, M. Teixeira, L. Gupta, K. Khan, R. Jain, WUSTL-IIOT-2021, Washington Univ. in St. Louis (2021)",
+          "rows_out": 1172269,
+          "manifest_created_at": "2026-11-01T00:57:53+00:00"
+        },
+        {
+          "dataset": "ml/iot_ciciot2023/ciciot2023_partial",
+          "view": "ml__iot_ciciot2023__ciciot2023_partial",
+          "prov": "replayed",
+          "licence": "CIC (cite); Kaggle partial mirror",
+          "citation": "E. C. P. Neto et al., CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment, Sensors 23(13) 2023",
+          "rows_out": 983019,
+          "manifest_created_at": "2026-11-01T00:58:17+00:00"
+        },
+        {
+          "dataset": "ml/iot_iot23/iot23_conn",
+          "view": "ml__iot_iot23__iot23_conn",
+          "prov": "replayed",
+          "licence": "CC BY (Stratosphere Lab); cite authors",
+          "citation": "S. Garcia, A. Parmisano, M. J. Erquiaga, IoT-23: A labeled dataset with malicious and benign IoT network traffic, Zenodo 2020, doi:10.5281/zenodo.4743746",
+          "rows_out": 34641,
+          "manifest_created_at": "2026-11-01T00:58:34+00:00"
+        },
+        {
+          "dataset": "ml/iot_mqtt/mqttset_reduced",
+          "view": "ml__iot_mqtt__mqttset_reduced",
+          "prov": "replayed",
+          "licence": "academic use; cite authors (Kaggle mirror)",
+          "citation": "I. Vaccari et al., MQTTset, a New Dataset for Machine Learning Techniques on MQTT, Sensors 20(22) 2020",
+          "rows_out": 123373,
+          "manifest_created_at": "2026-11-01T00:58:43+00:00"
+        },
+        {
+          "dataset": "ml/iot_nbaiot/nbaiot_device2",
+          "view": "ml__iot_nbaiot__nbaiot_device2",
+          "prov": "replayed",
+          "licence": "CC BY 4.0 (UCI)",
+          "citation": "Y. Meidan et al., N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders, IEEE Pervasive Computing 17(3) 2018",
+          "rows_out": 114109,
+          "manifest_created_at": "2026-11-01T00:58:30+00:00"
+        },
+        {
+          "dataset": "ml/iot_diad/cic_iot_diad2024_sample",
+          "view": "ml__iot_diad__cic_iot_diad2024_sample",
+          "prov": "replayed",
+          "licence": "CIC (cite)",
+          "citation": "M. Rabbani et al., CIC IoT-DIAD 2024, Canadian Institute for Cybersecurity, UNB (2024)",
+          "rows_out": 42049,
+          "manifest_created_at": "2026-11-01T00:58:46+00:00"
+        }
+      ],
+      "split": "provided/time/capture splits per source; Edge-IIoT, CICIoT2023, TON_IoT have no timestamps (effectively random within class)",
+      "artefact_dir": "ml/artefacts/M3/1",
+      "sha256": {
+        "features.json": "c367fecb419b53e68329ad038af4e60f3ab8baf6a17bf71bef8c61019c873e61",
+        "metrics.json": "5f404910490ef2064f198f17b629faa76696dae809e610ba5d31c39c3658e07f",
+        "shap_summary.json": "43174dea2c0321289429689147a8c072cec59ccb8dd5530ddc1cc3cebcb7db60",
+        "sources/ciciot2023/features.json": "59020c10ef46b573a97ef013e740040ac7f1bbcc4117693318b01e75cbf6b9fb",
+        "sources/ciciot2023/model.txt": "aea23449519b3ce5781b3a43f649f62cc9958a5b39e97d1f455be18f0690b835",
+        "sources/edge_iiot/features.json": "6f07e5c6927a48eb18d93e7738a4939329be5fde83ad621a74365a4a90f6da3a",
+        "sources/edge_iiot/model.txt": "a75d3dbbdf041d077a0be8bcf6a381a3cef1c6160ae26cc3e7205c1fcdf0baa9",
+        "sources/iot23/features.json": "bb52481569cf501472c69fb5feb8b23c7a1e2ce9d0f26c3260b55e3e1406a638",
+        "sources/iot23/model.txt": "177f5d3ace660a18a281a2f1d5b24b831c9ec37a669d91a1714a0458bbff4ed4",
+        "sources/mqttset/features.json": "4f73df3d5a481fa2ada7a491f80435354ee9053fc28dadde60e3b17af46e33d6",
+        "sources/mqttset/model.txt": "2cfa582a86fd0dfeca9247236adc8802a5e7c377261a0404b8859ac8d4466821",
+        "sources/nbaiot/features.json": "39a57b0bd4d0cac4bd073924ebf137421b57edc5164a1cffb5ea3be7da47f0bb",
+        "sources/nbaiot/model.txt": "2b43eeec0dd1881774ad509c1880166778ac4ad327c01434a2cb4501a19ddab3",
+        "sources/ton_iot/features.json": "4e07a01580a22161404af423891dd39d31cfe1dd2ed8c40cae1d0b5ecb62e66c",
+        "sources/ton_iot/model.txt": "f09041bbd3d898f21ef42cd87d8e72539d78c392ee8c03f927d37aac28926c4b",
+        "sources/wustl_iiot/features.json": "08385accb58976e566ce9e3516fb80fb01ece7fb1828c8096903c129d0bbf953",
+        "sources/wustl_iiot/model.txt": "7d616a5edc6a8959d955f3414bb346aaf88a36436c3b04f96d4511ea64fcf302",
+        "sources/x_iiotid/features.json": "39722bdac70a12968503fd1b1a9a7d43499bbbee8250cfaed92b1d2230f93099",
+        "sources/x_iiotid/model.txt": "18af8f72a7938513a3b4b3953ae609f912c14494a7c1ecf185420306d2abbfbe"
+      },
+      "notes": "",
+      "peak_rss_mb": 2040.0,
+      "created_at": "2026-11-01T01:39:32+00:00",
+      "previous": []
+    },
+    "M3b": {
+      "name": "M3b",
+      "title": "Kill-chain stage classifier (X-IIoTID class2)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "killchain",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "sources.xiiotid_stage.fine.macro_f1",
+          "op": ">=",
+          "target": 0.8,
+          "value": 0.9443438797035949,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.xiiotid_stage.fine.macro_f1": 0.9443438797035949
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/iot_xiiotid/x_iiotid",
+          "view": "ml__iot_xiiotid__x_iiotid",
+          "prov": "replayed",
+          "licence": "academic use; cite authors",
+          "citation": "M. Al-Hawawreh, E. Sitnikova, N. Aboutorab, X-IIoTID: A Connectivity-Agnostic and Device-Agnostic Intrusion Data Set for Industrial IoT, IEEE IoT J. 9(5) 2022",
+          "rows_out": 734613,
+          "manifest_created_at": "2026-11-01T00:57:20+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": "ml/artefacts/M3b/1",
+      "sha256": {
+        "features.json": "fbba9e21b613369d87b8163f5bc3b83ef37d4e37ce28283f9144eb67aa6b9a52",
+        "metrics.json": "184de2c1f934150b14dcba9add41df8ceb574e5415d1d4f92c6a6a7e4bd58cd1",
+        "shap_summary.json": "560c3a31d8f96cc91f546993d2ffa9d3610d5d3416c2228fda4c955308ae3620",
+        "sources/xiiotid_stage/features.json": "9e65f2b76253085eef4d5fab008fa62c2701d79fd6fcf8b6cf7cfd24d68df3bd",
+        "sources/xiiotid_stage/model.txt": "999d2c3ea172bf2a5156c045ad8b6880b355bd2f81370f2a5e98e8ec849fcdc4"
+      },
+      "notes": "",
+      "peak_rss_mb": 2040.0,
+      "created_at": "2026-11-01T01:40:14+00:00",
+      "previous": []
+    },
+    "M4": {
+      "name": "M4",
+      "title": "Cyberattack vs natural fault (MSU)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "XGBoost",
+      "module": "karna_ml.models.experts",
+      "surface": "pmu",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.msu.fine.accuracy",
+          "op": ">=",
+          "target": 0.9,
+          "value": 0.694233531705315,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.msu.fine.accuracy": 0.694233531705315
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/ics_msu/msu_power_system",
+          "view": "ml__ics_msu__msu_power_system",
+          "prov": "replayed",
+          "licence": "academic use; cite MSU/ORNL (no explicit licence)",
+          "citation": "T. Morris, S. Pan, U. Adhikari, R. Borges et al., Power System Attack Datasets, Mississippi State Univ. & ORNL, 2014",
+          "rows_out": 78368,
+          "manifest_created_at": "2026-11-01T00:56:02+00:00"
+        }
+      ],
+      "split": "split by scenario file (provided)",
+      "artefact_dir": "ml/artefacts/M4/1",
+      "sha256": {
+        "features.json": "009f146865070a8dc116aa35d0c9610f7a99ae2d095252f98d80a112b9ac064e",
+        "metrics.json": "e40d90f653e8a3e8b35906d3e593f8c36c510a784c37d5cf4476f1b1f8bc3ef0",
+        "shap_summary.json": "594213215aca13c50bc8eafab6eafb7b45b6d7dacd67cccbe4ca770de05650ca",
+        "sources/msu/features.json": "071303edfee8929f225a64b4eb9f03c2782715e93afc03a19358077ead280ce6",
+        "sources/msu/model.json": "aa3f33526cb938edd1ab57c5886e54e9f2337cb27bed646898f3401a0efc1e21"
+      },
+      "notes": "",
+      "peak_rss_mb": 2040.0,
+      "created_at": "2026-11-01T01:41:03+00:00",
+      "previous": []
+    },
+    "M5": {
+      "name": "M5",
+      "title": "IoMT IDS",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "iomt",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.wustl_ehms.operating_point.attack_recall",
+          "op": ">=",
+          "target": 0.9,
+          "value": 0.5104895104895105,
+          "pass": false,
+          "desc": ""
+        },
+        {
+          "metric": "sources.ecu_ioht.operating_point.attack_recall",
+          "op": ">=",
+          "target": 0.9,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.wustl_ehms.operating_point.attack_recall": 0.5104895104895105,
+        "sources.ecu_ioht.operating_point.attack_recall": null
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/iomt_wustl_ehms/wustl_ehms_2020",
+          "view": "ml__iomt_wustl_ehms__wustl_ehms_2020",
+          "prov": "replayed",
+          "licence": "academic use; cite WUSTL",
+          "citation": "A. A. Hady et al., Intrusion Detection System for Healthcare Systems Using Medical and Network Data: A Comparison Study, IEEE Access 8 (2020)",
+          "rows_out": 16318,
+          "manifest_created_at": "2026-11-01T00:59:53+00:00"
+        },
+        {
+          "dataset": "ml/iomt_ecu_ioht/ecu_ioht",
+          "view": "ml__iomt_ecu_ioht__ecu_ioht",
+          "prov": "replayed",
+          "licence": "CC BY-NC-ND 4.0 (Kaggle)",
+          "citation": "M. Ahmed et al., ECU-IoHT: A dataset for analyzing cyberattacks in Internet of Health Things, Ad Hoc Networks 122 (2021)",
+          "rows_out": 25814,
+          "manifest_created_at": "2026-11-01T00:59:55+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": "ml/artefacts/M5/1",
+      "sha256": {
+        "features.json": "5017b7f4264630538a40d16b3091fb42af0145fbb2e2c2d527587c7c6501da7d",
+        "metrics.json": "74ce9a4428be23f2e6da2a58e962f8bbcadea379c1caa132c3e4e6d34756fad5",
+        "shap_summary.json": "151b610987fa669df22c8f554f01c1ee51c66cbd8b4f89812f34567e2c811ab4",
+        "sources/ecu_ioht/features.json": "d658782506327ee9062de7298abf7de68858615bc1f6f26a0a50a180e7981ea6",
+        "sources/ecu_ioht/model.txt": "ef20c38714ecdb2c6ddc8e692bd5e8195bd14aedb4734f77ce821d7b0018c8e0",
+        "sources/wustl_ehms/features.json": "c53179650f78d7c712d469c537440ca056c2370fc19c6001047989b1adc4cfdb",
+        "sources/wustl_ehms/model.txt": "66ceab45ec249912968e7c45740c46e6b9a4bf2c7a4259368ecf4e86ad21133c"
+      },
+      "notes": "",
+      "peak_rss_mb": 2040.0,
+      "created_at": "2026-11-01T01:41:06+00:00",
+      "previous": []
+    },
+    "M6": {
+      "name": "M6",
+      "title": "5G / telecom IDS",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "telecom",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.nidd_5g.canonical.macro_f1",
+          "op": ">=",
+          "target": 0.9,
+          "value": 0.5242307396118389,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.nidd_5g.canonical.macro_f1": 0.5242307396118389
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/telecom_5g/nidd_5g",
+          "view": "ml__telecom_5g__nidd_5g",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "S. Samarakoon et al., 5G-NIDD: A Comprehensive Network Intrusion Detection Dataset Generated over 5G Wireless Network, IEEE DataPort 2022",
+          "rows_out": 541763,
+          "manifest_created_at": "2026-11-01T00:56:45+00:00"
+        }
+      ],
+      "split": "stratified subsample of 300k train rows (per plan)",
+      "artefact_dir": "ml/artefacts/M6/1",
+      "sha256": {
+        "features.json": "02692357e3addc98a25b59755ecf0f21a5bdffc30308561a3225449073463911",
+        "metrics.json": "7ecf1e049b5936a5c6fbf7fbbdeee12f48aedd0dfc4670caab33a06a3d846aa0",
+        "shap_summary.json": "60ae94690348bef2611634094938bbd0f374ad0c4331c65aa5fa83a9f18dd6dd",
+        "sources/nidd_5g/features.json": "fe82610efaa79d2662ff34a95ebc19684e27b9bee166771bd94ee861c35fccc7",
+        "sources/nidd_5g/model.txt": "a3112adce5d9d4379cd574a5b3eb291f52c42be8422b814185e8f4dcaf45b8ab"
+      },
+      "notes": "",
+      "peak_rss_mb": 2040.0,
+      "created_at": "2026-11-01T01:41:19+00:00",
+      "previous": []
+    },
+    "M7": {
+      "name": "M7",
+      "title": "CAN / transport OT IDS",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "can",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "sources.ciciov_windows.canonical.binary_attack_f1",
+          "op": ">=",
+          "target": 0.95,
+          "value": 1.0,
+          "pass": true,
+          "desc": "attack-vs-normal F1 (plan: F1 >= 0.95); 6-class macro-F1 reported"
+        }
+      ],
+      "metrics_headline": {
+        "sources.ciciov_windows.canonical.binary_attack_f1": 1.0
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/can_ciciov/ciciov2024_windows",
+          "view": "ml__can_ciciov__ciciov2024_windows",
+          "prov": "replayed",
+          "licence": "CIC (cite); Kaggle mirror pushpakattarde/ciciov2024decimalcsv",
+          "citation": null,
+          "rows_out": 28162,
+          "manifest_created_at": "2026-11-01T01:00:03+00:00"
+        },
+        {
+          "dataset": "ml/m7_can_ids/car_hacking",
+          "view": "ml__m7_can_ids__car_hacking",
+          "prov": "replayed",
+          "licence": "Research-only (HCRL; Kaggle mirror claims MIT)",
+          "citation": "Seo, Song, Kim. GIDS (2018), HCRL Car-Hacking Dataset",
+          "rows_out": 17558346,
+          "manifest_created_at": "2026-11-01T00:52:07+00:00"
+        },
+        {
+          "dataset": "ml/can_ciciov/ciciov2024_decimal",
+          "view": "ml__can_ciciov__ciciov2024_decimal",
+          "prov": "replayed",
+          "licence": "CIC (cite); Kaggle mirror",
+          "citation": "E. C. P. Neto et al., CICIoV2024: Advancing realistic IDS approaches against DoS and spoofing attack in IoV CAN bus, Internet of Things 26 (2024)",
+          "rows_out": 3588,
+          "manifest_created_at": "2026-11-01T01:00:01+00:00"
+        }
+      ],
+      "split": "provided splits; Car-Hacking 1/12 deterministic subsample with inter-arrival features computed before sampling",
+      "artefact_dir": "ml/artefacts/M7/1",
+      "sha256": {
+        "features.json": "0dfa9174180a2105937adbdb1e1d743c4d66a99bb239deaf6f248f89a845aa2d",
+        "metrics.json": "c4565669ef117a4d4dbca3a17040dc153c90f8bb3894b5cd21dc235df00e9b80",
+        "shap_summary.json": "38638987b4c2e45d3a726747e9e4be097503982dfd5ecd3d5837320f19ff0d4a",
+        "sources/car_hacking/features.json": "1a829d1bc5f1f930a51fb08f5581c7f23551be880d0dc1532f6e9bd0b0b19ff8",
+        "sources/car_hacking/model.txt": "182aabc49264d8290aeb1debc43adb0f80c13b3dae2a58aa85d5d83fba6632fb",
+        "sources/ciciov_windows/features.json": "d9d6cd09c65ea9113c150d53b1dfda676028176d7a96a01e398eb68a4427c215",
+        "sources/ciciov_windows/model.txt": "3513475467ca50244c466b90d6bd9c7ae7ab6eaa4c15774e8ff37c1c4df55a2e"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:42:02+00:00",
+      "previous": []
+    },
+    "M13": {
+      "name": "M13",
+      "title": "Distribution transformer failure risk (Cauca)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": null,
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.cauca_dt.fine.binary_attack_auroc",
+          "op": ">=",
+          "target": 0.75,
+          "value": 0.7276579802637503,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.cauca_dt.fine.binary_attack_auroc": 0.7276579802637503
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "ml/dt_failure/cauca_dt",
+          "view": "ml__dt_failure__cauca_dt",
+          "prov": "real",
+          "licence": "CC BY 4.0",
+          "citation": "D. A. Bravo M., C. Lozano et al., Dataset of Distribution Transformers at Cauca Department (Colombia), Mendeley Data v4, doi:10.17632/yzyj46xpmy.4",
+          "rows_out": 31593,
+          "manifest_created_at": "2026-11-01T00:59:14+00:00"
+        }
+      ],
+      "split": "provided split; `year` excluded from inputs (12 \u00a75)",
+      "artefact_dir": "ml/artefacts/M13/1",
+      "sha256": {
+        "features.json": "77bff25f5294a23e9c15d287fe39b9e411485be11a6eaf7694df922546269104",
+        "metrics.json": "bba7d524a641d00a5974f98b50d25e411aacb38725d5fc142afae66d26662744",
+        "shap_summary.json": "198d32bde7ee4b7626703044aa2551bbc7c8d4bc4bec21f3280b6c52b5ad84b2",
+        "sources/cauca_dt/features.json": "6794c2990277016d54907d3368dd73a755ed4b1906d0d0a9224542bc88569a2a",
+        "sources/cauca_dt/model.txt": "c3d1cba492ecbd0edfb009a8a46438ef5c745d3659d458565207c8af0e06e9ff"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:42:03+00:00",
+      "previous": []
+    },
+    "M14": {
+      "name": "M14",
+      "title": "Line fault type",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": null,
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.fault_type.fine.accuracy",
+          "op": ">=",
+          "target": 0.95,
+          "value": 0.8237965485921889,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.fault_type.fine.accuracy": 0.8237965485921889
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "ml/line_fault/fault_type",
+          "view": "ml__line_fault__fault_type",
+          "prov": "real",
+          "licence": "CC0",
+          "citation": "E. Sathya Prakash, Electrical Fault detection and classification, Kaggle (2021)",
+          "rows_out": 7861,
+          "manifest_created_at": "2026-11-01T00:59:13+00:00"
+        },
+        {
+          "dataset": "ml/line_fault/fault_detect",
+          "view": "ml__line_fault__fault_detect",
+          "prov": "real",
+          "licence": "CC0",
+          "citation": "E. Sathya Prakash, Electrical Fault detection and classification, Kaggle (2021)",
+          "rows_out": 12001,
+          "manifest_created_at": "2026-11-01T00:59:13+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": "ml/artefacts/M14/1",
+      "sha256": {
+        "features.json": "fe8a91c57e05adb6ca02dc171f84b2ed25586ce5f186b26b462563a3650f676b",
+        "metrics.json": "f36af3362a5c8f5fa3549cabd1fc357b4d5798122d9b8a61ff78f486e05fb5db",
+        "shap_summary.json": "99e0d9443cfd71af17ad0491a67cbd65d8d9bc05b3fa1f93cc586ac39d78ff9a",
+        "sources/fault_detect/features.json": "43012a259e7baf24f92e4ab788cfe7c8b0bfbf9dd7bb179dcd7d28e1d3d98a73",
+        "sources/fault_detect/model.txt": "db6baa242c7d93401b835cc5568acced4e647bd27da4aed3466695d051d76279",
+        "sources/fault_type/features.json": "f2fd6b853f4a6ac56bf3fb0893ea38802c10bf2c6ea1701d44278cc77a1835b5",
+        "sources/fault_type/model.txt": "8fda6eae245f010b13489125befb7d500f588ecb587a5a7e71f44c68d87bc2c8"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:42:03+00:00",
+      "previous": []
+    },
+    "M19": {
+      "name": "M19",
+      "title": "V2X / GPS misbehaviour (VeReMi Extension)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "v2x",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "sources.veremi.fine.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.9836137379145576,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.veremi.fine.macro_f1": 0.9836137379145576
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/m19_v2x_misbehaviour/veremi_ext",
+          "view": "ml__m19_v2x_misbehaviour__veremi_ext",
+          "prov": "replayed",
+          "licence": "CC-BY-4.0",
+          "citation": "VeReMi Extension",
+          "rows_out": 992761,
+          "manifest_created_at": "2026-11-01T00:51:28+00:00"
+        }
+      ],
+      "split": "provided split by simulation slice; plausibility features computed per (receiver, pseudonym) stream; true sender id excluded",
+      "artefact_dir": "ml/artefacts/M19/1",
+      "sha256": {
+        "features.json": "d022323e4e10ee1c299a4c66f5f33aa865210306c32e7cd506457c15dfcce562",
+        "metrics.json": "a40a603a14621dcae4791d35979e8ef6b636504ee1db9b0149d8e6d29f5cdce0",
+        "shap_summary.json": "3df3e215de28d9719694d3cf5476c4d1cf9f81a6256a3fa89ef4d67a92d1a2c4",
+        "sources/veremi/features.json": "9f2a89ed17e11d6306ec8db0acab96c5f44c1fe706cf7db20155cd836e8aafdb",
+        "sources/veremi/model.txt": "df46795897135f4b2e78ef97b962067097a7027ca79c57dc51ae99621b66f63d"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:42:30+00:00",
+      "previous": []
+    },
+    "M26": {
+      "name": "M26",
+      "title": "DDoS detector (CIC-DDoS2019)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "ddos",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.cicddos2019.fine.macro_f1",
+          "op": ">=",
+          "target": 0.95,
+          "value": 0.6532399950646788,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.cicddos2019.fine.macro_f1": 0.6532399950646788
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/m26_ddos/cicddos2019",
+          "view": "ml__m26_ddos__cicddos2019",
+          "prov": "replayed",
+          "licence": "CC-BY-NC-SA (CIC)",
+          "citation": "Sharafaldin et al., CIC-DDoS2019 (UNB CIC)",
+          "rows_out": 426076,
+          "manifest_created_at": "2026-11-01T00:54:14+00:00"
+        }
+      ],
+      "split": "split by capture day (provided)",
+      "artefact_dir": "ml/artefacts/M26/1",
+      "sha256": {
+        "features.json": "d4bc0f35b8b191f69483943b575f3b76021e8062bd1127c1ac9c85c5411960ba",
+        "metrics.json": "7d08245895c8be287280c964132e39636905dae4492f3d7660c732137cf87847",
+        "shap_summary.json": "eb9849bec0cadc34ade7ab70f26a0dd876884c20cf1239f679ef25505981d013",
+        "sources/cicddos2019/features.json": "8161a368f6e8b485ad6430116d896416150a908dbbb9c3e9a7643b381f88950f",
+        "sources/cicddos2019/model.txt": "6e028f58fd6a617160beb374b0ee4a033848cbc62011dd017746392d56ae6eef"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:43:23+00:00",
+      "previous": []
+    },
+    "M27": {
+      "name": "M27",
+      "title": "Phishing / defacement URL classifier",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "url",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "sources.urls.fine.f1_malicious",
+          "op": ">=",
+          "target": 0.95,
+          "value": 0.9689751646876429,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.urls.fine.f1_malicious": 0.9689751646876429
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "ml/m27_url/urls_unified",
+          "view": "ml__m27_url__urls_unified",
+          "prov": "real",
+          "licence": "as urls_unified",
+          "citation": "as urls_unified",
+          "rows_out": 927391,
+          "manifest_created_at": "2026-11-01T00:54:22+00:00"
+        },
+        {
+          "dataset": "muni/urls_unified",
+          "view": "muni__urls_unified",
+          "prov": "real",
+          "licence": "mixed: PhiUSIIL CC-BY-NC-SA; malicious_urls CC0; PhishTank terms; OpenPhish community",
+          "citation": "PhiUSIIL (Prasad & Chandra 2024); Malicious URLs (Kaggle, Siddhartha); PhishTank; OpenPhish",
+          "rows_out": 929498,
+          "manifest_created_at": "2026-11-01T00:54:19+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": "ml/artefacts/M27/1",
+      "sha256": {
+        "features.json": "622ca8a3dfa5d56156a90e6553ada28d137ec2fca7d1a11a661cf4646dfeb301",
+        "metrics.json": "1f0710814f90c4d29baea7023653bcb63904b5588e423338c961cde9f9af5bed",
+        "shap_summary.json": "8c88b56345f4bfd11f6cb2a80369ece81f7f90c04f554d71fb068829ca082b05",
+        "sources/urls/features.json": "b41e4b3baa261f231a6350084aa6e5097275dee8b872364461cd23d30cb418b3",
+        "sources/urls/model.txt": "76bb160f52808a117a1447bfe55a472d21f854d0438d0a8a088521b1221b3779"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:45:18+00:00",
+      "previous": []
+    },
+    "M25": {
+      "name": "M25",
+      "title": "HTTP request classifier",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.experts",
+      "surface": "http",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "sources.csic2010.fine.f1_anomalous",
+          "op": ">=",
+          "target": 0.95,
+          "value": 0.7246089447014761,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sources.csic2010.fine.f1_anomalous": 0.7246089447014761
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/m25_http/csic2010",
+          "view": "ml__m25_http__csic2010",
+          "prov": "replayed",
+          "licence": "research use (Kaggle: copyright-authors)",
+          "citation": "Gim\u00e9nez, P\u00e9rez Villegas, \u00c1lvarez Mara\u00f1\u00f3n. HTTP DATASET CSIC 2010",
+          "rows_out": 61065,
+          "manifest_created_at": "2026-11-01T00:54:02+00:00"
+        },
+        {
+          "dataset": "ml/m25_http/cicids2017_web",
+          "view": "ml__m25_http__cicids2017_web",
+          "prov": "replayed",
+          "licence": "CC-BY-NC-SA (CIC)",
+          "citation": "Sharafaldin et al., CIC-IDS2017 (UNB CIC)",
+          "rows_out": 155820,
+          "manifest_created_at": "2026-11-01T00:54:05+00:00"
+        },
+        {
+          "dataset": "ml/m25_http/web_payloads",
+          "view": "ml__m25_http__web_payloads",
+          "prov": "replayed",
+          "licence": "MIT",
+          "citation": "Web application payloads (Kaggle)",
+          "rows_out": 500,
+          "manifest_created_at": "2026-11-01T00:54:15+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": "ml/artefacts/M25/1",
+      "sha256": {
+        "features.json": "16d678500308582759c1768b87557be07ac9513c2669a20056288923cd40c411",
+        "metrics.json": "c31f28f3f1f5c87015328fd68e2b7a6de17eee5a3cff03d7c43c1a14ca0d1bd0",
+        "shap_summary.json": "a9bd54cc6421f56ac5df1f174fad62a7c52cae4357a8fe3db49c098e87358ba2",
+        "sources/cicids2017_web/features.json": "9e8dfc0184d47e6f0690f235149ae21d097fffb151e6b0c8e96d1498556f79a6",
+        "sources/cicids2017_web/model.txt": "c8416f1eb6e47374a83911c33a1001885d12befbbe4077265222c86c07b04109",
+        "sources/csic2010/features.json": "316271bb06dfa66620d24ff33aeb344a398fc4668f2b266ddefd2aad9a6316c7",
+        "sources/csic2010/model.txt": "8e315b95617826ad6dcda646f5561c4bfd234d0b927cf51ac460c5822356ce65",
+        "sources/csic2010/text_model.joblib": "cd326c5ebf9e0b252c61388e63a64af467c6eede1f1920155a3cda81affc43f0"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:43:15+00:00",
+      "previous": []
+    },
+    "M8": {
+      "name": "M8",
+      "title": "Water SCADA anomaly (BATADAL)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "IsolationForest + mass-balance residual",
+      "module": "karna_ml.models.anomaly",
+      "surface": "water",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "test.tpr_at_fpr_le_005",
+          "op": ">=",
+          "target": 0.7,
+          "value": 0.684931506849315,
+          "pass": false,
+          "desc": "TPR >= 0.7 at FPR <= 0.05"
+        }
+      ],
+      "metrics_headline": {
+        "test.tpr_at_fpr_le_005": 0.684931506849315
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/m8_batadal/batadal",
+          "view": "ml__m8_batadal__batadal",
+          "prov": "replayed",
+          "licence": "BATADAL terms (public competition data, cite)",
+          "citation": "Taormina et al., BATADAL (J. Water Resour. Plann. Manage., 2018), batadal.net",
+          "rows_out": 15027,
+          "manifest_created_at": "2026-11-01T00:53:31+00:00"
+        }
+      ],
+      "split": "BATADAL 03 (normal) train / 04 test (provided)",
+      "artefact_dir": "ml/artefacts/M8/1",
+      "sha256": {
+        "features.json": "2bda43a099f0064c3f468bc614f4b00bed677aed65eee997892913624726974b",
+        "metrics.json": "035e0678d9a985646180ae6c62a0b017f6d6d08ebf4e9ea46ed83fa7a1ef6640",
+        "model.joblib": "02532cb8c514f4d15cebf84f9124777454a1468abab490c1ba028b57fe8f9ba7",
+        "physics.joblib": "ec46e48bbf1709deef57cfec7d8832ad605a755944e569aace9ae6e8e10c912e",
+        "shap_summary.json": "3d8d403a97a5780604581951824f48a386073ebffe780d6fe5b1861beed371ed"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:45:35+00:00",
+      "previous": []
+    },
+    "M9": {
+      "name": "M9",
+      "title": "Cloud host anomaly (BETH)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "IsolationForest",
+      "module": "karna_ml.models.anomaly",
+      "surface": "host",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "test.evil_auroc",
+          "op": ">=",
+          "target": 0.9,
+          "value": 0.968866648979194,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "test.evil_auroc": 0.968866648979194
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/cloud_beth/beth_process",
+          "view": "ml__cloud_beth__beth_process",
+          "prov": "replayed",
+          "licence": "CC0 (Kaggle) / cite authors",
+          "citation": "K. Highnam et al., BETH Dataset: Real Cybersecurity Data for Anomaly Detection Research, ICML UDL workshop 2021",
+          "rows_out": 561842,
+          "manifest_created_at": "2026-11-01T00:59:52+00:00"
+        }
+      ],
+      "split": "BETH provided train/val/test",
+      "artefact_dir": "ml/artefacts/M9/1",
+      "sha256": {
+        "features.json": "bf24320bc18205dec0465bd65eca62ec05dfa93f60a3421f39bcd9f56fa0f7bd",
+        "metrics.json": "999012dfea8a8be0a9331d711dc1434a98299d1d6fcb69cab179a37f50921dbe",
+        "model.joblib": "da3ff1c3c5005ded98c0b143a72641f9f862f85e45603d1ddf41a640e61ebb59",
+        "rarity.joblib": "9cc93385e8e3594b44bebdecaa19dc6947d6b35c026e17d7614f126c7773fb8e",
+        "shap_summary.json": "3d8d403a97a5780604581951824f48a386073ebffe780d6fe5b1861beed371ed"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:45:46+00:00",
+      "previous": []
+    },
+    "M21": {
+      "name": "M21",
+      "title": "Water-process anomaly (HAI/SWaT/WADI)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "per-signal ridge residual model (normal-only) + smoothed top-3 residual",
+      "module": "karna_ml.models.anomaly",
+      "surface": "water_process",
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "datasets.hai.event_f1",
+          "op": ">=",
+          "target": 0.7,
+          "value": 0.36,
+          "pass": false,
+          "desc": ""
+        },
+        {
+          "metric": "datasets.swat.event_f1",
+          "op": ">=",
+          "target": 0.7,
+          "value": 0.5714285714285715,
+          "pass": false,
+          "desc": ""
+        },
+        {
+          "metric": "datasets.wadi.event_f1",
+          "op": ">=",
+          "target": 0.7,
+          "value": 0.0,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "datasets.hai.event_f1": 0.36,
+        "datasets.swat.event_f1": 0.5714285714285715,
+        "datasets.wadi.event_f1": 0.0
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/m21_water_process/hai_2305",
+          "view": "ml__m21_water_process__hai_2305",
+          "prov": "replayed",
+          "licence": "CC BY-SA 4.0",
+          "citation": "HAI Security Dataset 23.05 (NSR/ETRI), https://github.com/icsdataset/hai",
+          "rows_out": 410400,
+          "manifest_created_at": "2026-11-01T00:52:33+00:00"
+        },
+        {
+          "dataset": "ml/m21_water_process/swat",
+          "view": "ml__m21_water_process__swat",
+          "prov": "replayed",
+          "licence": "iTrust terms \u2013 prototype use only, cite",
+          "citation": "Goh et al., SWaT (2016), iTrust SUTD",
+          "rows_out": 946719,
+          "manifest_created_at": "2026-11-01T00:53:30+00:00"
+        },
+        {
+          "dataset": "ml/m21_water_process/wadi",
+          "view": "ml__m21_water_process__wadi",
+          "prov": "replayed",
+          "licence": "iTrust terms (Kaggle mirror) \u2013 prototype use only, cite; no redistribution",
+          "citation": "Ahmed, Palleti, Mathur. WADI (2017), iTrust SUTD",
+          "rows_out": 172801,
+          "manifest_created_at": "2026-11-01T00:52:37+00:00"
+        }
+      ],
+      "split": "provided normal train / attack test captures",
+      "artefact_dir": "ml/artefacts/M21/1",
+      "sha256": {
+        "features.json": "36b5860fa417df78658a9f8e74d984123309d5393cdbdf6c12102175cb8338b8",
+        "metrics.json": "b4e6d44c97a864df2f2364d48fe71b03bb1a35ba3f296ac8c3ab63b7df3a09ec",
+        "model.joblib": "9f02b802a777b0fcead062590939465b5ba9dfa4472e2328c11eab8201e07c9b",
+        "shap_summary.json": "2ecf7800d31cbc47e96a2436fc0ce2332a964db49aa239f0240e3453eebe850b"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:45:55+00:00",
+      "previous": []
+    },
+    "M22": {
+      "name": "M22",
+      "title": "Leak detection (BattLeDIM)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "night-pressure drop / MNF rise change-point detector (calibrated on 2018 leaks)",
+      "module": "karna_ml.models.anomaly",
+      "surface": null,
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "test.detection_rate",
+          "op": ">=",
+          "target": 0.7,
+          "value": 0.6,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "test.detection_rate": 0.6
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/m22_leak/battledim",
+          "view": "ml__m22_leak__battledim",
+          "prov": "replayed",
+          "licence": "CC-BY-4.0",
+          "citation": "BattLeDIM 2020",
+          "rows_out": 210240,
+          "manifest_created_at": "2026-11-01T00:52:24+00:00"
+        },
+        {
+          "dataset": "water/battledim_leak_events",
+          "view": "water__battledim_leak_events",
+          "prov": "real",
+          "licence": "CC-BY-4.0",
+          "citation": "BattLeDIM 2020",
+          "rows_out": 33,
+          "manifest_created_at": "2026-11-01T00:52:20+00:00"
+        },
+        {
+          "dataset": "water/battledim_leaks",
+          "view": "water__battledim_leaks",
+          "prov": "real",
+          "licence": "CC-BY-4.0",
+          "citation": "BattLeDIM 2020",
+          "rows_out": 1441386,
+          "manifest_created_at": "2026-11-01T00:52:20+00:00"
+        },
+        {
+          "dataset": "water/battledim_scada",
+          "view": "water__battledim_scada",
+          "prov": "real",
+          "licence": "CC-BY-4.0",
+          "citation": "Vrachimis et al., BattLeDIM 2020 (Zenodo 4017659)",
+          "rows_out": 210240,
+          "manifest_created_at": "2026-11-01T00:52:20+00:00"
+        }
+      ],
+      "split": "2018 train (threshold), 2019-01..09 test",
+      "artefact_dir": "ml/artefacts/M22/1",
+      "sha256": {
+        "features.json": "f4e64b776aa88094fb719d9f1a36319e52b4da906c47995ea679c39bf2d07ad1",
+        "metrics.json": "766f0a12ef7b85e99c4c6d7763084eb052101099acb3bfea3b5a91a92c587555",
+        "model.joblib": "7b07bbb3298e985007cf5c9080f22bac1efaf0502762cf0205fe30ddc29957fb",
+        "shap_summary.json": "3d8d403a97a5780604581951824f48a386073ebffe780d6fe5b1861beed371ed"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:45:57+00:00",
+      "previous": []
+    },
+    "M10": {
+      "name": "M10",
+      "title": "Device telemetry anomaly",
+      "version": "1",
+      "status": "pending_simulator",
+      "algorithm": "IsolationForest per device class",
+      "module": "karna_ml.models.pending",
+      "surface": null,
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "precision_injected",
+          "op": ">=",
+          "target": 0.8,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "status": "pending_simulator"
+      },
+      "provenance_chip": "synthetic",
+      "datasets": [],
+      "split": "",
+      "artefact_dir": null,
+      "sha256": {},
+      "notes": "trainer implemented (karna_ml.models.pending:train_m10); waiting for simulator runs in data\\sim\\telemetry",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:26+00:00",
+      "previous": []
+    },
+    "M17": {
+      "name": "M17",
+      "title": "Device compromise likelihood",
+      "version": "1",
+      "status": "pending_simulator",
+      "algorithm": "LightGBM + isotonic",
+      "module": "karna_ml.models.pending",
+      "surface": null,
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "auroc",
+          "op": ">=",
+          "target": 0.85,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "status": "pending_simulator"
+      },
+      "provenance_chip": "synthetic",
+      "datasets": [
+        {
+          "dataset": "cyber/cve",
+          "view": "cyber__cve",
+          "prov": "real",
+          "licence": "mixed: see component datasets",
+          "citation": "FIRST EPSS; CISA KEV; CISA CSAF; CERT-In CIAD",
+          "rows_out": 398207,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "intel/urlhaus_in",
+          "view": "intel__urlhaus_in",
+          "prov": "real",
+          "licence": "abuse.ch - CC0 (URLhaus / Feodo Tracker)",
+          "citation": "abuse.ch URLhaus country/ASN CSV feeds, generated 2026-10-31",
+          "rows_out": 676231,
+          "manifest_created_at": "2026-11-01T00:34:26+00:00"
+        },
+        {
+          "dataset": "grid/substations",
+          "view": "grid__substations",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 17125,
+          "manifest_created_at": "2026-11-01T00:34:56+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": null,
+      "sha256": {},
+      "notes": "trainer implemented (karna_ml.models.pending:train_m17); waiting for simulator runs in data\\sim\\campaigns",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:27+00:00",
+      "previous": []
+    },
+    "M20": {
+      "name": "M20",
+      "title": "Junction behaviour anomaly",
+      "version": "1",
+      "status": "pending_simulator",
+      "algorithm": "LightGBM residual + IsolationForest",
+      "module": "karna_ml.models.pending",
+      "surface": null,
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "precision_plan_tampering",
+          "op": ">=",
+          "target": 0.8,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "status": "pending_simulator"
+      },
+      "provenance_chip": "synthetic",
+      "datasets": [],
+      "split": "",
+      "artefact_dir": null,
+      "sha256": {},
+      "notes": "trainer implemented (karna_ml.models.pending:train_m20); waiting for simulator runs in data\\sim\\sumo",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:27+00:00",
+      "previous": []
+    },
+    "M23": {
+      "name": "M23",
+      "title": "HES command-stream anomaly",
+      "version": "1",
+      "status": "pending_simulator",
+      "algorithm": "per-HES rate features + IsolationForest",
+      "module": "karna_ml.models.pending",
+      "surface": null,
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "burst_detect_rate_60s",
+          "op": ">=",
+          "target": 1.0,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        },
+        {
+          "metric": "false_positives_per_day_per_hes",
+          "op": "<=",
+          "target": 1.0,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "status": "pending_simulator"
+      },
+      "provenance_chip": "synthetic",
+      "datasets": [],
+      "split": "",
+      "artefact_dir": null,
+      "sha256": {},
+      "notes": "trainer implemented (karna_ml.models.pending:train_m23); waiting for simulator runs in data\\sim\\hes",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:27+00:00",
+      "previous": []
+    },
+    "M30": {
+      "name": "M30",
+      "title": "Stealthy manipulation (LSTM)",
+      "version": "1",
+      "status": "pending_simulator",
+      "algorithm": "LSTM (PyTorch train, NumPy inference)",
+      "module": "karna_ml.models.pending",
+      "surface": null,
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "stealthy_window_recall",
+          "op": ">=",
+          "target": 0.9,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        },
+        {
+          "metric": "parity_max_abs_diff",
+          "op": "<=",
+          "target": 1e-05,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "status": "pending_simulator"
+      },
+      "provenance_chip": "synthetic",
+      "datasets": [
+        {
+          "dataset": "ml/m21_water_process/hai_2305",
+          "view": "ml__m21_water_process__hai_2305",
+          "prov": "replayed",
+          "licence": "CC BY-SA 4.0",
+          "citation": "HAI Security Dataset 23.05 (NSR/ETRI), https://github.com/icsdataset/hai",
+          "rows_out": 410400,
+          "manifest_created_at": "2026-11-01T00:52:33+00:00"
+        },
+        {
+          "dataset": "ml/m21_water_process/swat",
+          "view": "ml__m21_water_process__swat",
+          "prov": "replayed",
+          "licence": "iTrust terms \u2013 prototype use only, cite",
+          "citation": "Goh et al., SWaT (2016), iTrust SUTD",
+          "rows_out": 946719,
+          "manifest_created_at": "2026-11-01T00:53:30+00:00"
+        },
+        {
+          "dataset": "ops/pmu_freq_1s",
+          "view": "ops__pmu_freq_1s",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 13651200,
+          "manifest_created_at": "2026-11-01T00:43:38+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": null,
+      "sha256": {},
+      "notes": "trainer implemented (karna_ml.models.pending:train_m30); waiting for simulator runs in data\\sim\\stealth",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:27+00:00",
+      "previous": []
+    },
+    "M31": {
+      "name": "M31",
+      "title": "Lateral movement (GNN)",
+      "version": "1",
+      "status": "pending_simulator",
+      "algorithm": "message-passing GNN (PyTorch train, NumPy inference)",
+      "module": "karna_ml.models.pending",
+      "surface": null,
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "relative_improvement",
+          "op": ">=",
+          "target": 0.3,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "status": "pending_simulator"
+      },
+      "provenance_chip": "synthetic",
+      "datasets": [
+        {
+          "dataset": "grid/substations",
+          "view": "grid__substations",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 17125,
+          "manifest_created_at": "2026-11-01T00:34:56+00:00"
+        },
+        {
+          "dataset": "grid/lines",
+          "view": "grid__lines",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 47985,
+          "manifest_created_at": "2026-11-01T00:35:27+00:00"
+        },
+        {
+          "dataset": "ml/iot_xiiotid/x_iiotid",
+          "view": "ml__iot_xiiotid__x_iiotid",
+          "prov": "replayed",
+          "licence": "academic use; cite authors",
+          "citation": "M. Al-Hawawreh, E. Sitnikova, N. Aboutorab, X-IIoTID: A Connectivity-Agnostic and Device-Agnostic Intrusion Data Set for Industrial IoT, IEEE IoT J. 9(5) 2022",
+          "rows_out": 734613,
+          "manifest_created_at": "2026-11-01T00:57:20+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": null,
+      "sha256": {},
+      "notes": "trainer implemented (karna_ml.models.pending:train_m31); waiting for simulator runs in data\\sim\\lateral",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:27+00:00",
+      "previous": []
+    },
+    "M32": {
+      "name": "M32",
+      "title": "Breach response (RL)",
+      "version": "1",
+      "status": "pending_simulator",
+      "algorithm": "REINFORCE (PyTorch train, NumPy inference)",
+      "module": "karna_ml.models.pending",
+      "surface": null,
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "loss_cut_vs_no_action",
+          "op": ">=",
+          "target": 0.5,
+          "value": null,
+          "pass": null,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "status": "pending_simulator"
+      },
+      "provenance_chip": "synthetic",
+      "datasets": [
+        {
+          "dataset": "grid/essential_sites",
+          "view": "grid__essential_sites",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 86123,
+          "manifest_created_at": "2026-11-01T00:37:27+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": null,
+      "sha256": {},
+      "notes": "trainer implemented (karna_ml.models.pending:train_m32); waiting for simulator runs in data\\sim\\breach",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:27+00:00",
+      "previous": []
+    },
+    "M11": {
+      "name": "M11",
+      "title": "Frequency anomaly / ROCOF",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "rule (excursion, ROCOF) + IsolationForest on 1-min windows",
+      "module": "karna_ml.models.grid_models",
+      "surface": null,
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "test.share_printed_excursions_flagged",
+          "op": ">=",
+          "target": 1.0,
+          "value": 0.8817204301075269,
+          "pass": false,
+          "desc": "flags 100% of printed excursions > 0.2 Hz on test days"
+        }
+      ],
+      "metrics_headline": {
+        "test.share_printed_excursions_flagged": 0.8817204301075269
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "ops/frequency_10s",
+          "view": "ops__frequency_10s",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily Frequency Profile"
+          ],
+          "rows_out": 2963520,
+          "manifest_created_at": "2026-11-01T00:45:16+00:00"
+        },
+        {
+          "dataset": "ops/pmu_freq_1s",
+          "view": "ops__pmu_freq_1s",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 13651200,
+          "manifest_created_at": "2026-11-01T00:43:38+00:00"
+        },
+        {
+          "dataset": "ops/frequency_daily",
+          "view": "ops__frequency_daily",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily Frequency Profile"
+          ],
+          "rows_out": 1532,
+          "manifest_created_at": "2026-11-01T00:45:28+00:00"
+        },
+        {
+          "dataset": "ops/frequency_15min",
+          "view": "ops__frequency_15min",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily Frequency Profile"
+          ],
+          "rows_out": 144000,
+          "manifest_created_at": "2026-11-01T00:45:21+00:00"
+        }
+      ],
+      "split": "last 92 days of the 10 s trace are test",
+      "artefact_dir": "ml/artefacts/M11/1",
+      "sha256": {
+        "features.json": "964160ba2980dc9470c14f557e58084095777071233c1d7fae84ebfef97e8a09",
+        "metrics.json": "ed77fafe25edcd0e892e86f45ed9cd412a8c91a57c009998687fb9ee284cb7c0",
+        "model.joblib": "74ca00fe2cfc94a99d22228bb49d35f4228a8027bbdec940b2dfa3be65327b13",
+        "shap_summary.json": "56c8c68671cb78f00fa09f05225eb386b756cafeeff7fa2cf0e45a1f7d88bf8e"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:46:41+00:00",
+      "previous": []
+    },
+    "M12": {
+      "name": "M12",
+      "title": "Transformer RUL, fault and health index",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.grid_models",
+      "surface": null,
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "rul.mae_pct_of_median",
+          "op": "<=",
+          "target": 15.0,
+          "value": 11.248346473105121,
+          "pass": true,
+          "desc": "RUL MAE <= 15% of median"
+        },
+        {
+          "metric": "fault.macro_f1",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.9357214690237513,
+          "pass": true,
+          "desc": "fault F1"
+        }
+      ],
+      "metrics_headline": {
+        "rul.mae_pct_of_median": 11.248346473105121,
+        "fault.macro_f1": 0.9357214690237513
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "ml/transformer_rul/labels",
+          "view": "ml__transformer_rul__labels",
+          "prov": "real",
+          "licence": "CC0",
+          "citation": "Y. Katser, Power Transformers FDD and RUL dataset, Kaggle (2022)",
+          "rows_out": 3000,
+          "manifest_created_at": "2026-11-01T00:59:08+00:00"
+        },
+        {
+          "dataset": "ml/transformer_rul/dga_series",
+          "view": "ml__transformer_rul__dga_series",
+          "prov": "real",
+          "licence": "CC0",
+          "citation": "Y. Katser, Power Transformers FDD and RUL dataset, Kaggle (2022)",
+          "rows_out": 1260000,
+          "manifest_created_at": "2026-11-01T00:59:08+00:00"
+        },
+        {
+          "dataset": "ml/transformer_hi/health_index",
+          "view": "ml__transformer_hi__health_index",
+          "prov": "real",
+          "licence": "ODbL",
+          "citation": "Sample Power Transformers Health Condition Dataset (easonlai), Kaggle; after Arias Vel\u00e1squez & Mej\u00eda Lara, Data in Brief 2020",
+          "rows_out": 470,
+          "manifest_created_at": "2026-11-01T00:59:13+00:00"
+        },
+        {
+          "dataset": "weather/hourly",
+          "view": "weather__hourly",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 1674768,
+          "manifest_created_at": "2026-11-01T00:44:10+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": "ml/artefacts/M12/1",
+      "sha256": {
+        "fault.txt": "75f8ae6e9a09ca8f77e6eda832d709b0eb8d31190d6ebc8598dc04194bf75161",
+        "features.json": "5f5d867b8623777b20889c5b818fe4fa89bd84a3e022947fbc1df4db6fb1acc5",
+        "health_index.txt": "7649f933b1c7c3826d296a79f3ada646ed41fcc1ea37837ebe33c215a5431d07",
+        "metrics.json": "e81471db9fb3353e46e77ec271d70be3cbd25ec776da69d319ed734070fc322f",
+        "rul.txt": "ceb10aa29764cbcc37c79b1466d2cdf668551dc5fdaec01103150d45f40b1346",
+        "shap_summary.json": "3158c4683c27f8131fe1af732504e40e5e1d686e190044e93a7bd3e644296b32"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:46:42+00:00",
+      "previous": []
+    },
+    "M16": {
+      "name": "M16",
+      "title": "Exploit likelihood",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM + isotonic",
+      "module": "karna_ml.models.grid_models",
+      "surface": null,
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "test.auroc",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.504655732149822,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "test.auroc": 0.504655732149822
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "cyber/cve",
+          "view": "cyber__cve",
+          "prov": "real",
+          "licence": "mixed: see component datasets",
+          "citation": "FIRST EPSS; CISA KEV; CISA CSAF; CERT-In CIAD",
+          "rows_out": 398207,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/epss",
+          "view": "cyber__epss",
+          "prov": "real",
+          "licence": "FIRST EPSS - free to use with attribution",
+          "citation": "FIRST.org EPSS, Jacobs et al.",
+          "rows_out": 398142,
+          "manifest_created_at": "2026-11-01T00:33:06+00:00"
+        },
+        {
+          "dataset": "cyber/kev",
+          "view": "cyber__kev",
+          "prov": "real",
+          "licence": "Public domain (US Government work, CISA)",
+          "citation": "CISA KEV catalog 2026.10.30",
+          "rows_out": 1766,
+          "manifest_created_at": "2026-11-01T00:33:07+00:00"
+        },
+        {
+          "dataset": "cyber/csaf_vulnerability",
+          "view": "cyber__csaf_vulnerability",
+          "prov": "real",
+          "licence": "Public domain (US Government work, CISA)",
+          "citation": "CISA CSAF repository (github.com/cisagov/CSAF) commit 3c2594d3dfa2, OT/white",
+          "rows_out": 15482,
+          "manifest_created_at": "2026-11-01T00:34:22+00:00"
+        }
+      ],
+      "split": "time split by CVE year",
+      "artefact_dir": "ml/artefacts/M16/1",
+      "sha256": {
+        "exploit.txt": "4f1aa163613f1515f3f7126c8401a0fc8cd9cf44419224bc2e5f634c30cc671c",
+        "features.json": "d0e795f7af9e3e3c51963ba91d4b72c30fe5b5362118e38b496061952cc32d75",
+        "isotonic.joblib": "e0e14f1104e16290baaba81bbdeb5df50f1755614878c75e5b1e037a45d10a2e",
+        "metrics.json": "ad3a20a92ba0320434426422ef83378b703de9e4095dbce69fcf535a5094048c",
+        "shap_summary.json": "1ce9e5c92889149218734736e1e6c7c78b8bced4a4d13aeddafcdfa10edc19b1"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:07+00:00",
+      "previous": []
+    },
+    "M18": {
+      "name": "M18",
+      "title": "Smart-meter theft / tamper",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.grid_models",
+      "surface": "ami_meter",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "sgcc_auroc",
+          "op": ">=",
+          "target": 0.8,
+          "value": 0.8244849816619135,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "sgcc_auroc": 0.8244849816619135
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "ml/ami_theft_sgcc/consumers",
+          "view": "ml__ami_theft_sgcc__consumers",
+          "prov": "real",
+          "licence": "research use (licence unclear; cite SGCC/Zheng et al.)",
+          "citation": "Z. Zheng et al., Wide and Deep Convolutional Neural Networks for Electricity-Theft Detection to Secure Smart Grids, IEEE TII 14(4) 2018 (SGCC data)",
+          "rows_out": 41499,
+          "manifest_created_at": "2026-11-01T00:59:39+00:00"
+        },
+        {
+          "dataset": "ml/ami_theft_sgcc/daily_kwh",
+          "view": "ml__ami_theft_sgcc__daily_kwh",
+          "prov": "real",
+          "licence": "research use (licence unclear; cite SGCC/Zheng et al.)",
+          "citation": "Z. Zheng et al., Wide and Deep Convolutional Neural Networks for Electricity-Theft Detection to Secure Smart Grids, IEEE TII 14(4) 2018 (SGCC data)",
+          "rows_out": 32132348,
+          "manifest_created_at": "2026-11-01T00:59:44+00:00"
+        },
+        {
+          "dataset": "ml/m18_theft/lcl_synthetic",
+          "view": "ml__m18_theft__lcl_synthetic",
+          "prov": "synthetic",
+          "licence": "ODbL-1.0 (derived from LCL); synthetic manipulations by Karna",
+          "citation": "LCL + patterns after Jokar et al. 2016 / IEEE DataPort Synthetic Smart Meter Attack",
+          "rows_out": 549200,
+          "manifest_created_at": "2026-11-01T00:54:00+00:00"
+        },
+        {
+          "dataset": "ami/london_lcl_halfhourly",
+          "view": "ami__london_lcl_halfhourly",
+          "prov": "real",
+          "licence": "ODbL-1.0",
+          "citation": "UK Power Networks, SmartMeter Energy Consumption Data in London Households (Low Carbon London), via Kaggle jeanmidev",
+          "rows_out": 2738535,
+          "manifest_created_at": "2026-11-01T00:53:36+00:00"
+        },
+        {
+          "dataset": "meters/smart_meter_15min",
+          "view": "meters__smart_meter_15min",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 4279109,
+          "manifest_created_at": "2026-11-01T00:44:00+00:00"
+        }
+      ],
+      "split": "SGCC provided consumer split; LCL synthetic split by source household",
+      "artefact_dir": "ml/artefacts/M18/1",
+      "sha256": {
+        "features.json": "c7733257cb9b0576058c85b6cc14f6ca124ebe6ddcf87a9f6c23787ab0f65e19",
+        "metrics.json": "4a5a38bb0a4b394dce42ffd524b2350f4570451f5642504270aa2ba7c6d965f2",
+        "shap_summary.json": "1a33aad4f6ddcef9bfdd3976f1fef163eae2c3eb3982a1cca49804352ae6e2ff",
+        "sources/lcl_patterns/features.json": "d4604d9f2381b1e0ba385247b1279463adc3a6e632bcf76da322a167499c9ed0",
+        "sources/lcl_patterns/model.txt": "f44ffe3171168a886ce57435024caa39af6af9dedb655f34e71411c644c818dc",
+        "sources/sgcc/features.json": "b7099d25d7c066138bd0f8a8a8bcf9a3ee90d593f0ce68cd79e5ef93b198b71a",
+        "sources/sgcc/model.txt": "35e20db742fa9c9c8adee3033b990c37abd62069a04117f4405e6139bdf85098"
+      },
+      "notes": "",
+      "peak_rss_mb": 2101.3,
+      "created_at": "2026-11-01T01:57:57+00:00",
+      "previous": []
+    },
+    "M29": {
+      "name": "M29",
+      "title": "Junction congestion forecast",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM",
+      "module": "karna_ml.models.grid_models",
+      "surface": null,
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "test.mape_next_hour",
+          "op": "<=",
+          "target": 15.0,
+          "value": 17.361440509857278,
+          "pass": false,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "test.mape_next_hour": 17.361440509857278
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "its/traffic_prediction",
+          "view": "its__traffic_prediction",
+          "prov": "real",
+          "licence": "Kaggle \u2013 not open; demo only",
+          "citation": "Traffic Prediction Dataset (Kaggle, fedesoriano)",
+          "rows_out": 48120,
+          "manifest_created_at": "2026-11-01T00:52:09+00:00"
+        }
+      ],
+      "split": "time: last 20% test",
+      "artefact_dir": "ml/artefacts/M29/1",
+      "sha256": {
+        "features.json": "a206fb67b38a5b930292a1b5ab2b8b31f41a7908d22f513fc9ccb57f81f18d38",
+        "metrics.json": "d61d078f14eb9f8503fd843f04e5eac0b8c279bac410ad6620030a01d1739fc7",
+        "next_hour.txt": "b28548b303d77ae360226a449302ea6a2c95713f47043669499d7cf4f9c934a6",
+        "shap_summary.json": "0679b8f4e711e922cfd5652a1b85543d0c0905b139af14459a7f1a6857cfa55c"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:24+00:00",
+      "previous": []
+    },
+    "M33": {
+      "name": "M33",
+      "title": "Asset failure within 30 days",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "XGBoost + isotonic",
+      "module": "karna_ml.models.grid_models",
+      "surface": null,
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "test.auroc",
+          "op": ">=",
+          "target": 0.78,
+          "value": 0.9233995168427269,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "test.auroc": 0.9233995168427269
+      },
+      "provenance_chip": "historical",
+      "datasets": [
+        {
+          "dataset": "ml/grid_events",
+          "view": "ml__grid_events",
+          "prov": "historical",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily Frequency Profile",
+            "Grid Controller of India (NLDC), Daily PSP report",
+            "Grid Controller of India (NLDC), Monthly Grid Events"
+          ],
+          "rows_out": 8236,
+          "manifest_created_at": "2026-11-01T00:46:07+00:00"
+        },
+        {
+          "dataset": "ops/grid_events",
+          "view": "ops__grid_events",
+          "prov": "historical",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Monthly Grid Events"
+          ],
+          "rows_out": 8321,
+          "manifest_created_at": "2026-11-01T00:42:32+00:00"
+        },
+        {
+          "dataset": "grid/substations",
+          "view": "grid__substations",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 17125,
+          "manifest_created_at": "2026-11-01T00:34:56+00:00"
+        },
+        {
+          "dataset": "weather/hourly",
+          "view": "weather__hourly",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 1674768,
+          "manifest_created_at": "2026-11-01T00:44:10+00:00"
+        },
+        {
+          "dataset": "ml/dt_failure/cauca_dt",
+          "view": "ml__dt_failure__cauca_dt",
+          "prov": "real",
+          "licence": "CC BY 4.0",
+          "citation": "D. A. Bravo M., C. Lozano et al., Dataset of Distribution Transformers at Cauca Department (Colombia), Mendeley Data v4, doi:10.17632/yzyj46xpmy.4",
+          "rows_out": 31593,
+          "manifest_created_at": "2026-11-01T00:59:14+00:00"
+        },
+        {
+          "dataset": "ml/transformer_hi/health_index",
+          "view": "ml__transformer_hi__health_index",
+          "prov": "real",
+          "licence": "ODbL",
+          "citation": "Sample Power Transformers Health Condition Dataset (easonlai), Kaggle; after Arias Vel\u00e1squez & Mej\u00eda Lara, Data in Brief 2020",
+          "rows_out": 470,
+          "manifest_created_at": "2026-11-01T00:59:13+00:00"
+        }
+      ],
+      "split": "time split as M34",
+      "artefact_dir": "ml/artefacts/M33/1",
+      "sha256": {
+        "features.json": "e341329269322df31e7afa96cf83ce5f1568b87985b37882daa0e1437a1c1ffc",
+        "isotonic.joblib": "0ad192032b5da21fbd4ece37210161c0a9de65b0b9c0956f032041e9ab7aaffd",
+        "latest.parquet": "68f02ac581e74f77bb323739da20af78779607db0072b9eaabbb280fb28dbeb8",
+        "metrics.json": "56c817cac478489290313e1bf9c65a642e13543e80c083b9010a54d088dd249f",
+        "model.json": "3b044a98e5b69ccd59c59ae8c5ddd7d15e5770f04be86356475709449d5ec232",
+        "shap_summary.json": "33948ae8029d91e8a971fe80f57ea2471480522c9e0fd31f1a7f4e9d7fb9ae99"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:48:26+00:00",
+      "previous": []
+    },
+    "M3c": {
+      "name": "M3c",
+      "title": "Per-device-class behaviour baseline (N-BaIoT)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "IsolationForest / autoencoder (selected on train)",
+      "module": "karna_ml.models.anomaly",
+      "surface": "device_baseline",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "test.tpr_at_fpr_le_001",
+          "op": ">=",
+          "target": 0.95,
+          "value": 1.0,
+          "pass": true,
+          "desc": "TPR at FPR <= 0.01"
+        }
+      ],
+      "metrics_headline": {
+        "test.tpr_at_fpr_le_001": 1.0
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/iot_nbaiot/nbaiot_device2",
+          "view": "ml__iot_nbaiot__nbaiot_device2",
+          "prov": "replayed",
+          "licence": "CC BY 4.0 (UCI)",
+          "citation": "Y. Meidan et al., N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders, IEEE Pervasive Computing 17(3) 2018",
+          "rows_out": 114109,
+          "manifest_created_at": "2026-11-01T00:58:30+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": "ml/artefacts/M3c/1",
+      "sha256": {
+        "features.json": "998ce6821cb033a8d5238bd4fbb111096a96c612080b3c9a6b54a5f2817cb9d9",
+        "metrics.json": "7bd26eb3c70d106d5f3b2cb2163b167cfe1d487836cde60fda707fcd46582f23",
+        "model.joblib": "b4bf963eed9e571c64bdfb6c6bfcfe2a781c3fdbdd938270a8894bada4720e77",
+        "shap_summary.json": "e4ebb51b21ab9aac4728aafd3101b5fc0e22a8981a5aa353abacb186b30befcc"
+      },
+      "notes": "",
+      "peak_rss_mb": 2511.8,
+      "created_at": "2026-11-01T01:45:34+00:00",
+      "previous": []
+    },
+    "M24": {
+      "name": "M24",
+      "title": "DLMS session classifier",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "rule + decision tree",
+      "module": "karna_ml.models.anomaly",
+      "surface": "dlms",
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "flag_rate_lls_on_us",
+          "op": ">=",
+          "target": 1.0,
+          "value": 1.0,
+          "pass": true,
+          "desc": "flags 100% of LLS-on-Utility-Settings sessions"
+        }
+      ],
+      "metrics_headline": {
+        "flag_rate_lls_on_us": 1.0
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "ml/m24_dlms_session/dlms_pcaps",
+          "view": "ml__m24_dlms_session__dlms_pcaps",
+          "prov": "replayed",
+          "licence": "GPL-2.0",
+          "citation": "as dlms_apdus",
+          "rows_out": 8,
+          "manifest_created_at": "2026-11-01T00:53:37+00:00"
+        },
+        {
+          "dataset": "ami/dlms_sessions",
+          "view": "ami__dlms_sessions",
+          "prov": "real",
+          "licence": "GPL-2.0",
+          "citation": "as dlms_apdus",
+          "rows_out": 8,
+          "manifest_created_at": "2026-11-01T00:53:37+00:00"
+        },
+        {
+          "dataset": "ami/dlms_apdus",
+          "view": "ami__dlms_apdus",
+          "prov": "real",
+          "licence": "GPL-2.0 (pcaps from wireshark-dlms repos)",
+          "citation": "htanwar922/wireshark-dlms, bearxiong99/wireshark-dlms (Gurux client/server)",
+          "rows_out": 1437,
+          "manifest_created_at": "2026-11-01T00:53:37+00:00"
+        }
+      ],
+      "split": "",
+      "artefact_dir": "ml/artefacts/M24/1",
+      "sha256": {
+        "features.json": "2de2be02061491dc46dac84d4cab7656d1e95eead83f7114eceee0bdd2ee5165",
+        "metrics.json": "942044afdab7daad85ab317b3c289d6e5b399e847331a6695499cbaba376a441",
+        "model.joblib": "481506b1cdd2706af7035eac82769272407589b834b4e4fc406ad1613a49080a",
+        "shap_summary.json": "62e5d8b5066f8f87c428fb871041f759fe7b674fd55646df39e2d46273717a43"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:45:58+00:00",
+      "previous": []
+    },
+    "M28": {
+      "name": "M28",
+      "title": "Cloud-API anomaly (CloudTrail)",
+      "version": "1",
+      "status": "trained_no_ground_truth",
+      "algorithm": "IsolationForest on identity-hour sessions",
+      "module": "karna_ml.models.anomaly",
+      "surface": "cloud_api",
+      "gate_pass": null,
+      "gates": [
+        {
+          "metric": "auroc",
+          "op": ">=",
+          "target": 0.85,
+          "value": null,
+          "pass": null,
+          "desc": "AUROC on labelled events (none available)"
+        }
+      ],
+      "metrics_headline": {
+        "auroc": null
+      },
+      "provenance_chip": "historical",
+      "datasets": [
+        {
+          "dataset": "muni/cloudtrail_flaws",
+          "view": "muni__cloudtrail_flaws",
+          "prov": "historical",
+          "licence": "published by Summit Route (formal licence unverified)",
+          "citation": "Scott Piper, flaws.cloud CloudTrail logs (Summit Route, 2020)",
+          "rows_out": 1225784,
+          "manifest_created_at": "2026-11-01T00:55:18+00:00"
+        },
+        {
+          "dataset": "muni/cloudtrail_invictus",
+          "view": "muni__cloudtrail_invictus",
+          "prov": "historical",
+          "licence": "MIT",
+          "citation": "Invictus Incident Response, aws_dataset (2023)",
+          "rows_out": 2900,
+          "manifest_created_at": "2026-11-01T00:55:19+00:00"
+        },
+        {
+          "dataset": "ml/cloud_beth/beth_process",
+          "view": "ml__cloud_beth__beth_process",
+          "prov": "replayed",
+          "licence": "CC0 (Kaggle) / cite authors",
+          "citation": "K. Highnam et al., BETH Dataset: Real Cybersecurity Data for Anomaly Detection Research, ICML UDL workshop 2021",
+          "rows_out": 561842,
+          "manifest_created_at": "2026-11-01T00:59:52+00:00"
+        }
+      ],
+      "split": "flaws: first 80% of hours train / last 20% test; Invictus held out entirely",
+      "artefact_dir": "ml/artefacts/M28/1",
+      "sha256": {
+        "features.json": "0b2e82bb5f1f57433e7a1cc1bbf79f705d7720597f269d0683544d249f4f3498",
+        "metrics.json": "02388d330ae5691eed747d978226c386a3c34948a7f88a6621bea64b6fa35ca1",
+        "model.joblib": "5c0985e772f524994978fb4bf0b91dcf8d93a1fe3f17702874f41e29b98927a5",
+        "shap_summary.json": "3d8d403a97a5780604581951824f48a386073ebffe780d6fe5b1861beed371ed"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:46:00+00:00",
+      "previous": []
+    },
+    "M15": {
+      "name": "M15",
+      "title": "Load forecast (national 48 h quantiles + state daily)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "LightGBM quantile (direct, lags >= 48 h) + LightGBM state daily",
+      "module": "karna_ml.models.grid_models",
+      "surface": null,
+      "gate_pass": true,
+      "gates": [
+        {
+          "metric": "national_hourly.mape_day_ahead_p50",
+          "op": "<=",
+          "target": 4.0,
+          "value": 2.3695018126743417,
+          "pass": true,
+          "desc": ""
+        },
+        {
+          "metric": "state_daily.mape_day_ahead_median_state",
+          "op": "<=",
+          "target": 7.0,
+          "value": 3.299637911726309,
+          "pass": true,
+          "desc": ""
+        },
+        {
+          "metric": "national_hourly.p10_p90_coverage",
+          "op": ">=",
+          "target": 0.75,
+          "value": 0.8329477093937991,
+          "pass": true,
+          "desc": ""
+        },
+        {
+          "metric": "national_hourly.p10_p90_coverage",
+          "op": "<=",
+          "target": 0.85,
+          "value": 0.8329477093937991,
+          "pass": true,
+          "desc": ""
+        }
+      ],
+      "metrics_headline": {
+        "national_hourly.mape_day_ahead_p50": 2.3695018126743417,
+        "state_daily.mape_day_ahead_median_state": 3.299637911726309,
+        "national_hourly.p10_p90_coverage": 0.8329477093937991
+      },
+      "provenance_chip": "real",
+      "datasets": [
+        {
+          "dataset": "ops/nldc_scada_1min",
+          "view": "ops__nldc_scada_1min",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 7718400,
+          "manifest_created_at": "2026-11-01T00:43:31+00:00"
+        },
+        {
+          "dataset": "ops/nldc_hourly_2024_2025",
+          "view": "ops__nldc_hourly_2024_2025",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 12984,
+          "manifest_created_at": "2026-11-01T00:43:32+00:00"
+        },
+        {
+          "dataset": "ops/psp_15min",
+          "view": "ops__psp_15min",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily PSP report"
+          ],
+          "rows_out": 35038,
+          "manifest_created_at": "2026-11-01T00:45:28+00:00"
+        },
+        {
+          "dataset": "ops/posoco_daily_long",
+          "view": "ops__posoco_daily_long",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (POSOCO) daily PSP reports"
+          ],
+          "rows_out": 568865,
+          "manifest_created_at": "2026-11-01T00:42:34+00:00"
+        },
+        {
+          "dataset": "ops/posoco_daily_wide",
+          "view": "ops__posoco_daily_wide",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (POSOCO) daily PSP reports"
+          ],
+          "rows_out": 5048,
+          "manifest_created_at": "2026-11-01T00:42:34+00:00"
+        },
+        {
+          "dataset": "ops/frequency_15min",
+          "view": "ops__frequency_15min",
+          "prov": "real",
+          "licence": [
+            "not stated; attribute"
+          ],
+          "citation": [
+            "Grid Controller of India (NLDC), Daily Frequency Profile"
+          ],
+          "rows_out": 144000,
+          "manifest_created_at": "2026-11-01T00:45:21+00:00"
+        },
+        {
+          "dataset": "weather/hourly",
+          "view": "weather__hourly",
+          "prov": "real",
+          "licence": [],
+          "citation": [],
+          "rows_out": 1674768,
+          "manifest_created_at": "2026-11-01T00:44:10+00:00"
+        }
+      ],
+      "split": "time: last 90 days (national) / 365 days (state) are test",
+      "artefact_dir": "ml/artefacts/M15/1",
+      "sha256": {
+        "features.json": "e50a4692ea4b523cdeab7cd62f20ef857d1a96c39896ee9f9e37ab18c27a2b32",
+        "metrics.json": "974a5468284b9d1698846f84baafa9bc9fe6d01073aeb12824476acf30278669",
+        "q10.txt": "7ada953af0984f29ade40e4d441546b1e2a162745fdcf893a3bb9b163a6148d7",
+        "q50.txt": "5331835fcbd1b256ee7dcf79cac9c9e967115a79fe6037521cbe9ba5c663675e",
+        "q90.txt": "b935992afb195bae6a0cb1f20b1d800d47b70afbaa7d9c5fc8a2c3eccf9615ce",
+        "shap_summary.json": "f9bb65eb952a6e48536453765855ae73fe3ea8aa38355e5134cf18621a3f6223",
+        "state_daily.txt": "0334653044e12b31fbf2cc0d3998f7aa66737fd1b0e1d079af170d3de0f1bf0e"
+      },
+      "notes": "",
+      "peak_rss_mb": 2964.2,
+      "created_at": "2026-11-01T01:46:59+00:00",
+      "previous": []
+    },
+    "M36": {
+      "name": "M36",
+      "title": "Unified cyber-attack model (Karna Cyber Brain)",
+      "version": "1",
+      "status": "trained",
+      "algorithm": "experts + universal flow LightGBM + calibrated LightGBM stacking + IsolationForest novelty",
+      "module": "karna_ml.models.m36_cyber",
+      "surface": null,
+      "gate_pass": false,
+      "gates": [
+        {
+          "metric": "universal.in_distribution.macro_f1",
+          "op": ">=",
+          "target": 0.9,
+          "value": 0.858473153239036,
+          "pass": false,
+          "desc": "M36-U canonical macro-F1 (test)"
+        },
+        {
+          "metric": "universal.lodo.mean_auroc",
+          "op": ">=",
+          "target": 0.85,
+          "value": 0.532623616831016,
+          "pass": false,
+          "desc": "LODO mean attack-vs-normal AUROC"
+        },
+        {
+          "metric": "fusion.replay.macro_f1",
+          "op": ">=",
+          "target": 0.93,
+          "value": 0.8727414985093603,
+          "pass": false,
+          "desc": "M36-F macro-F1 on the replay suite"
+        },
+        {
+          "metric": "fusion.replay.normal_recall",
+          "op": ">=",
+          "target": 0.99,
+          "value": 0.8448344295758675,
+          "pass": false,
+          "desc": "M36-F normal recall on the replay suite"
+        },
+        {
+          "metric": "fusion.replay.ece",
+          "op": "<=",
+          "target": 0.05,
+          "value": 0.05152078488487378,
+          "pass": false,
+          "desc": "expected calibration error"
+        },
+        {
+          "metric": "novelty.withheld_detection",
+          "op": ">=",
+          "target": 0.8,
+          "value": 0.8905472636815921,
+          "pass": true,
+          "desc": "withheld family (ransomware) detection"
+        },
+        {
+          "metric": "novelty.fp_per_day",
+          "op": "<=",
+          "target": 2.0,
+          "value": 0.004735712299824418,
+          "pass": true,
+          "desc": "novel-alert false positives per day on normal replay"
+        }
+      ],
+      "metrics_headline": {
+        "u_macro_f1": 0.858473153239036,
+        "lodo_mean_auroc": 0.532623616831016,
+        "fusion_macro_f1": 0.8727414985093603,
+        "fusion_normal_recall": 0.8448344295758675,
+        "fusion_ece": 0.05152078488487378,
+        "withheld_detection": 0.8905472636815921,
+        "fp_per_day": 0.004735712299824418
+      },
+      "provenance_chip": "replayed",
+      "datasets": [
+        {
+          "dataset": "cyber/attack_ics_revoked_map",
+          "view": "cyber__attack_ics_revoked_map",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 50,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "cyber/attack_ics_technique",
+          "view": "cyber__attack_ics_technique",
+          "prov": "real",
+          "licence": "MITRE ATT&CK Terms of Use (royalty-free, attribution required)",
+          "citation": "MITRE ATT&CK for ICS v20.0 (STIX 2.1, attack-stix-data)",
+          "rows_out": 127,
+          "manifest_created_at": "2026-11-01T00:34:23+00:00"
+        },
+        {
+          "dataset": "ml/ami_theft_sgcc/consumers",
+          "view": "ml__ami_theft_sgcc__consumers",
+          "prov": "real",
+          "licence": "research use (licence unclear; cite SGCC/Zheng et al.)",
+          "citation": "Z. Zheng et al., Wide and Deep Convolutional Neural Networks for Electricity-Theft Detection to Secure Smart Grids, IEEE TII 14(4) 2018 (SGCC data)",
+          "rows_out": 41499,
+          "manifest_created_at": "2026-11-01T00:59:39+00:00"
+        },
+        {
+          "dataset": "ml/ami_theft_sgcc/daily_kwh",
+          "view": "ml__ami_theft_sgcc__daily_kwh",
+          "prov": "real",
+          "licence": "research use (licence unclear; cite SGCC/Zheng et al.)",
+          "citation": "Z. Zheng et al., Wide and Deep Convolutional Neural Networks for Electricity-Theft Detection to Secure Smart Grids, IEEE TII 14(4) 2018 (SGCC data)",
+          "rows_out": 32132348,
+          "manifest_created_at": "2026-11-01T00:59:44+00:00"
+        },
+        {
+          "dataset": "ml/can_ciciov/ciciov2024_windows",
+          "view": "ml__can_ciciov__ciciov2024_windows",
+          "prov": "replayed",
+          "licence": "CIC (cite); Kaggle mirror pushpakattarde/ciciov2024decimalcsv",
+          "citation": null,
+          "rows_out": 28162,
+          "manifest_created_at": "2026-11-01T01:00:03+00:00"
+        },
+        {
+          "dataset": "ml/cloud_beth/beth_process",
+          "view": "ml__cloud_beth__beth_process",
+          "prov": "replayed",
+          "licence": "CC0 (Kaggle) / cite authors",
+          "citation": "K. Highnam et al., BETH Dataset: Real Cybersecurity Data for Anomaly Detection Research, ICML UDL workshop 2021",
+          "rows_out": 561842,
+          "manifest_created_at": "2026-11-01T00:59:52+00:00"
+        },
+        {
+          "dataset": "ml/ics_dnp3/dnp3_cic_120s",
+          "view": "ml__ics_dnp3__dnp3_cic_120s",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "P. Radoglou-Grammatikis et al., DNP3 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7348493",
+          "rows_out": 41590,
+          "manifest_created_at": "2026-11-01T00:55:45+00:00"
+        },
+        {
+          "dataset": "ml/ics_iec104/iec104_apdu_15s",
+          "view": "ml__ics_iec104__iec104_apdu_15s",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "P. Radoglou-Grammatikis et al., IEC 60870-5-104 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7108614",
+          "rows_out": 14346,
+          "manifest_created_at": "2026-11-01T00:55:37+00:00"
+        },
+        {
+          "dataset": "ml/ics_iec104/iec104_cic_15s",
+          "view": "ml__ics_iec104__iec104_cic_15s",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "P. Radoglou-Grammatikis et al., IEC 60870-5-104 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7108614",
+          "rows_out": 15630,
+          "manifest_created_at": "2026-11-01T00:55:33+00:00"
+        },
+        {
+          "dataset": "ml/ics_msu/msu_power_system",
+          "view": "ml__ics_msu__msu_power_system",
+          "prov": "replayed",
+          "licence": "academic use; cite MSU/ORNL (no explicit licence)",
+          "citation": "T. Morris, S. Pan, U. Adhikari, R. Borges et al., Power System Attack Datasets, Mississippi State Univ. & ORNL, 2014",
+          "rows_out": 78368,
+          "manifest_created_at": "2026-11-01T00:56:02+00:00"
+        },
+        {
+          "dataset": "ml/iomt_ecu_ioht/ecu_ioht",
+          "view": "ml__iomt_ecu_ioht__ecu_ioht",
+          "prov": "replayed",
+          "licence": "CC BY-NC-ND 4.0 (Kaggle)",
+          "citation": "M. Ahmed et al., ECU-IoHT: A dataset for analyzing cyberattacks in Internet of Health Things, Ad Hoc Networks 122 (2021)",
+          "rows_out": 25814,
+          "manifest_created_at": "2026-11-01T00:59:55+00:00"
+        },
+        {
+          "dataset": "ml/iomt_wustl_ehms/wustl_ehms_2020",
+          "view": "ml__iomt_wustl_ehms__wustl_ehms_2020",
+          "prov": "replayed",
+          "licence": "academic use; cite WUSTL",
+          "citation": "A. A. Hady et al., Intrusion Detection System for Healthcare Systems Using Medical and Network Data: A Comparison Study, IEEE Access 8 (2020)",
+          "rows_out": 16318,
+          "manifest_created_at": "2026-11-01T00:59:53+00:00"
+        },
+        {
+          "dataset": "ml/iot_ciciot2023/ciciot2023_partial",
+          "view": "ml__iot_ciciot2023__ciciot2023_partial",
+          "prov": "replayed",
+          "licence": "CIC (cite); Kaggle partial mirror",
+          "citation": "E. C. P. Neto et al., CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment, Sensors 23(13) 2023",
+          "rows_out": 983019,
+          "manifest_created_at": "2026-11-01T00:58:17+00:00"
+        },
+        {
+          "dataset": "ml/iot_diad/cic_iot_diad2024_sample",
+          "view": "ml__iot_diad__cic_iot_diad2024_sample",
+          "prov": "replayed",
+          "licence": "CIC (cite)",
+          "citation": "M. Rabbani et al., CIC IoT-DIAD 2024, Canadian Institute for Cybersecurity, UNB (2024)",
+          "rows_out": 42049,
+          "manifest_created_at": "2026-11-01T00:58:46+00:00"
+        },
+        {
+          "dataset": "ml/iot_edge/edge_iiotset_ml",
+          "view": "ml__iot_edge__edge_iiotset_ml",
+          "prov": "replayed",
+          "licence": "CC BY-NC-SA 4.0 (Kaggle)",
+          "citation": "M. A. Ferrag et al., Edge-IIoTset, IEEE Access 10 (2022), doi:10.1109/ACCESS.2022.3165809",
+          "rows_out": 152245,
+          "manifest_created_at": "2026-11-01T00:56:11+00:00"
+        },
+        {
+          "dataset": "ml/iot_iot23/iot23_conn",
+          "view": "ml__iot_iot23__iot23_conn",
+          "prov": "replayed",
+          "licence": "CC BY (Stratosphere Lab); cite authors",
+          "citation": "S. Garcia, A. Parmisano, M. J. Erquiaga, IoT-23: A labeled dataset with malicious and benign IoT network traffic, Zenodo 2020, doi:10.5281/zenodo.4743746",
+          "rows_out": 34641,
+          "manifest_created_at": "2026-11-01T00:58:34+00:00"
+        },
+        {
+          "dataset": "ml/iot_mqtt/mqttset_reduced",
+          "view": "ml__iot_mqtt__mqttset_reduced",
+          "prov": "replayed",
+          "licence": "academic use; cite authors (Kaggle mirror)",
+          "citation": "I. Vaccari et al., MQTTset, a New Dataset for Machine Learning Techniques on MQTT, Sensors 20(22) 2020",
+          "rows_out": 123373,
+          "manifest_created_at": "2026-11-01T00:58:43+00:00"
+        },
+        {
+          "dataset": "ml/iot_nbaiot/nbaiot_device2",
+          "view": "ml__iot_nbaiot__nbaiot_device2",
+          "prov": "replayed",
+          "licence": "CC BY 4.0 (UCI)",
+          "citation": "Y. Meidan et al., N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders, IEEE Pervasive Computing 17(3) 2018",
+          "rows_out": 114109,
+          "manifest_created_at": "2026-11-01T00:58:30+00:00"
+        },
+        {
+          "dataset": "ml/iot_ton/ton_iot_network",
+          "view": "ml__iot_ton__ton_iot_network",
+          "prov": "replayed",
+          "licence": "CC BY 4.0 (Kaggle mirror; cite UNSW)",
+          "citation": "N. Moustafa, TON_IoT datasets, UNSW Canberra (2021); A. Alsaedi et al., IEEE Access 8 (2020)",
+          "rows_out": 105621,
+          "manifest_created_at": "2026-11-01T00:56:17+00:00"
+        },
+        {
+          "dataset": "ml/iot_wustl/wustl_iiot_2021",
+          "view": "ml__iot_wustl__wustl_iiot_2021",
+          "prov": "replayed",
+          "licence": "academic use; cite WUSTL",
+          "citation": "M. Zolanvari, M. Teixeira, L. Gupta, K. Khan, R. Jain, WUSTL-IIOT-2021, Washington Univ. in St. Louis (2021)",
+          "rows_out": 1172269,
+          "manifest_created_at": "2026-11-01T00:57:53+00:00"
+        },
+        {
+          "dataset": "ml/iot_xiiotid/x_iiotid",
+          "view": "ml__iot_xiiotid__x_iiotid",
+          "prov": "replayed",
+          "licence": "academic use; cite authors",
+          "citation": "M. Al-Hawawreh, E. Sitnikova, N. Aboutorab, X-IIoTID: A Connectivity-Agnostic and Device-Agnostic Intrusion Data Set for Industrial IoT, IEEE IoT J. 9(5) 2022",
+          "rows_out": 734613,
+          "manifest_created_at": "2026-11-01T00:57:20+00:00"
+        },
+        {
+          "dataset": "ml/m18_theft/lcl_synthetic",
+          "view": "ml__m18_theft__lcl_synthetic",
+          "prov": "synthetic",
+          "licence": "ODbL-1.0 (derived from LCL); synthetic manipulations by Karna",
+          "citation": "LCL + patterns after Jokar et al. 2016 / IEEE DataPort Synthetic Smart Meter Attack",
+          "rows_out": 549200,
+          "manifest_created_at": "2026-11-01T00:54:00+00:00"
+        },
+        {
+          "dataset": "ml/m19_v2x_misbehaviour/veremi_ext",
+          "view": "ml__m19_v2x_misbehaviour__veremi_ext",
+          "prov": "replayed",
+          "licence": "CC-BY-4.0",
+          "citation": "VeReMi Extension",
+          "rows_out": 992761,
+          "manifest_created_at": "2026-11-01T00:51:28+00:00"
+        },
+        {
+          "dataset": "ml/m21_water_process/hai_2305",
+          "view": "ml__m21_water_process__hai_2305",
+          "prov": "replayed",
+          "licence": "CC BY-SA 4.0",
+          "citation": "HAI Security Dataset 23.05 (NSR/ETRI), https://github.com/icsdataset/hai",
+          "rows_out": 410400,
+          "manifest_created_at": "2026-11-01T00:52:33+00:00"
+        },
+        {
+          "dataset": "ml/m21_water_process/swat",
+          "view": "ml__m21_water_process__swat",
+          "prov": "replayed",
+          "licence": "iTrust terms \u2013 prototype use only, cite",
+          "citation": "Goh et al., SWaT (2016), iTrust SUTD",
+          "rows_out": 946719,
+          "manifest_created_at": "2026-11-01T00:53:30+00:00"
+        },
+        {
+          "dataset": "ml/m21_water_process/wadi",
+          "view": "ml__m21_water_process__wadi",
+          "prov": "replayed",
+          "licence": "iTrust terms (Kaggle mirror) \u2013 prototype use only, cite; no redistribution",
+          "citation": "Ahmed, Palleti, Mathur. WADI (2017), iTrust SUTD",
+          "rows_out": 172801,
+          "manifest_created_at": "2026-11-01T00:52:37+00:00"
+        },
+        {
+          "dataset": "ml/m24_dlms_session/dlms_pcaps",
+          "view": "ml__m24_dlms_session__dlms_pcaps",
+          "prov": "replayed",
+          "licence": "GPL-2.0",
+          "citation": "as dlms_apdus",
+          "rows_out": 8,
+          "manifest_created_at": "2026-11-01T00:53:37+00:00"
+        },
+        {
+          "dataset": "ml/m25_http/cicids2017_web",
+          "view": "ml__m25_http__cicids2017_web",
+          "prov": "replayed",
+          "licence": "CC-BY-NC-SA (CIC)",
+          "citation": "Sharafaldin et al., CIC-IDS2017 (UNB CIC)",
+          "rows_out": 155820,
+          "manifest_created_at": "2026-11-01T00:54:05+00:00"
+        },
+        {
+          "dataset": "ml/m25_http/csic2010",
+          "view": "ml__m25_http__csic2010",
+          "prov": "replayed",
+          "licence": "research use (Kaggle: copyright-authors)",
+          "citation": "Gim\u00e9nez, P\u00e9rez Villegas, \u00c1lvarez Mara\u00f1\u00f3n. HTTP DATASET CSIC 2010",
+          "rows_out": 61065,
+          "manifest_created_at": "2026-11-01T00:54:02+00:00"
+        },
+        {
+          "dataset": "ml/m26_ddos/cicddos2019",
+          "view": "ml__m26_ddos__cicddos2019",
+          "prov": "replayed",
+          "licence": "CC-BY-NC-SA (CIC)",
+          "citation": "Sharafaldin et al., CIC-DDoS2019 (UNB CIC)",
+          "rows_out": 426076,
+          "manifest_created_at": "2026-11-01T00:54:14+00:00"
+        },
+        {
+          "dataset": "ml/m27_url/urls_unified",
+          "view": "ml__m27_url__urls_unified",
+          "prov": "real",
+          "licence": "as urls_unified",
+          "citation": "as urls_unified",
+          "rows_out": 927391,
+          "manifest_created_at": "2026-11-01T00:54:22+00:00"
+        },
+        {
+          "dataset": "ml/m7_can_ids/car_hacking",
+          "view": "ml__m7_can_ids__car_hacking",
+          "prov": "replayed",
+          "licence": "Research-only (HCRL; Kaggle mirror claims MIT)",
+          "citation": "Seo, Song, Kim. GIDS (2018), HCRL Car-Hacking Dataset",
+          "rows_out": 17558346,
+          "manifest_created_at": "2026-11-01T00:52:07+00:00"
+        },
+        {
+          "dataset": "ml/m8_batadal/batadal",
+          "view": "ml__m8_batadal__batadal",
+          "prov": "replayed",
+          "licence": "BATADAL terms (public competition data, cite)",
+          "citation": "Taormina et al., BATADAL (J. Water Resour. Plann. Manage., 2018), batadal.net",
+          "rows_out": 15027,
+          "manifest_created_at": "2026-11-01T00:53:31+00:00"
+        },
+        {
+          "dataset": "ml/telecom_5g/nidd_5g",
+          "view": "ml__telecom_5g__nidd_5g",
+          "prov": "replayed",
+          "licence": "CC BY 4.0",
+          "citation": "S. Samarakoon et al., 5G-NIDD: A Comprehensive Network Intrusion Detection Dataset Generated over 5G Wireless Network, IEEE DataPort 2022",
+          "rows_out": 541763,
+          "manifest_created_at": "2026-11-01T00:56:45+00:00"
+        },
+        {
+          "dataset": "muni/cloudtrail_flaws",
+          "view": "muni__cloudtrail_flaws",
+          "prov": "historical",
+          "licence": "published by Summit Route (formal licence unverified)",
+          "citation": "Scott Piper, flaws.cloud CloudTrail logs (Summit Route, 2020)",
+          "rows_out": 1225784,
+          "manifest_created_at": "2026-11-01T00:55:18+00:00"
+        },
+        {
+          "dataset": "muni/cloudtrail_invictus",
+          "view": "muni__cloudtrail_invictus",
+          "prov": "historical",
+          "licence": "MIT",
+          "citation": "Invictus Incident Response, aws_dataset (2023)",
+          "rows_out": 2900,
+          "manifest_created_at": "2026-11-01T00:55:19+00:00"
+        }
+      ],
+      "split": "per-dataset capture/time splits; experts trained on train, fusion on experts' test predictions, evaluated on replay",
+      "artefact_dir": "ml/artefacts/M36/1",
+      "sha256": {
+        "class_to_technique_resolved.json": "67e8391c9c160bc305f18f8c87088ea8b54cf30418c94a1adac50bc6cc9cefb3",
+        "features.json": "bb3eeebf6be21fd28639c8ae8bad6926def8335880a7cb8399d4e4ce84fcfa65",
+        "fusion.txt": "614c951d7414a2a0adcb10534688f2b7b3084437e5b81a49751ceae6ddc10c2f",
+        "metrics.json": "b9129db12cb6767b76811c3a55d3aef1794e11e3e6e5204c26aac48aa8df2663",
+        "novelty.joblib": "67e327c3c8ca622818aba265d756a1bee0ec5607eb74b260ee871eafcd75da4d",
+        "rank_quantiles.json": "14ec00f7b46b825067da7a331d4d7df069df8f23de4734b9acc351adf175e399",
+        "shap_summary.json": "e3b6a398c4037653a655059db14826f825e9f866d3fffb7cc846adc54d4febc7",
+        "universal.txt": "50567c7430a553ba2f9f97d86f11d532e7dce1e30bf88e8223bac8b2ba07fe78"
+      },
+      "notes": "",
+      "peak_rss_mb": 2755.7,
+      "created_at": "2026-11-01T02:05:07+00:00",
+      "previous": []
+    }
+  },
+  "updated_at": "2026-11-01T02:05:13+00:00"
+}

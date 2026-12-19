@@ -1,0 +1,607 @@
+# GENERATED from the original constants, then the source of truth for build_fleet.py (31 Oct 2026).
+version: fleet-1.0
+about: WP-D3 synthetic fleet parameters. The generator reads only this file; change values here.
+classes:
+  rtu:
+    purdue: 2
+    zone: station_lan
+    protocols:
+    - iec104
+    - dnp3
+    - modbus
+    csaf_product_regex: RTU|SICAM|Saitel|D20|RTU5|Remote Terminal|ELOP|SCALANCE|Gateway
+    base_criticality: 4
+  ied:
+    purdue: 1
+    zone: process
+    protocols:
+    - iec61850_mms
+    - iec61850_goose
+    csaf_product_regex: SIPROTEC|Relion|RE[FLDT]6|MiCOM|Easergy P|SEL-|Multilin|[Pp]rotection|[Rr]elay
+    base_criticality: 4
+  pmu:
+    purdue: 1
+    zone: process
+    protocols:
+    - c37118
+    csaf_product_regex: PMU|Phasor|SEL-4|Multilin N60|RES670|SIPROTEC 5
+    base_criticality: 4
+  transformer_monitor:
+    purdue: 1
+    zone: process
+    protocols:
+    - modbus
+    - iec61850_mms
+    csaf_product_regex: TXpert|CoreSense|[Tt]ransformer|SITRAM|[Mm]onitor
+    base_criticality: 3
+  dt_meter:
+    purdue: 1
+    zone: cellular_edge
+    protocols:
+    - dlms
+    - mqtt
+    csaf_product_regex: '[Mm]eter|PowerLogic|ION|PM[0-9]'
+    base_criticality: 2
+  feeder_meter_agg:
+    purdue: 1
+    zone: cellular_edge
+    protocols:
+    - dlms
+    csaf_product_regex: '[Mm]eter|PowerLogic'
+    base_criticality: 2
+  tower_iot:
+    purdue: 1
+    zone: cellular_edge
+    protocols:
+    - mqtt
+    - nbiot
+    csaf_product_regex: IoT|[Ss]ensor|Gateway|Milesight|Teltonika
+    base_criticality: 2
+  ems_scada:
+    purdue: 3
+    zone: control_centre
+    protocols:
+    - iccp
+    - opcua
+    - iec104
+    csaf_product_regex: SCADA|Spectrum|Network Manager|MicroSCADA|EcoStruxure|Zenon|iFIX|CIMPLICITY|WinCC
+    base_criticality: 5
+  historian:
+    purdue: 3
+    zone: control_centre
+    protocols:
+    - opcua
+    - https
+    csaf_product_regex: Historian|PI Server|Aveva|AVEVA|Wonderware
+    base_criticality: 4
+  hmi:
+    purdue: 2
+    zone: station_lan
+    protocols:
+    - opcua
+    - vnc
+    csaf_product_regex: HMI|WinCC|Panel|PanelView|Vijeo|GOT
+    base_criticality: 3
+  jump_host:
+    purdue: 3.5
+    zone: dmz
+    protocols:
+    - rdp
+    - ssh
+    csaf_product_regex: Remote|RDP|Secure Access|SINEMA|Ewon|Talk2M
+    base_criticality: 4
+  vendor_vpn:
+    purdue: 3.5
+    zone: dmz
+    protocols:
+    - ipsec
+    - ssl_vpn
+    csaf_product_regex: VPN|SINEMA Remote|FortiGate|Pulse|Ewon|SCALANCE M
+    base_criticality: 4
+  ami_hes:
+    purdue: 4
+    zone: cloud
+    protocols:
+    - https
+    - dlms
+    csaf_product_regex: Head.?End|HES|MDM|Meter Data|EcoStruxure|Itron|Landis
+    base_criticality: 5
+  water_plc:
+    purdue: 1
+    zone: process
+    protocols:
+    - modbus
+    - s7comm
+    csaf_product_regex: SIMATIC S7|Modicon|ControlLogix|CompactLogix|MicroLogix|Micro8|M2[24]1|PLC
+    base_criticality: 4
+  water_rtu:
+    purdue: 2
+    zone: cellular_edge
+    protocols:
+    - modbus
+    - mqtt
+    csaf_product_regex: RTU|Gateway|SCALANCE|Moxa|Ewon
+    base_criticality: 3
+  iomt_gateway:
+    purdue: 2
+    zone: hospital_lan
+    protocols:
+    - hl7
+    - mqtt
+    - dicom
+    csaf_product_regex: '[Ii]nfusion|[Pp]atient|[Mm]onitor|Alaris|IntelliVue|CARESCAPE|BD |Pump'
+    base_criticality: 4
+  telecom_controller:
+    purdue: 2
+    zone: telecom
+    protocols:
+    - snmp
+    - netconf
+    csaf_product_regex: '[Rr]outer|[Ss]witch|RUGGEDCOM|Moxa|Hirschmann|Cisco|SCALANCE'
+    base_criticality: 3
+  transport_scada:
+    purdue: 2
+    zone: station_lan
+    protocols:
+    - modbus
+    - iec104
+    - can
+    csaf_product_regex: SCADA|SIMATIC|Modicon|WinCC|CompactLogix
+    base_criticality: 4
+  cctv_nvr:
+    purdue: 1
+    zone: city_edge
+    protocols:
+    - rtsp
+    - http
+    - onvif
+    csaf_product_regex: '[Cc]amera|NVR|DVR|Mobotix|Axis|Hikvision|Dahua|Vivotek'
+    base_criticality: 2
+  streetlight_ccms:
+    purdue: 1
+    zone: city_edge
+    protocols:
+    - mqtt
+    - http
+    csaf_product_regex: '[Ll]ight|Gateway|IoT|Milesight|Teltonika|Advantech'
+    base_criticality: 2
+  iccc_server:
+    purdue: 3
+    zone: control_centre
+    protocols:
+    - https
+    - rtsp
+    - mqtt
+    csaf_product_regex: SCADA|EcoStruxure|Desigo|Siveillance|Genetec|Video
+    base_criticality: 4
+  cloud_workload:
+    purdue: 4
+    zone: cloud
+    protocols:
+    - https
+    csaf_product_regex: Server|Portal|Web|Cloud|Kubernetes|Linux
+    base_criticality: 3
+secure_variant:
+  iec104: iec62351
+  dnp3: dnp3_sav5
+  modbus: modbus_tls
+  mqtt: mqtt_tls
+  dlms: dlms_hls_gmac
+  opcua: opcua_sign_encrypt
+  http: https
+  snmp: snmpv3
+  vnc: vnc_tls
+  iec61850_mms: iec62351_mms
+  iec61850_goose: iec62351_goose_r_gmac
+protocol_ports:
+  iec104: 2404
+  dnp3: 20000
+  modbus: 502
+  s7comm: 102
+  mqtt: 1883
+  dlms: 4059
+  opcua: 4840
+  iccp: 102
+  https: 443
+  http: 80
+  snmp: 161
+  ssh: 22
+  rdp: 3389
+  vnc: 5900
+  rtsp: 554
+  onvif: 80
+  hl7: 2575
+  dicom: 104
+  c37118: 4712
+  iec61850_mms: 102
+  netconf: 830
+  ipsec: 500
+  ssl_vpn: 443
+  nbiot: 5683
+  can: 0
+  iec61850_goose: 0
+ot_vendor_dirichlet:
+  Siemens: 30
+  Hitachi Energy / ABB: 30
+  Schneider Electric / AVEVA: 20
+  GE / GE Vernova: 15
+  SEL: 5
+class_vendor_pool:
+  dt_meter:
+  - Secure Meters (IN)
+  - Genus Power (IN)
+  - L&T (IN)
+  - HPL (IN)
+  - Schneider Electric / AVEVA
+  - Siemens
+  feeder_meter_agg:
+  - Secure Meters (IN)
+  - Genus Power (IN)
+  - Schneider Electric / AVEVA
+  tower_iot:
+  - Milesight
+  - Teltonika
+  - Advantech
+  - Moxa
+  water_plc:
+  - Siemens
+  - Schneider Electric / AVEVA
+  - Rockwell Automation
+  - Mitsubishi Electric
+  - Delta Electronics
+  water_rtu:
+  - Moxa
+  - Siemens
+  - Advantech
+  - Phoenix Contact
+  iomt_gateway:
+  - GE HealthCare
+  - Philips
+  - Becton, Dickinson and Company (BD)
+  - Medtronic
+  - Baxter
+  telecom_controller:
+  - Cisco
+  - Siemens
+  - Moxa
+  - Hirschmann
+  - Nokia (no CSAF)
+  transport_scada:
+  - Siemens
+  - Schneider Electric / AVEVA
+  - Rockwell Automation
+  - Mitsubishi Electric
+  cctv_nvr:
+  - Hikvision
+  - Dahua
+  - Mobotix
+  - Axis
+  - CP Plus (IN)
+  streetlight_ccms:
+  - Milesight
+  - Teltonika
+  - Advantech
+  - Signify (no CSAF)
+  ami_hes:
+  - Schneider Electric / AVEVA
+  - Siemens
+  - Landis+Gyr
+  - Itron
+  - Kalkitech (IN)
+  cloud_workload:
+  - Linux / open source
+  - Microsoft
+  - Red Hat
+vendor_country:
+  Siemens: DE
+  Hitachi Energy / ABB: CH
+  Schneider Electric / AVEVA: FR
+  GE / GE Vernova: US
+  SEL: US
+  Rockwell Automation: US
+  Mitsubishi Electric: JP
+  Delta Electronics: TW
+  Moxa: TW
+  Advantech: TW
+  Phoenix Contact: DE
+  Milesight: CN
+  Teltonika: LT
+  Hikvision: CN
+  Dahua: CN
+  Mobotix: DE
+  Axis: SE
+  GE HealthCare: US
+  Philips: NL
+  Becton, Dickinson and Company (BD): US
+  Medtronic: US
+  Baxter: US
+  Cisco: US
+  Hirschmann: DE
+  Landis+Gyr: CH
+  Itron: US
+  Microsoft: US
+  Red Hat: US
+prior_reference_countries:
+- CN
+synthetic_names:
+  first:
+  - Aarav
+  - Vivaan
+  - Aditya
+  - Arjun
+  - Sai
+  - Reyansh
+  - Krishna
+  - Ishaan
+  - Rohan
+  - Kabir
+  - Ananya
+  - Diya
+  - Saanvi
+  - Aadhya
+  - Kavya
+  - Meera
+  - Priya
+  - Nandini
+  - Lakshmi
+  - Fatima
+  - Imran
+  - Zoya
+  - Harpreet
+  - Gurpreet
+  - Joseph
+  - Mary
+  - Anil
+  - Sunita
+  - Ramesh
+  - Suresh
+  - Kiran
+  - Deepa
+  - Vikram
+  - Pooja
+  - Rahul
+  - Neha
+  - Manoj
+  - Asha
+  - Tenzin
+  - Lalremruati
+  - Bikash
+  - Pranab
+  - Selvi
+  - Murugan
+  - Ravi
+  last:
+  - Sharma
+  - Verma
+  - Gupta
+  - Patel
+  - Reddy
+  - Nair
+  - Iyer
+  - Rao
+  - Das
+  - Bose
+  - Singh
+  - Khan
+  - Ali
+  - Joshi
+  - Kulkarni
+  - Deshmukh
+  - Pillai
+  - Menon
+  - Chatterjee
+  - Mukherjee
+  - Yadav
+  - Mishra
+  - Pandey
+  - Gill
+  - Sandhu
+  - Fernandes
+  - D'Souza
+  - Hazarika
+  - Sangma
+  - Lyngdoh
+  - Naidu
+  - Gowda
+  - Shetty
+  - Thakur
+csaf_candidates_per_vendor_class: 40
+device:
+  patch_lag_lognormal_median_days: 300
+  patch_lag_sigma: 0.7
+  patch_lag_cap_days: 3650
+  eol_p: 0.15
+  eol_extra_age_days:
+  - 365
+  - 1800
+  secured_p_iec104_dnp3: 0.3
+  secured_p_other: 0.55
+  secure_legacy_protocols:
+  - iec104
+  - dnp3
+  exposed_p:
+    edge: 0.12
+    dmz_cloud: 0.04
+    other: 0.02
+  edge_zones:
+  - cellular_edge
+  - city_edge
+  dmz_zones:
+  - dmz
+  - cloud
+  firmware_signed_p: 0.6
+  telnet_open_p: 0.08
+  default_creds_changed_p: 0.88
+  vendor_remote_access_p:
+    le_purdue3: 0.2
+    above: 0.05
+  logging_capable_p:
+    ge_purdue2: 0.85
+    below: 0.45
+  ntp_sources:
+    nic_npl: 0.45
+    gps: 0.3
+    local: 0.15
+    none: 0.1
+  trusted_if_prior_reference_p: 0.5
+  lab_certificates:
+    CPRI: 0.35
+    ERDA: 0.2
+    YMPL: 0.15
+    none: 0.3
+  iec62443_p:
+    le_purdue2: 0.35
+    above: 0.2
+  sbom_p: 0.4
+  hbom_p: 0.25
+  firmware_version_ranges:
+  - - 1
+    - 9
+  - - 0
+    - 20
+  - - 0
+    - 50
+  fallback_model_gen_range:
+  - 2
+  - 6
+grid:
+  rtu_min_kv: 66
+  rtu_count:
+    lt220: 1
+    ge220: 2
+  rtu_live_kv: 220
+  rtu_live_p_below: 0.15
+  ied_min_kv: 220
+  ied_range:
+    ge400:
+    - 4
+    - 21
+    lt400:
+    - 4
+    - 9
+  ied_live_per_site: 1
+  pmu_sites: 351
+  pmu_min_kv: 400
+  pmu_per_site:
+  - 3
+  - 5
+  transformer_monitor_min_kv: 132
+  transformer_monitor_range:
+  - 1
+  - 4
+  transformer_live_kv: 400
+  transformer_live_p_below: 0.2
+  distribution_max_kv: 132
+  feeders_per_substation:
+  - 2
+  - 5
+  feeder_kv:
+    le66: 11.0
+    above: 33.0
+  feeder_meter_live_p: 0.1
+  consumers_per_feeder:
+  - 800
+  - 6000
+  dts_per_feeder:
+  - 1
+  - 4
+  dt_jitter_deg: 0.02
+  dt_kva:
+  - 25
+  - 63
+  - 100
+  - 160
+  - 250
+  - 315
+  - 500
+  dt_install_year:
+  - 1995
+  - 2025
+  dt_meter_live_p: 0.08
+  tower_iot_count: 2000
+essential:
+  water_plc_kinds:
+  - water_treatment
+  - pumping_station
+  - wastewater_treatment
+  water_plc_range:
+  - 1
+  - 4
+  water_plc_live_p: 0.3
+  water_rtu_p: 0.3
+  water_rtu_live_p: 0.1
+  hospital_big_beds: 50
+  hospital_big_name_regex: AIIMS|Medical College|District Hospital|General Hospital|Institute
+  hospital_small_iomt_p: 0.08
+  telecom_live_p: 0.2
+  transport_kinds:
+  - metro_station
+  - airport
+  transport_other_p: 0.1
+  transport_live_kinds:
+  - metro_station
+  cloud_workloads_per_dc: 2
+smart_city:
+  top_n_cities: 100
+  demo_cities:
+  - Bengaluru
+  - Pune
+  - Delhi
+  - Bhubaneswar
+  cameras:
+    demo: 40
+    other: 8
+  camera_live_other: 2
+  streetlights:
+    demo: 20
+    other: 4
+  jitter_deg: 0.05
+  list_basis: top-100 cities by OSM population (proxy for the Smart Cities Mission list)
+org:
+  circles_range:
+  - 2
+  - 10
+  substations_per_circle_per_discom: 60
+  towns_per_circle: 6
+  divisions_per_circle: 3
+  subdivisions_per_division: 2
+  subdivision_jitter_deg: 0.08
+  stu_min_kv: 220
+  stu_every_nth: 8
+  pgcil_min_kv: 400
+  pgcil_every_nth: 2
+  crew_size:
+  - 2
+  - 5
+  designations:
+  - Junior Engineer
+  - Lineman
+  - Assistant Engineer
+  - Technician
+  shifts:
+  - 06-14
+  - 14-22
+  - 22-06
+  phone_prefix: +91 9
+  skills:
+    discom: lt,11kv,33kv,dt,meter
+    stu: ehv,relay,scada,ict
+    pgcil: ehv,765kv,relay,pmu,line
+
+# Live signal behaviour of the simulated transformer fleet (simulator/packs/grid_fleet.py).
+# Only a share of transformers follow a run-to-failure gas series (the Katser DGA set is all failing units); the rest
+# report healthy levels. IEEE C57.104-2019 typical (90th percentile) values: C2H2 about 1 ppm, H2 tens of ppm.
+transformer_dga:
+  degrading_share: 0.06          # share of transformers whose gases follow a degrading series
+  healthy_c2h2_ppm: [0.0, 0.8]   # healthy units: per-unit level inside this range, small drift
+  healthy_h2_ppm: [5.0, 60.0]
+  healthy_life_frac: [0.05, 0.4] # health index = 100 x (1 - life fraction)
+
+# Which control centre a field controller reports to, by target domain (config/domains.yaml device_class):
+# grid devices -> their SLDC EMS/SCADA; traffic and water controllers -> the nearest city ICCC in the same state
+# (Smart Cities Mission integrates traffic and water SCADA in the city's Integrated Command and Control Centre);
+# a state without a smart-city ICCC falls back to the nearest ICCC anywhere.
+control_hub:
+  grid: sldc_ems
+  its: city_iccc
+  water: city_iccc

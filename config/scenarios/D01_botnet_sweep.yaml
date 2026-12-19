@@ -1,0 +1,35 @@
+# D1 Botnet sweep on smart-city and tower IoT (attack A1: Mirai-style default-credential recruitment).
+# Replays CICIoT2023 / N-BaIoT / IoT-23 / X-IIoTID test-pool rows on real live devices in Karnataka (Bengaluru ICCC
+# area). Ground truth: sim.truth.D1. Seeded and deterministic.
+id: D1
+title: Botnet sweep on smart-city and tower IoT
+attacks: [A1]
+seed: 101
+time_scale: 1.0
+duration_s: 420
+story: Scans light up across a state; devices still on default credentials are recruited; Lakshya points to an exposed cellular gateway next to a 400 kV substation.
+targets:
+  cameras: {select: {class: cctv_nvr, sldc_code: KA}, pick: 6}
+  streetlights: {select: {class: streetlight_ccms, sldc_code: KA}, pick: 4}
+  towers_default_creds: {select: {class: tower_iot, sldc_code: KA, creds_changed: false}, pick: 4}
+steps:
+  - {id: scan, at_s: 0, action: replay_flows, target: cameras, dataset: ml/iot_ciciot2023/ciciot2023_partial, label: recon_scan, count: 40, rate_per_s: 2, techniques: [T0846, T0883]}
+  - {id: scan_towers, at_s: 10, action: replay_flows, target: towers_default_creds, dataset: ml/iot_xiiotid/x_iiotid, label: recon_scan, count: 20, rate_per_s: 1, techniques: [T0846]}
+  - {id: brute, at_s: 40, action: replay_flows, target: towers_default_creds, dataset: ml/iot_ciciot2023/ciciot2023_partial, label: brute_force, count: 20, rate_per_s: 1, techniques: [T0812]}
+  - {id: default_login, at_s: 60, action: sec_event, target: towers_default_creds, kind: default_creds, count: 4, rate_per_s: 0.5, canonical_class: brute_force, details: {protocol: telnet, port: 23, username: admin, outcome: success}, techniques: [T0812]}
+  - {id: recruit, at_s: 90, action: replay_flows, target: cameras, dataset: ml/iot_nbaiot/nbaiot_device2, label: botnet, count: 60, rate_per_s: 2, techniques: [T0869]}
+  - {id: c2, at_s: 120, action: replay_flows, target: streetlights, dataset: ml/iot_iot23/iot23_conn, label: botnet, count: 30, rate_per_s: 1, techniques: [T0869, T0884]}
+  - {id: flood, at_s: 180, action: replay_flows, target: cameras, dataset: ml/iot_ciciot2023/ciciot2023_partial, label: dos_ddos, count: 120, rate_per_s: 4, techniques: [T0814]}
+expected_detections:
+  sentinel:
+    - {step: scan, canonical_class: recon_scan, techniques: [T0846], within_s: 60, min_priority: P3}
+    - {step: brute, canonical_class: brute_force, within_s: 60, min_priority: P3}
+    - {step: default_login, canonical_class: brute_force, techniques: [T1694.001], within_s: 60, min_priority: P2}
+    - {step: recruit, canonical_class: botnet, within_s: 60, min_priority: P2}
+    - {step: c2, canonical_class: botnet, within_s: 60, min_priority: P2}
+    - {step: flood, canonical_class: dos_ddos, techniques: [T0814], within_s: 60, min_priority: P2}
+  alerts: []
+proactive:
+  lakshya_target: towers_default_creds
+  recommendation: rotate_creds
+  claim: devices with default credentials are ranked first before the sweep; rotating them makes the brute-force step fail

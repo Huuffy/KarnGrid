@@ -1,0 +1,18 @@
+# D4 Insider tampering with the audit log. A DB superuser rewrites who acknowledged an alert; the hash chain
+# and the ledger anchor must expose the exact row. Reset restores the original actor (chain valid again).
+id: D4
+title: Insider tampering with the audit log
+attacks: []
+seed: 404
+time_scale: 1.0
+duration_s: 300
+story: A DB superuser rewrites who acknowledged an alert; the ledger mismatch is shown at the exact row.
+targets:
+  control_centre: {select: {class: ems_scada, sldc_code: DL}, pick: 1}
+steps:
+  - {id: rewrite, at_s: 5, action: audit_tamper, target: control_centre, action_like: "%ack%", new_actor: dba.superuser, techniques: [T0809]}
+expected_detections:
+  ledger:
+    - {step: rewrite, event: chain_broken, within_s: 300}
+  sentinel:
+    - {step: rewrite, canonical_class: integrity, within_s: 300, min_priority: P1}

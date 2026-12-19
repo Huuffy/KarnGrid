@@ -1,0 +1,12 @@
+# Threat-news feed endpoints for the intel service. Live fetching is polite and off in tests
+# (recorded fixtures only). Change endpoints here, never in code.
+live_urls:
+  cisa_ics: https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml
+  nvd: https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=scada&resultsPerPage=50
+  siemens_productcert: https://cert-portal.siemens.com/productcert/rss/advisories.atom
+  thehackernews: https://feeds.feedburner.com/TheHackersNews
+  bleepingcomputer: https://www.bleepingcomputer.com/feed/
+  securityweek_ics: https://www.securityweek.com/category/ics-ot/feed/
+  ghsa: https://api.github.com/advisories?per_page=50&type=reviewed
+  feodo: https://feodotracker.abuse.ch/downloads/ipblocklist.json
+  urlhaus: https://urlhaus.abuse.ch/feeds/country/IN/

@@ -1,0 +1,66 @@
+# Scanner registry for the devsecops job runner. Versions pinned; binaries checksum-verified before each run.
+# Paths are relative to the repo root. Binaries live in store/tools (git-ignored runtime state); install with
+#   .venv\Scripts\python -m karna_devsecops.install   (downloads the pinned releases and verifies these sha256s)
+# The runner runs ONE job at a time as a subprocess with a timeout and an RSS watch; it waits while free RAM < min_free_mb.
+
+[runner]
+timeout_s = 900
+max_rss_mb = 1500
+min_free_mb = 1024
+work_dir = "store/devsecops/runs"
+
+[tools.opengrep]
+category = "sast"
+version = "1.33.1"
+path = "store/tools/bin/opengrep/opengrep.exe"
+sha256 = "132e606e071bdd3928286fddc893198a6106a90820d46e21197e0ace1a23e0c1"
+url = "https://github.com/opengrep/opengrep/releases/download/v1.33.1/opengrep_windows_x86.exe"
+rules = "store/tools/rules/opengrep-rules"
+rules_repo = "https://github.com/opengrep/opengrep-rules.git"
+output = "sarif"
+
+[tools.bandit]
+category = "sast"
+version = "1.9.4"
+module = "bandit"          # runs as .venv python -m bandit
+output = "json"
+
+[tools.osv-scanner]
+category = "sca"
+version = "2.7.0"
+path = "store/tools/bin/osv-scanner/osv-scanner.exe"
+sha256 = "9964ed64ec9a387391eb4cc006ad5c531154821aef29b793e02c448de4686438"
+url = "https://github.com/google/osv-scanner/releases/download/v2.7.0/osv-scanner_windows_amd64.exe"
+output = "json"
+
+[tools.pip-audit]
+category = "sca"
+version = "2.10.1"
+module = "pip_audit"
+output = "json"
+
+[tools.gitleaks]
+category = "secrets"
+version = "8.30.1"
+path = "store/tools/bin/gitleaks/gitleaks.exe"
+sha256 = "17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c"
+url = "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip"
+output = "json"
+
+[tools.checkov]
+category = "iac"
+version = "3.4.0"
+python = "store/tools/checkov/Scripts/python.exe"   # isolated tool venv (heavy dependency tree kept out of .venv)
+output = "json"
+
+[tools.trivy]
+category = "sca"
+version = "0.76.1"
+path = "store/tools/bin/trivy/trivy.exe"
+sha256 = "94618922c9eb324d7099bf217b01504bfc1f87a0d46d6008cb24ec89b1d1a4bb"
+url = "https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_windows-64bit.zip"
+cache_dir = "store/tools/cache/trivy"
+output = "json"
+
+# Not installed (reported as unavailable by GET /scanners): semgrep (opengrep is the maintained fork used instead),
+# zizmor, prowler (needs a cloud account), nuclei, kingfisher.

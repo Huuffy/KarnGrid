@@ -1,0 +1,23 @@
+# T3 Smart Grid AMI: meter tampering/theft and head-end compromise in Gujarat (domain: Smart Grid AMI).
+# Replays real labelled SGCC theft consumers (tamper_fdi) on live feeder meter aggregates and BETH host-compromise
+# rows on a live head-end system, while the feeders' LT voltage is pushed out of band. Ground truth: sim.truth.T3.
+id: T3
+title: "AMI: meter tampering and head-end compromise in Gujarat"
+attacks: [A-AMI-THEFT, A-AMI-HES]
+seed: 203
+time_scale: 1.0
+duration_s: 360
+story: Tampered meter readings (SGCC theft patterns) appear on feeders; the head-end shows a host compromise; LT voltage on the feeders goes out of band; the operator isolates the head-end at L2 (two-person) and dispatches a crew.
+targets:
+  feeders: {select: {class: feeder_meter_agg, sldc_code: GJ}, pick: 4}
+  hes: {select: {class: ami_hes, sldc_code: GJ}, pick: 1}
+steps:
+  - {id: theft, at_s: 0, action: replay_flows, target: feeders, dataset: ml/ami_theft_sgcc/consumers, label: tamper_fdi, count: 40, rate_per_s: 2, techniques: [T0836]}
+  - {id: hes_compromise, at_s: 40, action: replay_flows, target: hes, dataset: ml/cloud_beth/beth_process, label: malware_backdoor_c2, count: 30, rate_per_s: 1, techniques: [T0871, T0859]}
+  - {id: voltage, at_s: 70, action: effect, target: feeders, kind: scale, metrics: {lt_v: 1.12}, spread_s: 20, duration_s: 200, canonical_class: tamper_fdi, techniques: [T0831]}
+expected_detections:
+  sentinel:
+    - {step: theft, canonical_class: tamper_fdi, within_s: 60, min_priority: P3}
+    - {step: hes_compromise, canonical_class: malware_backdoor_c2, within_s: 60, min_priority: P3}
+  alerts:
+    - {step: voltage, rule: LT-VOLT, within_s: 120}

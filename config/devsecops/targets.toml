@@ -1,0 +1,106 @@
+# Code targets (code repos and demo targets). Local/offline connector: shallow clones in targets/ (git-ignored),
+# pinned to the commit recorded here. linked_services / linked_classes give a finding its grid impact: the fleet device
+# classes the code runs (counted in the caller's scope from fleet__device). packages = the purls the repo ships (intel
+# uses them for "affects your code repos" matching, together with any CycloneDX SBOM the scans produce).
+# fix_pr: "local" = fix branches may be committed in the local working copy (never pushed, never merged); "none" = never.
+
+[targets.fuxa]
+repo = "https://github.com/frangoteam/FUXA"
+path = "targets/FUXA"
+commit = "cbb879ce8a3a0fc411d0d5a086481f7de9a6739c"
+kind = "demo"
+story = "real web SCADA/HMI: advisories, SAST + SCA + secrets, dependency-bump fixes"
+tools = ["opengrep", "osv-scanner", "gitleaks", "trivy"]
+linked_services = ["SCADA HMI", "substation HMI"]
+linked_classes = ["hmi", "ems_scada"]
+packages = ["pkg:npm/fuxa-server", "pkg:npm/fuxa"]
+fix_pr = "none"
+
+[targets.terragoat]
+repo = "https://github.com/bridgecrewio/terragoat"
+path = "targets/terragoat"
+commit = "729f8da62c6a85ce4af5ad3d123de97776d954c4"
+kind = "demo"
+story = "municipal/utility cloud misconfigurations without a cloud account"
+tools = ["checkov", "trivy", "gitleaks"]
+linked_services = ["DISCOM cloud (billing, ICCC portal)"]
+linked_classes = ["cloud_workload", "iccc_server"]
+packages = []
+fix_pr = "none"
+
+[targets.iotgoat]
+repo = "https://github.com/OWASP/IoTGoat"
+path = "targets/IoTGoat"
+commit = "f67b7f961301d7a56b435fd7cffac73600f0c97b"
+kind = "demo"
+story = "IoT gateway firmware weaknesses (the RTU/edge story)"
+tools = ["gitleaks", "opengrep", "trivy"]
+linked_services = ["field IoT gateways"]
+linked_classes = ["tower_iot", "streetlight_ccms", "cctv_nvr", "iomt_gateway"]
+packages = []
+fix_pr = "none"
+
+[targets.node-red]
+repo = "https://github.com/node-red/node-red"
+path = "targets/node-red"
+commit = "22d019c4eccac31d95f3b6167c7334de72ef02a6"
+kind = "demo"
+story = "utility IoT flow platform: GHSA matches"
+tools = ["osv-scanner", "opengrep", "gitleaks"]
+linked_services = ["IoT integration flows", "AMI data flows"]
+linked_classes = ["iomt_gateway", "transformer_monitor", "tower_iot"]
+packages = ["pkg:npm/node-red", "pkg:npm/@node-red/runtime", "pkg:npm/@node-red/editor-api", "pkg:npm/@node-red/nodes"]
+fix_pr = "none"
+
+[targets.wrongsecrets]
+repo = "https://github.com/OWASP/wrongsecrets"
+path = "targets/wrongsecrets"
+commit = "0badcf587dd8ed2742074d2927c1160af6fe4f96"
+kind = "demo"
+story = "secrets detection"
+tools = ["gitleaks", "checkov"]
+linked_services = ["DISCOM web portal"]
+linked_classes = ["cloud_workload"]
+packages = []
+fix_pr = "none"
+
+[targets.opendnp3]
+repo = "https://github.com/dnp3/opendnp3"
+path = "targets/opendnp3"
+commit = "c1dc7165a79cc08edbf4b55d2ff4162efb176f92"
+kind = "demo"
+story = "stale, unmaintained DNP3 protocol stack: stale-dependency risk"
+tools = ["opengrep", "gitleaks"]
+linked_services = ["RTU / IED DNP3 outstations"]
+linked_classes = ["rtu", "ied"]
+packages = []
+fix_pr = "none"
+
+[targets.ami-headend-fixture]
+# Local fixture repo (created by karna_devsecops.fixture_repo): a small AMI head-end adapter with known-vulnerable
+# patterns. The only target where fix branches are committed (scenario D9).
+repo = "local"
+path = "targets/karna-ami-headend-fixture"
+commit = ""
+kind = "fixture"
+story = "D9: a new CVE to a fixed branch in one view"
+tools = ["bandit", "pip-audit", "gitleaks", "opengrep"]
+linked_services = ["AMI head-end"]
+linked_classes = ["ami_hes"]
+packages = ["pkg:pypi/pyyaml", "pkg:pypi/requests"]
+fix_pr = "local"
+
+[targets.karna]
+# Dogfooding: Karna scans itself.
+repo = "local"
+path = "."
+commit = ""
+kind = "self"
+story = "Karna's own supply chain"
+tools = ["bandit", "pip-audit", "gitleaks", "osv-scanner", "opengrep"]
+include = ["libs", "services", "tools", "karna.py", "frontend/package-lock.json", "frontend/src"]
+exclude = [".venv", "node_modules", "data", "store", "targets", "frontend/dist", "docs"]
+linked_services = ["Karna command centre"]
+linked_classes = []
+packages = []
+fix_pr = "none"

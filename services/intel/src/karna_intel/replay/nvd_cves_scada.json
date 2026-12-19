@@ -1,0 +1,1158 @@
+{
+ "resultsPerPage": 4,
+ "startIndex": 0,
+ "totalResults": 282,
+ "format": "NVD_CVE",
+ "version": "2.0",
+ "timestamp": "2026-10-31T15:22:57.517",
+ "vulnerabilities": [
+  {
+   "cve": {
+    "id": "CVE-2008-0176",
+    "sourceIdentifier": "cret@cert.org",
+    "published": "2008-01-29T02:00:00.000",
+    "lastModified": "2026-06-16T22:49:05.063",
+    "vulnStatus": "Modified",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Heap-based buffer overflow in w32rtr.exe in GE Fanuc CIMPLICITY HMI SCADA system 7.0 before 7.0 SIM 9, and earlier versions before 6.1 SP6 Hot fix - 010708_162517_6106, allow remote attackers to execute arbitrary code via unknown vectors."
+     },
+     {
+      "lang": "es",
+      "value": "Desbordamiento de b\u00fafer basado en mont\u00edculo en w32rtr.exe de GE Fanuc CIMPLICITY HMI SCADA system 7.0 versiones anteriores a 7.0 SIM 9, y versiones anteriores a 6.1 SP6 Hot fix - 010708_162517_6106, permite a atacantes remotos ejecutar c\u00f3digo de su elecci\u00f3n mediante vectores desconocidos."
+     }
+    ],
+    "affected": [
+     {
+      "source": "cret@cert.org",
+      "affectedData": [
+       {
+        "vendor": "n/a",
+        "product": "n/a",
+        "versions": [
+         {
+          "version": "n/a",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV2": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "2.0",
+        "vectorString": "AV:N/AC:L/Au:N/C:C/I:C/A:C",
+        "baseScore": 10.0,
+        "accessVector": "NETWORK",
+        "accessComplexity": "LOW",
+        "authentication": "NONE",
+        "confidentialityImpact": "COMPLETE",
+        "integrityImpact": "COMPLETE",
+        "availabilityImpact": "COMPLETE"
+       },
+       "baseSeverity": "HIGH",
+       "exploitabilityScore": 10.0,
+       "impactScore": 10.0,
+       "acInsufInfo": false,
+       "obtainAllPrivilege": false,
+       "obtainUserPrivilege": false,
+       "obtainOtherPrivilege": false,
+       "userInteractionRequired": false
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-119"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:ge_fanuc:cimplicity:*:*:*:*:*:*:*:*",
+          "versionEndIncluding": "6.1_sp6_hf_010708_162517_6106",
+          "matchCriteriaId": "C9F476A8-BF15-4CBE-B70E-9678EA01DCC5"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:ge_fanuc:cimplicity:*:*:*:*:*:*:*:*",
+          "versionEndIncluding": "7.0_sim8",
+          "matchCriteriaId": "32225239-A0F7-4F30-8E11-FA4664CD23EE"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "http://secunia.com/advisories/28663",
+      "source": "cret@cert.org",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://securityreason.com/securityalert/3592",
+      "source": "cret@cert.org"
+     },
+     {
+      "url": "http://support.gefanuc.com/support/index?page=kbchannel&id=KB12458",
+      "source": "cret@cert.org"
+     },
+     {
+      "url": "http://www.kb.cert.org/vuls/id/308556",
+      "source": "cret@cert.org",
+      "tags": [
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://www.securityfocus.com/archive/1/487076/100/0/threaded",
+      "source": "cret@cert.org"
+     },
+     {
+      "url": "http://www.securityfocus.com/archive/1/487241/100/0/threaded",
+      "source": "cret@cert.org"
+     },
+     {
+      "url": "http://www.securityfocus.com/bid/27447",
+      "source": "cret@cert.org"
+     },
+     {
+      "url": "http://www.securitytracker.com/id?1019275",
+      "source": "cret@cert.org"
+     },
+     {
+      "url": "http://www.vupen.com/english/advisories/2008/0306",
+      "source": "cret@cert.org"
+     },
+     {
+      "url": "http://secunia.com/advisories/28663",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://securityreason.com/securityalert/3592",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     },
+     {
+      "url": "http://support.gefanuc.com/support/index?page=kbchannel&id=KB12458",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     },
+     {
+      "url": "http://www.kb.cert.org/vuls/id/308556",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://www.securityfocus.com/archive/1/487076/100/0/threaded",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     },
+     {
+      "url": "http://www.securityfocus.com/archive/1/487241/100/0/threaded",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     },
+     {
+      "url": "http://www.securityfocus.com/bid/27447",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     },
+     {
+      "url": "http://www.securitytracker.com/id?1019275",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     },
+     {
+      "url": "http://www.vupen.com/english/advisories/2008/0306",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2010-2568",
+    "sourceIdentifier": "secure@microsoft.com",
+    "published": "2010-07-22T05:43:49.703",
+    "lastModified": "2026-06-16T23:20:59.973",
+    "vulnStatus": "Analyzed",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Windows Shell in Microsoft Windows XP SP3, Server 2003 SP2, Vista SP1 and SP2, Server 2008 SP2 and R2, and Windows 7 allows local users or remote attackers to execute arbitrary code via a crafted (1) .LNK or (2) .PIF shortcut file, which is not properly handled during icon display in Windows Explorer, as demonstrated in the wild in July 2010, and originally reported for malware that leverages CVE-2010-2772 in Siemens WinCC SCADA systems."
+     },
+     {
+      "lang": "es",
+      "value": "Shell de Windows en Microsoft Windows XP SP3, Server 2003 SP2, Vista SP1 y SP2, Server 2008 SP2 y R2, y Windows 7 permite a usuarios locales o atacantes remotos ejecutar codigo a su elecci\u00f3n a traves de un fichero de acceso directo (1) .LNK o (2) .PIF manipulado, el cual no es manejado adecuadamente mientras se muestra el icono en el Explorador de Windows, tal y como se demostro  en Julio de 2010, originalmene referenciado por malware que aprovecha CVE-2010-2772 en los sistemas Siemens WinCC SCADA."
+     }
+    ],
+    "affected": [
+     {
+      "source": "secure@microsoft.com",
+      "affectedData": [
+       {
+        "vendor": "n/a",
+        "product": "n/a",
+        "versions": [
+         {
+          "version": "n/a",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "type": "Secondary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "attackVector": "LOCAL",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "NONE",
+        "userInteraction": "REQUIRED",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "HIGH",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 1.8,
+       "impactScore": 5.9
+      }
+     ],
+     "cvssMetricV2": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "2.0",
+        "vectorString": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+        "baseScore": 9.3,
+        "accessVector": "NETWORK",
+        "accessComplexity": "MEDIUM",
+        "authentication": "NONE",
+        "confidentialityImpact": "COMPLETE",
+        "integrityImpact": "COMPLETE",
+        "availabilityImpact": "COMPLETE"
+       },
+       "baseSeverity": "HIGH",
+       "exploitabilityScore": 8.6,
+       "impactScore": 10.0,
+       "acInsufInfo": false,
+       "obtainAllPrivilege": false,
+       "obtainUserPrivilege": false,
+       "obtainOtherPrivilege": false,
+       "userInteractionRequired": true
+      }
+     ],
+     "ssvcV203": [
+      {
+       "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+       "ssvcData": {
+        "timestamp": "2025-05-01T03:55:13.211673Z",
+        "id": "CVE-2010-2568",
+        "options": [
+         {
+          "exploitation": "active"
+         },
+         {
+          "automatable": "no"
+         },
+         {
+          "technicalImpact": "total"
+         }
+        ],
+        "role": "CISA Coordinator",
+        "version": "2.0.3"
+       }
+      }
+     ]
+    },
+    "cisaExploitAdd": "2022-09-15",
+    "cisaActionDue": "2022-10-06",
+    "cisaRequiredAction": "Apply updates per vendor instructions.",
+    "cisaVulnerabilityName": "Microsoft Windows Remote Code Execution Vulnerability",
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "NVD-CWE-noinfo"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_7:-:*:*:*:*:*:*:*",
+          "matchCriteriaId": "E33796DB-4523-4F04-B564-ADF030553D51"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2003:-:sp2:*:*:*:*:*:*",
+          "matchCriteriaId": "1D929AA2-EE0B-4AA1-805D-69BCCA11B77F"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2008:-:-:*:*:*:*:*:*",
+          "matchCriteriaId": "C2EE0AD3-2ADC-480E-B03E-06962EC4F095"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*",
+          "matchCriteriaId": "5F422A8C-2C4E-42C8-B420-E0728037E15C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2008:r2:*:*:*:*:*:itanium:*",
+          "matchCriteriaId": "B20DD263-5A62-4CB1-BD47-D1F9A6C67E08"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_server_2008:r2:*:*:*:*:*:x64:*",
+          "matchCriteriaId": "B7674920-AE12-4A25-BE57-34AEDDA74D76"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_vista:-:sp1:*:*:*:*:*:*",
+          "matchCriteriaId": "3A04E39A-623E-45CA-A5FC-25DAA0F275A3"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_vista:-:sp2:*:*:*:*:*:*",
+          "matchCriteriaId": "BF1AD1A1-EE20-4BCE-9EE6-84B27139811C"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_xp:-:sp2:*:*:professional:*:x64:*",
+          "matchCriteriaId": "C6109348-BC79-4ED3-8D41-EA546A540C79"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:o:microsoft:windows_xp:-:sp3:*:*:*:*:*:*",
+          "matchCriteriaId": "C9392D35-7BF5-48E9-879B-BBDE9A9E9AB9"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "http://isc.sans.edu/diary.html?storyid=9181",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Exploit",
+       "Issue Tracking"
+      ]
+     },
+     {
+      "url": "http://isc.sans.edu/diary.html?storyid=9190",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Issue Tracking"
+      ]
+     },
+     {
+      "url": "http://krebsonsecurity.com/2010/07/experts-warn-of-new-windows-shortcut-flaw/",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Press/Media Coverage"
+      ]
+     },
+     {
+      "url": "http://secunia.com/advisories/40647",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://securitytracker.com/id?1024216",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Broken Link",
+       "Third Party Advisory",
+       "VDB Entry"
+      ]
+     },
+     {
+      "url": "http://www.f-secure.com/weblog/archives/00001986.html",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Not Applicable"
+      ]
+     },
+     {
+      "url": "http://www.f-secure.com/weblog/archives/new_rootkit_en.pdf",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Exploit"
+      ]
+     },
+     {
+      "url": "http://www.kb.cert.org/vuls/id/940193",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Patch",
+       "Third Party Advisory",
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://www.microsoft.com/technet/security/advisory/2286198.mspx",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Broken Link",
+       "Patch",
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://www.securityfocus.com/bid/41732",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Broken Link",
+       "Exploit",
+       "Third Party Advisory",
+       "VDB Entry"
+      ]
+     },
+     {
+      "url": "http://www.us-cert.gov/cas/techalerts/TA10-222A.html",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Third Party Advisory",
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-046",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Patch",
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A11564",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Broken Link"
+      ]
+     },
+     {
+      "url": "https://www.geoffchappell.com/notes/security/stuxnet/ctrlfldr.htm",
+      "source": "secure@microsoft.com",
+      "tags": [
+       "Third Party Advisory"
+      ]
+     },
+     {
+      "url": "http://isc.sans.edu/diary.html?storyid=9181",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Exploit",
+       "Issue Tracking"
+      ]
+     },
+     {
+      "url": "http://isc.sans.edu/diary.html?storyid=9190",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Issue Tracking"
+      ]
+     },
+     {
+      "url": "http://krebsonsecurity.com/2010/07/experts-warn-of-new-windows-shortcut-flaw/",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Press/Media Coverage"
+      ]
+     },
+     {
+      "url": "http://secunia.com/advisories/40647",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://securitytracker.com/id?1024216",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link",
+       "Third Party Advisory",
+       "VDB Entry"
+      ]
+     },
+     {
+      "url": "http://www.f-secure.com/weblog/archives/00001986.html",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Not Applicable"
+      ]
+     },
+     {
+      "url": "http://www.f-secure.com/weblog/archives/new_rootkit_en.pdf",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Exploit"
+      ]
+     },
+     {
+      "url": "http://www.kb.cert.org/vuls/id/940193",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Patch",
+       "Third Party Advisory",
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://www.microsoft.com/technet/security/advisory/2286198.mspx",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link",
+       "Patch",
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://www.securityfocus.com/bid/41732",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link",
+       "Exploit",
+       "Third Party Advisory",
+       "VDB Entry"
+      ]
+     },
+     {
+      "url": "http://www.us-cert.gov/cas/techalerts/TA10-222A.html",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Third Party Advisory",
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "https://docs.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-046",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Patch",
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "https://oval.cisecurity.org/repository/search/definition/oval%3Aorg.mitre.oval%3Adef%3A11564",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link"
+      ]
+     },
+     {
+      "url": "https://www.geoffchappell.com/notes/security/stuxnet/ctrlfldr.htm",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Third Party Advisory"
+      ]
+     },
+     {
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2010-2568",
+      "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+      "tags": [
+       "US Government Resource"
+      ]
+     }
+    ],
+    "evaluatorSolution": "Per: http://www.microsoft.com/technet/security/advisory/2286198.mspx\r\n\r\nMicrosoft has completed the investigation into a public report of this vulnerability. We have issued MS10-046 to address this issue.\r\n\r\nhttp://www.microsoft.com/technet/security/bulletin/MS10-046.mspx"
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2010-2772",
+    "sourceIdentifier": "cve@mitre.org",
+    "published": "2010-07-22T05:43:58.250",
+    "lastModified": "2026-06-16T23:21:29.277",
+    "vulnStatus": "Modified",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Siemens Simatic WinCC and PCS 7 SCADA system uses a hard-coded password, which allows local users to access a back-end database and gain privileges, as demonstrated in the wild in July 2010 by the Stuxnet worm, a different vulnerability than CVE-2010-2568."
+     },
+     {
+      "lang": "es",
+      "value": "Siemens Simatic WinCC y sistemas PCS 7 SCADA utiliza una contrase\u00f1a no modificable en el c\u00f3digo, lo cual permite a usuarios locales acceder a una base de datos interna (back-end) y obtener privilegios, como se demuestra en julio de 2010 por el gusano Stuxnet, una vulnerabilidad diferente de CVE-2010-2568."
+     }
+    ],
+    "affected": [
+     {
+      "source": "cve@mitre.org",
+      "affectedData": [
+       {
+        "vendor": "n/a",
+        "product": "n/a",
+        "versions": [
+         {
+          "version": "n/a",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "3.1",
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "baseScore": 7.8,
+        "baseSeverity": "HIGH",
+        "attackVector": "LOCAL",
+        "attackComplexity": "LOW",
+        "privilegesRequired": "LOW",
+        "userInteraction": "NONE",
+        "scope": "UNCHANGED",
+        "confidentialityImpact": "HIGH",
+        "integrityImpact": "HIGH",
+        "availabilityImpact": "HIGH"
+       },
+       "exploitabilityScore": 1.8,
+       "impactScore": 5.9
+      }
+     ],
+     "cvssMetricV2": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "2.0",
+        "vectorString": "AV:L/AC:M/Au:N/C:C/I:C/A:C",
+        "baseScore": 6.9,
+        "accessVector": "LOCAL",
+        "accessComplexity": "MEDIUM",
+        "authentication": "NONE",
+        "confidentialityImpact": "COMPLETE",
+        "integrityImpact": "COMPLETE",
+        "availabilityImpact": "COMPLETE"
+       },
+       "baseSeverity": "MEDIUM",
+       "exploitabilityScore": 3.4,
+       "impactScore": 10.0,
+       "acInsufInfo": false,
+       "obtainAllPrivilege": true,
+       "obtainUserPrivilege": false,
+       "obtainOtherPrivilege": false,
+       "userInteractionRequired": true
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-798"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:siemens:simatic_wincc:6.2:*:*:*:*:*:*:*",
+          "matchCriteriaId": "9BD0EB37-CFA4-49AE-A952-1A4E2E2EE998"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:siemens:simatic_wincc:7.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "3CF84FC5-9450-47B7-A4F0-99361C528C00"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:siemens:simatic_pcs_7:6.0:*:*:*:*:*:*:*",
+          "matchCriteriaId": "963E0E16-2A77-45C8-8708-46B4158C40D0"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:siemens:simatic_pcs_7:6.1:*:*:*:*:*:*:*",
+          "matchCriteriaId": "2C026414-5F0C-48E7-A93D-12E2E33AB6CB"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:siemens:simatic_pcs_7:7.0:-:*:*:*:*:*:*",
+          "matchCriteriaId": "BD419DE7-CB43-42E7-ACCC-82EA4913E8D2"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:siemens:simatic_pcs_7:7.0:sp1:*:*:*:*:*:*",
+          "matchCriteriaId": "036B082A-1B48-4BA0-A915-4344C70E430D"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:siemens:simatic_pcs_7:7.1:*:*:*:*:*:*:*",
+          "matchCriteriaId": "D7885AE5-023B-45BC-8E4A-CF796B5757C2"
+         },
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:siemens:simatic_pcs_7:7.1:sp1:*:*:*:*:*:*",
+          "matchCriteriaId": "BE258BF2-AD82-401C-B020-08A22A549A25"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "http://ics-cert.us-cert.gov/advisories/ICSA-12-205-01",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Third Party Advisory",
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://infoworld.com/d/security-central/new-weaponized-virus-targets-industrial-secrets-725",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Press/Media Coverage"
+      ]
+     },
+     {
+      "url": "http://infoworld.com/d/security-central/siemens-warns-users-dont-change-passwords-after-worm-attack-915?sourcefssr",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Press/Media Coverage"
+      ]
+     },
+     {
+      "url": "http://krebsonsecurity.com/2010/07/experts-warn-of-new-windows-shortcut-flaw/",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Press/Media Coverage"
+      ]
+     },
+     {
+      "url": "http://secunia.com/advisories/40682",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Broken Link"
+      ]
+     },
+     {
+      "url": "http://support.automation.siemens.com/WW/llisapi.dll?func=cslib.csinfo&lang=en&objid=43876783&caller=viewhttp://support.automation.siemens.com/WW/llisapi.dll?func=cslib.csinfo&lang=en&objid=43876783&c",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Not Applicable"
+      ]
+     },
+     {
+      "url": "http://www.automation.siemens.com/forum/guests/PostShow.aspx?PostID=16127&16127&Language=en&PageIndex=1",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Broken Link"
+      ]
+     },
+     {
+      "url": "http://www.f-secure.com/weblog/archives/00001987.html",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Third Party Advisory"
+      ]
+     },
+     {
+      "url": "http://www.sea.siemens.com/us/News/Industrial/Pages/WinCC_Update.aspx",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Broken Link",
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://www.securityfocus.com/bid/41753",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Broken Link",
+       "Third Party Advisory",
+       "VDB Entry"
+      ]
+     },
+     {
+      "url": "http://www.vupen.com/english/advisories/2010/1893",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Broken Link"
+      ]
+     },
+     {
+      "url": "http://www.wilderssecurity.com/showpost.php?p=1712134&postcount=22",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Exploit",
+       "Issue Tracking"
+      ]
+     },
+     {
+      "url": "http://www.wired.com/threatlevel/2010/07/siemens-scada/",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Press/Media Coverage",
+       "Third Party Advisory"
+      ]
+     },
+     {
+      "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/60587",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Third Party Advisory",
+       "VDB Entry"
+      ]
+     },
+     {
+      "url": "http://ics-cert.us-cert.gov/advisories/ICSA-12-205-01",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Third Party Advisory",
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://infoworld.com/d/security-central/new-weaponized-virus-targets-industrial-secrets-725",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Press/Media Coverage"
+      ]
+     },
+     {
+      "url": "http://infoworld.com/d/security-central/siemens-warns-users-dont-change-passwords-after-worm-attack-915?sourcefssr",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Press/Media Coverage"
+      ]
+     },
+     {
+      "url": "http://krebsonsecurity.com/2010/07/experts-warn-of-new-windows-shortcut-flaw/",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Press/Media Coverage"
+      ]
+     },
+     {
+      "url": "http://secunia.com/advisories/40682",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link"
+      ]
+     },
+     {
+      "url": "http://support.automation.siemens.com/WW/llisapi.dll?func=cslib.csinfo&lang=en&objid=43876783&caller=viewhttp://support.automation.siemens.com/WW/llisapi.dll?func=cslib.csinfo&lang=en&objid=43876783&c",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Not Applicable"
+      ]
+     },
+     {
+      "url": "http://www.automation.siemens.com/forum/guests/PostShow.aspx?PostID=16127&16127&Language=en&PageIndex=1",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link"
+      ]
+     },
+     {
+      "url": "http://www.f-secure.com/weblog/archives/00001987.html",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Third Party Advisory"
+      ]
+     },
+     {
+      "url": "http://www.sea.siemens.com/us/News/Industrial/Pages/WinCC_Update.aspx",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link",
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://www.securityfocus.com/bid/41753",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link",
+       "Third Party Advisory",
+       "VDB Entry"
+      ]
+     },
+     {
+      "url": "http://www.vupen.com/english/advisories/2010/1893",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Broken Link"
+      ]
+     },
+     {
+      "url": "http://www.wilderssecurity.com/showpost.php?p=1712134&postcount=22",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Exploit",
+       "Issue Tracking"
+      ]
+     },
+     {
+      "url": "http://www.wired.com/threatlevel/2010/07/siemens-scada/",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Press/Media Coverage",
+       "Third Party Advisory"
+      ]
+     },
+     {
+      "url": "https://exchange.xforce.ibmcloud.com/vulnerabilities/60587",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Third Party Advisory",
+       "VDB Entry"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2010-4740",
+    "sourceIdentifier": "cve@mitre.org",
+    "published": "2011-02-16T03:00:03.633",
+    "lastModified": "2026-06-16T23:25:27.250",
+    "vulnStatus": "Modified",
+    "cveTags": [],
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Stack-based buffer overflow in WTclient.dll in SCADA Engine BACnet OPC Client before 1.0.25 allows user-assisted remote attackers to execute arbitrary code via a crafted .csv file, related to a status log message."
+     },
+     {
+      "lang": "es",
+      "value": "Desbordamiento de b\u00fafer basado en pila en WTclient.dll en SCADA Engine BACnet OPC Client anterior a v1.0.25 permite a atacantes remotos asistidos por el usuario para ejecutar c\u00f3digo de su elecci\u00f3n a trav\u00e9s de un archivo .csv manipulado, relacionado con un mensaje de registro de estado."
+     }
+    ],
+    "affected": [
+     {
+      "source": "cve@mitre.org",
+      "affectedData": [
+       {
+        "vendor": "n/a",
+        "product": "n/a",
+        "versions": [
+         {
+          "version": "n/a",
+          "status": "affected"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "metrics": {
+     "cvssMetricV2": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "version": "2.0",
+        "vectorString": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+        "baseScore": 9.3,
+        "accessVector": "NETWORK",
+        "accessComplexity": "MEDIUM",
+        "authentication": "NONE",
+        "confidentialityImpact": "COMPLETE",
+        "integrityImpact": "COMPLETE",
+        "availabilityImpact": "COMPLETE"
+       },
+       "baseSeverity": "HIGH",
+       "exploitabilityScore": 8.6,
+       "impactScore": 10.0,
+       "acInsufInfo": false,
+       "obtainAllPrivilege": false,
+       "obtainUserPrivilege": false,
+       "obtainOtherPrivilege": false,
+       "userInteractionRequired": true
+      }
+     ]
+    },
+    "weaknesses": [
+     {
+      "source": "nvd@nist.gov",
+      "type": "Primary",
+      "description": [
+       {
+        "lang": "en",
+        "value": "CWE-119"
+       }
+      ]
+     }
+    ],
+    "configurations": [
+     {
+      "nodes": [
+       {
+        "operator": "OR",
+        "negate": false,
+        "cpeMatch": [
+         {
+          "vulnerable": true,
+          "criteria": "cpe:2.3:a:scadaengine:bacnet_opc_client:*:*:*:*:*:*:*:*",
+          "versionEndIncluding": "1.0.24",
+          "matchCriteriaId": "30CDC551-88ED-46F0-BBE5-4387D1E484EB"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "references": [
+     {
+      "url": "http://packetstormsecurity.org/1009-exploits/bacnet-overflow.py.txt",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Exploit"
+      ]
+     },
+     {
+      "url": "http://secunia.com/advisories/41466",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://securityreason.com/securityalert/8083",
+      "source": "cve@mitre.org"
+     },
+     {
+      "url": "http://www.kb.cert.org/vuls/id/660688",
+      "source": "cve@mitre.org",
+      "tags": [
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://www.securityfocus.com/bid/43289",
+      "source": "cve@mitre.org",
+      "tags": [
+       "Exploit"
+      ]
+     },
+     {
+      "url": "http://www.us-cert.gov/control_systems/pdf/ICSA-10-264-01.pdf",
+      "source": "cve@mitre.org",
+      "tags": [
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://packetstormsecurity.org/1009-exploits/bacnet-overflow.py.txt",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Exploit"
+      ]
+     },
+     {
+      "url": "http://secunia.com/advisories/41466",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Vendor Advisory"
+      ]
+     },
+     {
+      "url": "http://securityreason.com/securityalert/8083",
+      "source": "af854a3a-2127-422b-91ae-364da2661108"
+     },
+     {
+      "url": "http://www.kb.cert.org/vuls/id/660688",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "US Government Resource"
+      ]
+     },
+     {
+      "url": "http://www.securityfocus.com/bid/43289",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "Exploit"
+      ]
+     },
+     {
+      "url": "http://www.us-cert.gov/control_systems/pdf/ICSA-10-264-01.pdf",
+      "source": "af854a3a-2127-422b-91ae-364da2661108",
+      "tags": [
+       "US Government Resource"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

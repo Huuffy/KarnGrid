@@ -1,0 +1,105 @@
+"""Merge the four per-group deletion plans into data/processed/_deletion_plan_combined.json and
+docs/plan/16_raw_cleanup.md. The result is one decision per top-level data/raw folder plus the interim folders.
+
+Plan only: nothing is deleted or moved. The user moves the raw folders themselves.
+A folder is "safe to move" only if every file in it is covered by a plan entry that is eligible
+(validated outputs + re-fetch command) and nothing in it is on the KEEP list.
+"""
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW, INTERIM, LAKE = ROOT / "data/raw", ROOT / "data/interim", ROOT / "data/processed"
+
+# Raw that a re-runnable step or a runtime component still reads.
+KEEP = {
+    "data/raw/osm": "india-latest.osm.pbf is the input for the GraphHopper India routing graph import (crew routing) and any OSM re-extraction",
+    "data/raw/grid_india": "the frequency PDFs for the last 12 months (10 s raw traces) plus the 2 unreadable days; the connectors service appends new days to this folder",
+}
+
+
+def size(p: Path) -> int:
+    return sum(f.stat().st_size for f in p.rglob("*") if f.is_file()) if p.is_dir() else p.stat().st_size
+
+
+def top(path: str) -> str:
+    parts = Path(path.replace("\\", "/")).parts
+    return "/".join(parts[:3])  # data/raw/<folder>
+
+
+def load(group: str) -> dict:
+    return json.loads((LAKE / f"_deletion_plan_{group}.json").read_text(encoding="utf-8"))
+
+
+def main() -> None:
+    entries: dict[str, list[dict]] = defaultdict(list)
+    g = load("grid")
+    for e in g["files"]:
+        entries[top(e["path"])].append({"group": "grid", "ok": bool(e["deletable_after_user_confirmation"]),
+                                        "why": e.get("keep_reason") or "", "refetch": e["refetch_command"]})
+    for e in load("ml")["entries"]:
+        entries[top(e["raw_path"])].append({"group": "ml", "ok": bool(e["safe_to_delete_after_user_confirms"]),
+                                            "why": e.get("not_converted_note") or "", "refetch": e["refetch_cmd"]})
+    for e in load("domains")["entries"]:
+        entries[top(e["raw_path"])].append({"group": "domains", "ok": bool(e["eligible_for_deletion_after_user_confirmation"]) and not e["keep"],
+                                            "why": e.get("keep_reason") or "", "refetch": e["refetch_command"]})
+    for e in load("cyber")["entries"]:
+        entries[top(e["path"])].append({"group": "cyber", "ok": bool(e["eligible_for_deletion"]),
+                                        "why": e.get("note") or "", "refetch": e["refetch"]})
+
+    folders = []
+    for d in sorted(p for p in RAW.iterdir() if p.is_dir()):
+        rel = d.relative_to(ROOT).as_posix()
+        es = entries.get(rel, [])
+        if rel in KEEP:
+            safe, reason = False, KEEP[rel]
+        elif not es:
+            safe, reason = False, "not covered by any deletion plan (no validated consumer recorded); review before moving"
+        elif all(e["ok"] for e in es):
+            safe, reason = True, "all processed outputs validate and a re-fetch command is recorded"
+        else:
+            bad = sorted({e["why"] for e in es if not e["ok"] and e["why"]})
+            safe, reason = False, "held back: " + ("; ".join(bad)[:300] or "an entry is not eligible")
+        folders.append({"path": rel, "bytes": size(d), "safe_to_move": safe, "reason": reason,
+                        "groups": sorted({e["group"] for e in es}), "refetch_example": es[0]["refetch"] if es else None})
+
+    interim = []
+    for name, why in [("ics_dnp3", "unpacked copy of the DNP3 7z archive; data/processed/ml/ics_dnp3 validates"),
+                      ("ics_msu", "unpacked MSU archive; data/processed/ml/ics_msu validates"),
+                      ("ics_iec104", "unpacked IEC-104 archive; data/processed/ml/ics_iec104 validates"),
+                      ("_freqtest", "scratch output from extractor testing")]:
+        p = INTERIM / name
+        if p.exists():
+            interim.append({"path": p.relative_to(ROOT).as_posix(), "bytes": size(p), "safe_to_move": True, "reason": why})
+
+    out = {"created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "rule": "PLAN ONLY. Nothing is deleted by Karna; the user moves folders. KEEP folders stay in place.",
+           "raw_total_bytes": sum(f["bytes"] for f in folders),
+           "safe_bytes": sum(f["bytes"] for f in folders if f["safe_to_move"]) + sum(i["bytes"] for i in interim),
+           "raw_folders": folders, "interim_folders": interim}
+    (LAKE / "_deletion_plan_combined.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+
+    gb = lambda b: f"{b / 1e9:.2f} GB" if b >= 1e8 else f"{b / 1e6:.0f} MB"
+    md = ["# 16: Raw-data cleanup (plan only; nothing is deleted automatically)", "",
+          f"Generated by `tools/data/build_cleanup_plan.py` on {out['created_at'][:10]} from the four per-group plans. "
+          f"Machine-readable: `data/processed/_deletion_plan_combined.json`.", "",
+          f"- **Raw total:** {gb(out['raw_total_bytes'])}. **Safe to move out (raw + interim):** {gb(out['safe_bytes'])}.",
+          "- A folder is safe when every processed output from it passes validation and a re-fetch command is recorded.",
+          "- **Keep in place:** `data/seed/`, `data/processed/`, `store/`, and the KEEP rows below.", "",
+          "## Raw folders", "| Folder | Size | Move out? | Why |", "|---|---|---|---|"]
+    for f in sorted(folders, key=lambda f: (f["safe_to_move"], -f["bytes"])):
+        md.append(f"| `{f['path']}` | {gb(f['bytes'])} | {'yes' if f['safe_to_move'] else '**KEEP**'} | {f['reason'].replace('|', '/')} |")
+    md += ["", "## Interim folders (derived copies)", "| Folder | Size | Move out? | Why |", "|---|---|---|---|"]
+    for i in interim:
+        md.append(f"| `{i['path']}` | {gb(i['bytes'])} | yes | {i['reason']} |")
+    (ROOT / "docs/plan/16_raw_cleanup.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"raw {gb(out['raw_total_bytes'])} | safe {gb(out['safe_bytes'])} | keep: "
+          + ", ".join(f["path"] for f in folders if not f["safe_to_move"]))
+
+
+if __name__ == "__main__":
+    main()

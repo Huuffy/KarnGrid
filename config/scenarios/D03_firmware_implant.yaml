@@ -1,0 +1,24 @@
+# D3 Firmware implant via the supply chain (A5). Implanted transformer monitors report a firmware hash that
+# differs from the fleet/ledger hash and run unsigned images, then open new outbound C2 (WUSTL-IIoT backdoor rows);
+# one also signs telemetry with a key it was never enrolled with (ingest quarantines it).
+id: D3
+title: Firmware implant via the supply chain
+attacks: [A5]
+seed: 303
+time_scale: 1.0
+duration_s: 600
+story: A vendor update with an unknown hash is blocked by the ledger gate; the SBOM shows the vulnerable component across 300+ devices.
+targets:
+  implanted: {select: {class: transformer_monitor, sldc_code: MH}, pick: 12}
+steps:
+  - {id: hash_mismatch, at_s: 0, action: sec_event, target: implanted, kind: firmware_mismatch, count: 12, rate_per_s: 1, details_from: firmware_hash, canonical_class: malware_backdoor_c2, techniques: [T0857, T0862]}
+  - {id: new_c2, at_s: 30, action: replay_flows, target: implanted, dataset: ml/iot_wustl/wustl_iiot_2021, label: malware_backdoor_c2, count: 24, rate_per_s: 1, techniques: [T0869, T0884]}
+  - {id: bad_sig, at_s: 60, action: hmac_attack, target: implanted, mode: bad_sig, count: 6, rate_per_s: 1, techniques: [T0849]}
+expected_detections:
+  sentinel:
+    - {step: hash_mismatch, canonical_class: malware_backdoor_c2, techniques: [T1693.001], within_s: 60, min_priority: P1}
+    - {step: new_c2, canonical_class: malware_backdoor_c2, within_s: 60, min_priority: P2}
+  ingest:
+    - {step: bad_sig, event: quarantine, within_s: 10}
+proactive:
+  recommendation: firmware_ledger_gate

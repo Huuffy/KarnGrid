@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Karñ",
+    "slug": "karna",
+    "scheme": "karna",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0D1B2A",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.karna.app"
+    },
+    "android": {
+      "package": "in.karna.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0D1B2A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Karñ command centre",
+      "themeColor": "#0D1B2A"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      "expo-localization",
+      "react-native-edge-to-edge",
+      "@maplibre/maplibre-react-native",
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

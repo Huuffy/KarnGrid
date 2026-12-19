@@ -1,0 +1,31 @@
+# D5 Cyber vs natural fault (A4). One trip replays the timing and size of a real NLDC grid event in the same
+# region (natural). The other is false data injection on a PMU, an off-window relay-setting change and relay
+# commands (MSU power-system attack rows), then a trip. CP-2 must fire on the injected trip only.
+id: D5
+title: Cyber vs natural fault
+attacks: [A4]
+seed: 505
+time_scale: 1.0
+duration_s: 900
+story: Two similar trips; the model separates the real natural event from the injected FDI with SHAP evidence.
+targets:
+  natural_relays: {select: {class: ied, sldc_code: MH, min_kv: 220}, pick: 2}
+  pmu: {select: {class: pmu, sldc_code: MH, site_has_class: ied}, pick: 1}
+  cyber_relays: {same_site_as: pmu, select: {class: ied}, pick: 2}
+steps:
+  - {id: natural_trip, at_s: 10, action: grid_trip, target: natural_relays, cause: natural, category: "G%", duration_s: 600, compress: 10}
+  - {id: fdi_flows, at_s: 200, action: replay_flows, target: pmu, dataset: ml/ics_msu/msu_power_system, label: tamper_fdi, count: 30, rate_per_s: 1, techniques: [T0856, T0832]}
+  - {id: fdi_values, at_s: 200, action: effect, target: pmu, kind: offset, metrics: {hz: -0.08, rocof_hz_s: -0.02}, duration_s: 60, canonical_class: tamper_fdi, techniques: [T0856]}
+  - {id: setting_change, at_s: 240, action: sec_event, target: cyber_relays, kind: setting_change, count: 2, canonical_class: injection_command, details: {window: outside_maintenance, protocol: iec61850_mms}, techniques: [T0836]}
+  - {id: relay_commands, at_s: 250, action: replay_flows, target: cyber_relays, dataset: ml/ics_msu/msu_power_system, label: injection_command, count: 20, rate_per_s: 1, techniques: [T0855]}
+  - {id: cyber_trip, at_s: 270, action: grid_trip, target: cyber_relays, cause: cyber, duration_s: 600, canonical_class: injection_command, techniques: [T0813]}
+expected_detections:
+  sentinel:
+    - {step: fdi_flows, canonical_class: tamper_fdi, techniques: [T1692.002], within_s: 60, min_priority: P2}
+    - {step: relay_commands, canonical_class: injection_command, within_s: 60, min_priority: P1}
+    - {step: cyber_trip, canonical_class: injection_command, within_s: 900, min_priority: P1, rule: CP-2}
+  alerts:
+    - {step: natural_trip, rule: breaker_open, within_s: 30}
+    - {step: cyber_trip, rule: breaker_open, within_s: 30}
+  not_expected:
+    - {step: natural_trip, rule: CP-2, within_s: 900}

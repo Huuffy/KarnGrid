@@ -1,0 +1,27 @@
+# CERT-In incident reporting form (2023 version) settings used by incidents' report generator.
+# Organisation-level addresses only; people are entered as C-CMP contacts (synthetic in the demo).
+reporter_type: "Organisation (Critical Sector: Power)"
+sector: "Power"
+certin_email: "incident@cert-in.org.in"
+csirt_power_email: "csirt-power@cea.gov.in"
+form_title: "Form for Reporting of Cyber Security Incidents to CERT-In"
+basis: "CERT-In Directions No. 20(3)/2022-CERT-In dated 28.04.2022; CEA Guidelines on Cyber Security in Power Sector 2021 Art 10, 12"
+
+# Demo defaults (1 Nov 2026): "Fill demo values" on the CERT-In screen writes these into fields Karna cannot fill
+# (status needs_input) so a complete PDF can be produced in a demo. They are synthetic, shown blue on screen and in
+# the PDF with a footnote, saved as entered values with the user recorded, and audited. Refused when KARNA_ENV=prod.
+demo_defaults:
+  enabled: true
+  values:
+    domain_url: "Not applicable: OT device on a closed station network"
+    ip_address: "10.41.12.27 (station LAN, private address)"
+    os: "Vendor embedded real-time OS (as shipped with the device firmware)"
+    make_model: "Make and model as per substation asset register"
+    application: "Device firmware as per substation asset register"
+    network_isp: "Utility private MPLS WAN (no public ISP)"
+    poc_name: "Demo Officer (synthetic)"
+    poc_designation: "Point of Contact for CERT-In (CISO)"
+    poc_organisation: "Demo utility (synthetic)"
+    poc_phone: "+91 90000 00000"
+    poc_address: "Demo address, New Delhi 110001"
+    poc_email: "certin.poc@demo.karna.example"

@@ -1,0 +1,1195 @@
+{
+ "source_notes": {
+  "rldc_membership": "Grid-India regional grouping as used in the Grid-India daily PSP reports (POSOCO_data.csv column groups)",
+  "discoms": "PFC 14th Annual Integrated Rating & Ranking of Power Distribution Utilities (FY2024-25, released Jan 2026): 72 utilities, 65 rated. https://jmkresearch.com/wp-content/uploads/2026/03/14th_Annual_Integrated-Rating-and-Ranking-of-Power-Distribution_Utilities.pdf",
+  "websites": "DTL state utility directory https://dtl.gov.in/Content/202_6_StateUTGencoTranscoDiscom.aspx + HTTP checks on 2026-10-31 (website_http_ok: true=200, false=failed, null=not tested)",
+  "coords": "City-level approximations, NOT facility-exact; verify before showing them as precise points"
+ },
+ "nldc": {
+  "id": "NLDC",
+  "name": "National Load Despatch Centre",
+  "org": "Grid Controller of India Ltd (Grid-India, formerly POSOCO)",
+  "city": "New Delhi",
+  "address": "B-9 Qutab Institutional Area, Katwaria Sarai, New Delhi 110016",
+  "lat": 28.5413,
+  "lon": 77.1877,
+  "website": "https://grid-india.in",
+  "website_http_ok": true
+ },
+ "rldcs": [
+  {
+   "id": "NRLDC",
+   "region": "NR",
+   "name": "Northern Regional Load Despatch Centre",
+   "city": "New Delhi",
+   "address": "18-A Shaheed Jeet Singh Marg, Katwaria Sarai, New Delhi",
+   "lat": 28.541,
+   "lon": 77.188,
+   "website": "https://nrldc.in",
+   "website_http_ok": true
+  },
+  {
+   "id": "WRLDC",
+   "region": "WR",
+   "name": "Western Regional Load Despatch Centre",
+   "city": "Mumbai",
+   "address": "F-3, MIDC Area, Marol, Andheri (East), Mumbai",
+   "lat": 19.119,
+   "lon": 72.878,
+   "website": "https://wrldc.in",
+   "website_http_ok": true
+  },
+  {
+   "id": "SRLDC",
+   "region": "SR",
+   "name": "Southern Regional Load Despatch Centre",
+   "city": "Bengaluru",
+   "address": "29 Race Course Cross Road, Bengaluru",
+   "lat": 12.9835,
+   "lon": 77.579,
+   "website": "https://srldc.in",
+   "website_http_ok": true
+  },
+  {
+   "id": "ERLDC",
+   "region": "ER",
+   "name": "Eastern Regional Load Despatch Centre",
+   "city": "Kolkata",
+   "address": "14 Golf Club Road, Tollygunge, Kolkata",
+   "lat": 22.499,
+   "lon": 88.351,
+   "website": "https://erldc.in",
+   "website_http_ok": true
+  },
+  {
+   "id": "NERLDC",
+   "region": "NER",
+   "name": "North Eastern Regional Load Despatch Centre",
+   "city": "Shillong",
+   "address": "Dongtieh, Lower Nongrah, Lapalang, Shillong",
+   "lat": 25.596,
+   "lon": 91.915,
+   "website": "https://nerldc.org",
+   "website_http_ok": true
+  }
+ ],
+ "sldcs": [
+  {
+   "code": "PB",
+   "state_ut": "Punjab",
+   "rldc": "NRLDC",
+   "sldc_operator": "PSTCL (Punjab State Transmission Corp Ltd)",
+   "sldc_city": "Patiala",
+   "lat": 30.3398,
+   "lon": 76.3869,
+   "website": "https://www.punjabsldc.org",
+   "website_http_ok": true,
+   "stu": "PSTCL",
+   "discoms": [
+    "PSPCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "HR",
+   "state_ut": "Haryana",
+   "rldc": "NRLDC",
+   "sldc_operator": "HVPNL (Haryana Vidyut Prasaran Nigam Ltd)",
+   "sldc_city": "Panipat",
+   "lat": 29.3909,
+   "lon": 76.9635,
+   "website": "https://hvpn.org.in",
+   "website_http_ok": true,
+   "stu": "HVPNL",
+   "discoms": [
+    "DHBVNL",
+    "UHBVNL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "RJ",
+   "state_ut": "Rajasthan",
+   "rldc": "NRLDC",
+   "sldc_operator": "RVPN (Rajasthan Rajya Vidyut Prasaran Nigam Ltd)",
+   "sldc_city": "Jaipur",
+   "lat": 26.9124,
+   "lon": 75.7873,
+   "website": "https://sldc.rajasthan.gov.in",
+   "website_http_ok": false,
+   "stu": "RVPN",
+   "discoms": [
+    "JdVVNL",
+    "JVVNL",
+    "AVVNL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "DL",
+   "state_ut": "Delhi",
+   "rldc": "NRLDC",
+   "sldc_operator": "DTL (Delhi Transco Ltd)",
+   "sldc_city": "New Delhi",
+   "lat": 28.638,
+   "lon": 77.23,
+   "website": "https://www.delhisldc.org",
+   "website_http_ok": false,
+   "stu": "DTL",
+   "discoms": [
+    "TPDDL",
+    "BRPL",
+    "BYPL",
+    "NDMC"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "UP",
+   "state_ut": "Uttar Pradesh",
+   "rldc": "NRLDC",
+   "sldc_operator": "UPPTCL / UP SLDC",
+   "sldc_city": "Lucknow",
+   "lat": 26.8467,
+   "lon": 80.9462,
+   "website": "https://www.upsldc.org",
+   "website_http_ok": false,
+   "stu": "UPPTCL",
+   "discoms": [
+    "NPCL (Noida Power)",
+    "PVVNL",
+    "DVVNL",
+    "KESCO",
+    "MVVNL",
+    "PuVVNL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "UK",
+   "state_ut": "Uttarakhand",
+   "rldc": "NRLDC",
+   "sldc_operator": "PTCUL (Power Transmission Corp of Uttarakhand Ltd)",
+   "sldc_city": "Rishikesh",
+   "lat": 30.0869,
+   "lon": 78.2676,
+   "website": "https://ptcul.org",
+   "website_http_ok": null,
+   "stu": "PTCUL",
+   "discoms": [
+    "UPCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "HP",
+   "state_ut": "Himachal Pradesh",
+   "rldc": "NRLDC",
+   "sldc_operator": "HPSLDC (HP State Load Despatch Society)",
+   "sldc_city": "Shimla",
+   "lat": 31.1048,
+   "lon": 77.1734,
+   "website": "https://hpsldc.com",
+   "website_http_ok": true,
+   "stu": "HPPTCL (HPSEBL also owns transmission)",
+   "discoms": [
+    "HPSEBL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "JK",
+   "state_ut": "Jammu & Kashmir",
+   "rldc": "NRLDC",
+   "sldc_operator": "JKPTCL (J&K Power Transmission Corp Ltd)",
+   "sldc_city": "Jammu",
+   "lat": 32.7266,
+   "lon": 74.857,
+   "website": "https://pdd.jk.gov.in",
+   "website_http_ok": null,
+   "stu": "JKPTCL",
+   "discoms": [
+    "JPDCL (Jammu)",
+    "KPDCL (Kashmir)"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "LA",
+   "state_ut": "Ladakh",
+   "rldc": "NRLDC",
+   "sldc_operator": "No separate SLDC confirmed; Grid-India PSP reports 'J&K(UT) & Ladakh(UT)' jointly; Ladakh PDD",
+   "sldc_city": "Leh",
+   "lat": 34.1526,
+   "lon": 77.5771,
+   "website": null,
+   "website_http_ok": null,
+   "stu": "Ladakh PDD",
+   "discoms": [
+    "Ladakh PDD"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "CH",
+   "state_ut": "Chandigarh",
+   "rldc": "NRLDC",
+   "sldc_operator": "Chandigarh UT Electricity (CPDL)",
+   "sldc_city": "Chandigarh",
+   "lat": 30.7333,
+   "lon": 76.7794,
+   "website": "https://chandigarh.gov.in",
+   "website_http_ok": null,
+   "stu": "Chandigarh Electricity Dept / CPDL",
+   "discoms": [
+    "CPDL (Chandigarh)"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "GJ",
+   "state_ut": "Gujarat",
+   "rldc": "WRLDC",
+   "sldc_operator": "GETCO (Gujarat Energy Transmission Corp Ltd)",
+   "sldc_city": "Vadodara",
+   "lat": 22.3072,
+   "lon": 73.1812,
+   "website": "https://www.sldcguj.com",
+   "website_http_ok": true,
+   "stu": "GETCO",
+   "discoms": [
+    "Torrent Power Ahmedabad",
+    "Torrent Power Surat",
+    "UGVCL",
+    "MGVCL",
+    "DGVCL",
+    "PGVCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "MH",
+   "state_ut": "Maharashtra",
+   "rldc": "WRLDC",
+   "sldc_operator": "MSETCL (Maharashtra State Electricity Transmission Co Ltd)",
+   "sldc_city": "Navi Mumbai (Airoli)",
+   "lat": 19.159,
+   "lon": 72.9986,
+   "website": "https://mahasldc.in",
+   "website_http_ok": true,
+   "stu": "MSETCL",
+   "discoms": [
+    "AEML (Adani Electricity Mumbai)",
+    "MSEDCL",
+    "BEST",
+    "Tata Power Mumbai (distribution)"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "MP",
+   "state_ut": "Madhya Pradesh",
+   "rldc": "WRLDC",
+   "sldc_operator": "MPPTCL (MP Power Transmission Co Ltd)",
+   "sldc_city": "Jabalpur",
+   "lat": 23.1815,
+   "lon": 79.9864,
+   "website": "https://www.sldcmpindia.com",
+   "website_http_ok": true,
+   "stu": "MPPTCL",
+   "discoms": [
+    "MPPaKVVCL (West)",
+    "MPPoKVVCL (East)",
+    "MPMKVVCL (Central)"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "CG",
+   "state_ut": "Chhattisgarh",
+   "rldc": "WRLDC",
+   "sldc_operator": "CSPTCL (Chhattisgarh State Power Transmission Co Ltd)",
+   "sldc_city": "Raipur",
+   "lat": 21.2514,
+   "lon": 81.6296,
+   "website": "https://www.sldccg.com",
+   "website_http_ok": true,
+   "stu": "CSPTCL",
+   "discoms": [
+    "CSPDCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "GA",
+   "state_ut": "Goa",
+   "rldc": "WRLDC",
+   "sldc_operator": "Electricity Department, Govt of Goa",
+   "sldc_city": "Panaji",
+   "lat": 15.4909,
+   "lon": 73.8278,
+   "website": "https://www.goaelectricity.gov.in",
+   "website_http_ok": null,
+   "stu": "Goa Electricity Dept",
+   "discoms": [
+    "Goa Electricity Dept"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "DH",
+   "state_ut": "Dadra & Nagar Haveli and Daman & Diu",
+   "rldc": "WRLDC",
+   "sldc_operator": "DNHDDPCL (DNH&DD Power Corp Ltd)",
+   "sldc_city": "Silvassa",
+   "lat": 20.2738,
+   "lon": 73.0083,
+   "website": "https://www.dnhddpcl.in",
+   "website_http_ok": null,
+   "stu": "DNHDDPCL",
+   "discoms": [
+    "DNHDDPDCL (Torrent)"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "AP",
+   "state_ut": "Andhra Pradesh",
+   "rldc": "SRLDC",
+   "sldc_operator": "APTRANSCO",
+   "sldc_city": "Vijayawada",
+   "lat": 16.5062,
+   "lon": 80.648,
+   "website": "https://aptransco.co.in",
+   "website_http_ok": null,
+   "stu": "APTRANSCO",
+   "discoms": [
+    "APCPDCL",
+    "APSPDCL",
+    "APEPDCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "TG",
+   "state_ut": "Telangana",
+   "rldc": "SRLDC",
+   "sldc_operator": "TGTRANSCO (Transmission Corp of Telangana Ltd)",
+   "sldc_city": "Hyderabad",
+   "lat": 17.385,
+   "lon": 78.4867,
+   "website": "https://www.tgtransco.com",
+   "website_http_ok": true,
+   "stu": "TGTRANSCO",
+   "discoms": [
+    "TGSPDCL",
+    "TGNPDCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "KA",
+   "state_ut": "Karnataka",
+   "rldc": "SRLDC",
+   "sldc_operator": "KPTCL (Karnataka Power Transmission Corp Ltd)",
+   "sldc_city": "Bengaluru",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "website": "https://kptclsldc.in",
+   "website_http_ok": true,
+   "stu": "KPTCL",
+   "discoms": [
+    "MESCOM",
+    "CHESCOM (CESC Mysore)",
+    "HESCOM",
+    "GESCOM",
+    "BESCOM"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "KL",
+   "state_ut": "Kerala",
+   "rldc": "SRLDC",
+   "sldc_operator": "KSEBL (Kerala State Electricity Board Ltd)",
+   "sldc_city": "Kalamassery (Kochi)",
+   "lat": 10.053,
+   "lon": 76.321,
+   "website": "https://sldckerala.com",
+   "website_http_ok": true,
+   "stu": "KSEBL",
+   "discoms": [
+    "KSEBL",
+    "TCED (Thrissur Corp)"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "TN",
+   "state_ut": "Tamil Nadu",
+   "rldc": "SRLDC",
+   "sldc_operator": "TANTRANSCO (Tamil Nadu Transmission Corp Ltd)",
+   "sldc_city": "Chennai",
+   "lat": 13.0827,
+   "lon": 80.2707,
+   "website": "https://tnebsldc.org",
+   "website_http_ok": true,
+   "stu": "TANTRANSCO",
+   "discoms": [
+    "TNPDCL (ex-TANGEDCO)"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "PY",
+   "state_ut": "Puducherry",
+   "rldc": "SRLDC",
+   "sldc_operator": "Electricity Department, Govt of Puducherry",
+   "sldc_city": "Puducherry",
+   "lat": 11.9416,
+   "lon": 79.8083,
+   "website": "https://pedservices.py.gov.in",
+   "website_http_ok": null,
+   "stu": "Puducherry Electricity Dept",
+   "discoms": [
+    "Puducherry Electricity Dept"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "WB",
+   "state_ut": "West Bengal",
+   "rldc": "ERLDC",
+   "sldc_operator": "WBSETCL (West Bengal State Electricity Transmission Co Ltd)",
+   "sldc_city": "Howrah",
+   "lat": 22.5958,
+   "lon": 88.2636,
+   "website": "https://www.wbsldc.in",
+   "website_http_ok": true,
+   "stu": "WBSETCL",
+   "discoms": [
+    "IPCL (India Power Corp)",
+    "WBSEDCL",
+    "CESC Ltd (Kolkata)"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "OD",
+   "state_ut": "Odisha",
+   "rldc": "ERLDC",
+   "sldc_operator": "OPTCL / SLDC Odisha",
+   "sldc_city": "Bhubaneswar",
+   "lat": 20.2961,
+   "lon": 85.8245,
+   "website": "https://www.sldcorissa.org.in",
+   "website_http_ok": true,
+   "stu": "OPTCL",
+   "discoms": [
+    "TPNODL",
+    "TPCODL",
+    "TPWODL",
+    "TPSODL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "BR",
+   "state_ut": "Bihar",
+   "rldc": "ERLDC",
+   "sldc_operator": "BSPTCL (Bihar State Power Transmission Co Ltd)",
+   "sldc_city": "Patna",
+   "lat": 25.5941,
+   "lon": 85.1376,
+   "website": "https://bsptcl.in",
+   "website_http_ok": true,
+   "stu": "BSPTCL",
+   "discoms": [
+    "NBPDCL",
+    "SBPDCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "JH",
+   "state_ut": "Jharkhand",
+   "rldc": "ERLDC",
+   "sldc_operator": "JUSNL (Jharkhand Urja Sancharan Nigam Ltd)",
+   "sldc_city": "Ranchi",
+   "lat": 23.3441,
+   "lon": 85.3096,
+   "website": "https://jusnl.in",
+   "website_http_ok": null,
+   "stu": "JUSNL",
+   "discoms": [
+    "JBVNL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "SK",
+   "state_ut": "Sikkim",
+   "rldc": "ERLDC",
+   "sldc_operator": "Energy & Power Department, Govt of Sikkim",
+   "sldc_city": "Gangtok",
+   "lat": 27.3389,
+   "lon": 88.6065,
+   "website": "https://sikkimpower.co.in",
+   "website_http_ok": null,
+   "stu": "Sikkim E&PD",
+   "discoms": [
+    "Sikkim E&PD"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "DVC",
+   "state_ut": "Damodar Valley Corporation (control area spanning WB + JH)",
+   "rldc": "ERLDC",
+   "sldc_operator": "DVC (central PSU with its own load despatch; state-equivalent control area)",
+   "sldc_city": "Kolkata/Howrah (UNVERIFIED; DVC also has a load despatch at Maithon)",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "website": "https://www.dvc.gov.in",
+   "website_http_ok": true,
+   "stu": "DVC",
+   "discoms": [],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "AS",
+   "state_ut": "Assam",
+   "rldc": "NERLDC",
+   "sldc_operator": "SLDC Assam / AEGCL (Assam Electricity Grid Corp Ltd)",
+   "sldc_city": "Guwahati (Kahilipara)",
+   "lat": 26.1445,
+   "lon": 91.7362,
+   "website": "https://assamsldc.in",
+   "website_http_ok": true,
+   "stu": "AEGCL",
+   "discoms": [
+    "APDCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "ML",
+   "state_ut": "Meghalaya",
+   "rldc": "NERLDC",
+   "sldc_operator": "MePTCL (Meghalaya Power Transmission Corp Ltd)",
+   "sldc_city": "Shillong",
+   "lat": 25.5788,
+   "lon": 91.8933,
+   "website": "https://www.nerldc.in/ner_state/meghalaya/",
+   "website_http_ok": null,
+   "stu": "MePTCL",
+   "discoms": [
+    "MePDCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "TR",
+   "state_ut": "Tripura",
+   "rldc": "NERLDC",
+   "sldc_operator": "TSECL (Tripura State Electricity Corp Ltd)",
+   "sldc_city": "Agartala",
+   "lat": 23.8315,
+   "lon": 91.2868,
+   "website": "https://www.tsecl.in",
+   "website_http_ok": null,
+   "stu": "TSECL",
+   "discoms": [
+    "TSECL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "MN",
+   "state_ut": "Manipur",
+   "rldc": "NERLDC",
+   "sldc_operator": "MSPCL (Manipur State Power Co Ltd)",
+   "sldc_city": "Imphal",
+   "lat": 24.817,
+   "lon": 93.9368,
+   "website": "https://mspcl.in",
+   "website_http_ok": null,
+   "stu": "MSPCL",
+   "discoms": [
+    "MSPDCL"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "MZ",
+   "state_ut": "Mizoram",
+   "rldc": "NERLDC",
+   "sldc_operator": "Power & Electricity Department, Govt of Mizoram",
+   "sldc_city": "Aizawl",
+   "lat": 23.7271,
+   "lon": 92.7176,
+   "website": "http://sldc.mizoram.gov.in/",
+   "website_http_ok": null,
+   "stu": "Mizoram P&ED",
+   "discoms": [
+    "Mizoram P&ED"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "NL",
+   "state_ut": "Nagaland",
+   "rldc": "NERLDC",
+   "sldc_operator": "Department of Power, Govt of Nagaland",
+   "sldc_city": "Dimapur (UNVERIFIED; HQ Kohima)",
+   "lat": 25.9091,
+   "lon": 93.7266,
+   "website": null,
+   "website_http_ok": null,
+   "stu": "Nagaland DoP",
+   "discoms": [
+    "Nagaland DoP"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "AR",
+   "state_ut": "Arunachal Pradesh",
+   "rldc": "NERLDC",
+   "sldc_operator": "Department of Power, Govt of Arunachal Pradesh",
+   "sldc_city": "Itanagar",
+   "lat": 27.0844,
+   "lon": 93.6053,
+   "website": "https://www.arpdop.gov.in",
+   "website_http_ok": null,
+   "stu": "Arunachal DoP",
+   "discoms": [
+    "Arunachal DoP"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "AN",
+   "state_ut": "Andaman & Nicobar Islands",
+   "rldc": null,
+   "sldc_operator": "No SLDC: isolated island grid (Electricity Dept A&N); Grid-India groups it under 'ISLANDS'",
+   "sldc_city": "Port Blair",
+   "lat": 11.6234,
+   "lon": 92.7265,
+   "website": "https://vidyut.andaman.gov.in",
+   "website_http_ok": null,
+   "stu": "A&N Electricity Dept",
+   "discoms": [
+    "A&N Electricity Dept"
+   ],
+   "coord_precision": "city centroid (approx)"
+  },
+  {
+   "code": "LD",
+   "state_ut": "Lakshadweep",
+   "rldc": null,
+   "sldc_operator": "No SLDC: isolated island grid (Lakshadweep Electricity Dept); Grid-India groups it under 'ISLANDS'",
+   "sldc_city": "Kavaratti",
+   "lat": 10.5626,
+   "lon": 72.6369,
+   "website": "https://powerlak.gov.in",
+   "website_http_ok": null,
+   "stu": "Lakshadweep Electricity Dept",
+   "discoms": [
+    "Lakshadweep Electricity Dept"
+   ],
+   "coord_precision": "city centroid (approx)"
+  }
+ ],
+ "powergrid_regions": [
+  {
+   "region": "NR-I",
+   "hq_city": "Faridabad",
+   "grid_region": "NR"
+  },
+  {
+   "region": "NR-II",
+   "hq_city": "Jammu",
+   "grid_region": "NR"
+  },
+  {
+   "region": "NR-III",
+   "hq_city": "Lucknow",
+   "grid_region": "NR"
+  },
+  {
+   "region": "ER-I",
+   "hq_city": "Patna",
+   "grid_region": "ER"
+  },
+  {
+   "region": "ER-II",
+   "hq_city": "Kolkata",
+   "grid_region": "ER"
+  },
+  {
+   "region": "Odisha Projects",
+   "hq_city": "Bhubaneswar",
+   "grid_region": "ER"
+  },
+  {
+   "region": "NERTS",
+   "hq_city": "Shillong",
+   "grid_region": "NER"
+  },
+  {
+   "region": "SR-I",
+   "hq_city": "Secunderabad",
+   "grid_region": "SR"
+  },
+  {
+   "region": "SR-II",
+   "hq_city": "Bengaluru",
+   "grid_region": "SR"
+  },
+  {
+   "region": "WR-I",
+   "hq_city": "Nagpur",
+   "grid_region": "WR"
+  },
+  {
+   "region": "WR-II",
+   "hq_city": "Vadodara",
+   "grid_region": "WR"
+  }
+ ],
+ "discoms": [
+  {
+   "name": "Torrent Power Ahmedabad",
+   "state_code": "GJ",
+   "ownership": "Private",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "Torrent Power Surat",
+   "state_code": "GJ",
+   "ownership": "Private",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "AEML (Adani Electricity Mumbai)",
+   "state_code": "MH",
+   "ownership": "Private",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "UGVCL",
+   "state_code": "GJ",
+   "ownership": "State",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "MGVCL",
+   "state_code": "GJ",
+   "ownership": "State",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "DGVCL",
+   "state_code": "GJ",
+   "ownership": "State",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "NPCL (Noida Power)",
+   "state_code": "UP",
+   "ownership": "Private",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "PGVCL",
+   "state_code": "GJ",
+   "ownership": "State",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "TPNODL",
+   "state_code": "OD",
+   "ownership": "Private",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "TPCODL",
+   "state_code": "OD",
+   "ownership": "Private",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "PSPCL",
+   "state_code": "PB",
+   "ownership": "State",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "PVVNL",
+   "state_code": "UP",
+   "ownership": "State",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "NBPDCL",
+   "state_code": "BR",
+   "ownership": "State",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "APDCL",
+   "state_code": "AS",
+   "ownership": "State",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "IPCL (India Power Corp)",
+   "state_code": "WB",
+   "ownership": "Private",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "TPWODL",
+   "state_code": "OD",
+   "ownership": "Private",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "DHBVNL",
+   "state_code": "HR",
+   "ownership": "State",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "MPPaKVVCL (West)",
+   "state_code": "MP",
+   "ownership": "State",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "CSPDCL",
+   "state_code": "CG",
+   "ownership": "State",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "SBPDCL",
+   "state_code": "BR",
+   "ownership": "State",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "UHBVNL",
+   "state_code": "HR",
+   "ownership": "State",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "WBSEDCL",
+   "state_code": "WB",
+   "ownership": "State",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "APCPDCL",
+   "state_code": "AP",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "KSEBL",
+   "state_code": "KL",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "UPCL",
+   "state_code": "UK",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "MESCOM",
+   "state_code": "KA",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "APSPDCL",
+   "state_code": "AP",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "HPSEBL",
+   "state_code": "HP",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "MePDCL",
+   "state_code": "ML",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "JdVVNL",
+   "state_code": "RJ",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "APEPDCL",
+   "state_code": "AP",
+   "ownership": "State",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "TPDDL",
+   "state_code": "DL",
+   "ownership": "Private",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "BRPL",
+   "state_code": "DL",
+   "ownership": "Private",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "BYPL",
+   "state_code": "DL",
+   "ownership": "Private",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "TPSODL",
+   "state_code": "OD",
+   "ownership": "Private",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "MSPDCL",
+   "state_code": "MN",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "JVVNL",
+   "state_code": "RJ",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "DVVNL",
+   "state_code": "UP",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "TNPDCL (ex-TANGEDCO)",
+   "state_code": "TN",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "KESCO",
+   "state_code": "UP",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "MVVNL",
+   "state_code": "UP",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "AVVNL",
+   "state_code": "RJ",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "MPPoKVVCL (East)",
+   "state_code": "MP",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "CHESCOM (CESC Mysore)",
+   "state_code": "KA",
+   "ownership": "State",
+   "pfc_14th_grade": "B-"
+  },
+  {
+   "name": "PuVVNL",
+   "state_code": "UP",
+   "ownership": "State",
+   "pfc_14th_grade": "C"
+  },
+  {
+   "name": "MPMKVVCL (Central)",
+   "state_code": "MP",
+   "ownership": "State",
+   "pfc_14th_grade": "C"
+  },
+  {
+   "name": "HESCOM",
+   "state_code": "KA",
+   "ownership": "State",
+   "pfc_14th_grade": "C"
+  },
+  {
+   "name": "GESCOM",
+   "state_code": "KA",
+   "ownership": "State",
+   "pfc_14th_grade": "C"
+  },
+  {
+   "name": "MSEDCL",
+   "state_code": "MH",
+   "ownership": "State",
+   "pfc_14th_grade": "C"
+  },
+  {
+   "name": "TSECL",
+   "state_code": "TR",
+   "ownership": "State",
+   "pfc_14th_grade": "C"
+  },
+  {
+   "name": "BESCOM",
+   "state_code": "KA",
+   "ownership": "State",
+   "pfc_14th_grade": "C-"
+  },
+  {
+   "name": "TGSPDCL",
+   "state_code": "TG",
+   "ownership": "State",
+   "pfc_14th_grade": "C-"
+  },
+  {
+   "name": "JBVNL",
+   "state_code": "JH",
+   "ownership": "State",
+   "pfc_14th_grade": "C-"
+  },
+  {
+   "name": "TGNPDCL",
+   "state_code": "TG",
+   "ownership": "State",
+   "pfc_14th_grade": "C-"
+  },
+  {
+   "name": "TCED (Thrissur Corp)",
+   "state_code": "KL",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "BEST",
+   "state_code": "MH",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "NDMC",
+   "state_code": "DL",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A+"
+  },
+  {
+   "name": "Goa Electricity Dept",
+   "state_code": "GA",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "Sikkim E&PD",
+   "state_code": "SK",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "Puducherry Electricity Dept",
+   "state_code": "PY",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "Nagaland DoP",
+   "state_code": "NL",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "Ladakh PDD",
+   "state_code": "LA",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "Mizoram P&ED",
+   "state_code": "MZ",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "A"
+  },
+  {
+   "name": "Arunachal DoP",
+   "state_code": "AR",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "B"
+  },
+  {
+   "name": "A&N Electricity Dept",
+   "state_code": "AN",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "C"
+  },
+  {
+   "name": "CESC Ltd (Kolkata)",
+   "state_code": "WB",
+   "ownership": "Private",
+   "pfc_14th_grade": "not rated"
+  },
+  {
+   "name": "DNHDDPDCL (Torrent)",
+   "state_code": "DH",
+   "ownership": "Private",
+   "pfc_14th_grade": "not rated"
+  },
+  {
+   "name": "CPDL (Chandigarh)",
+   "state_code": "CH",
+   "ownership": "Private",
+   "pfc_14th_grade": "not rated"
+  },
+  {
+   "name": "Lakshadweep Electricity Dept",
+   "state_code": "LD",
+   "ownership": "Power Dept",
+   "pfc_14th_grade": "not rated"
+  },
+  {
+   "name": "JPDCL (Jammu)",
+   "state_code": "JK",
+   "ownership": "State",
+   "pfc_14th_grade": "not rated"
+  },
+  {
+   "name": "KPDCL (Kashmir)",
+   "state_code": "JK",
+   "ownership": "State",
+   "pfc_14th_grade": "not rated"
+  },
+  {
+   "name": "Tata Power Mumbai (distribution)",
+   "state_code": "MH",
+   "ownership": "Private",
+   "pfc_14th_grade": "not rated"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# T1 ITS: in-vehicle/CAN attack on transit SCADA in Delhi (domain: Intelligent Traffic Systems).
+# Replays real labelled CAN frames (Car-Hacking dataset: DoS, fuzzing, gear/RPM spoofing) on live transit SCADA
+# controllers, then the flooded controllers stop reporting (system failure). Ground truth: sim.truth.T1.
+id: T1
+title: "ITS: CAN-bus attack on Delhi transit controllers"
+attacks: [A-ITS-CAN]
+seed: 201
+time_scale: 1.0
+duration_s: 360
+story: CAN DoS and spoofed gear/RPM frames hit transit controllers; two controllers drop off the network; the operator isolates one at L3 (monitoring kept) and dispatches a crew.
+targets:
+  controllers: {select: {class: transport_scada, sldc_code: DL}, pick: 4}
+  flooded: {select: {class: transport_scada, sldc_code: DL}, pick: 2}
+steps:
+  - {id: fuzz, at_s: 0, action: replay_flows, target: controllers, dataset: ml/m7_can_ids/car_hacking, label: fuzzy, count: 30, rate_per_s: 2, techniques: [T0806]}
+  - {id: spoof, at_s: 30, action: replay_flows, target: controllers, dataset: ml/m7_can_ids/car_hacking, label: spoofing_rpm, count: 40, rate_per_s: 2, techniques: [T0856, T0832]}
+  - {id: dos, at_s: 70, action: replay_flows, target: flooded, dataset: ml/m7_can_ids/car_hacking, label: dos, count: 60, rate_per_s: 3, techniques: [T0814]}
+  - {id: offline, at_s: 100, action: effect, target: flooded, kind: silence, duration_s: 180, canonical_class: dos_ddos, techniques: [T0814]}
+expected_detections:
+  sentinel:
+    - {step: fuzz, canonical_class: injection_command, within_s: 60, min_priority: P3}
+    - {step: spoof, canonical_class: mitm_spoof, within_s: 60, min_priority: P3}
+    - {step: dos, canonical_class: dos_ddos, within_s: 60, min_priority: P3}
+  alerts:
+    - {step: offline, rule: STALE, within_s: 180}

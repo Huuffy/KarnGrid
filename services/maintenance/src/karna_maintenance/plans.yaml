@@ -1,0 +1,71 @@
+# Preventive maintenance plans (utility practice; operator-scheduled templates, not invented history) and the
+# skill a crew needs per device class. Crew skills come from fleet__crew.skills.
+class_skills:
+  dt_meter: meter
+  feeder_meter_agg: meter
+  transformer_monitor: dt
+  rtu: scada
+  hmi: scada
+  ems_scada: scada
+  historian: scada
+  jump_host: scada
+  vendor_vpn: scada
+  ied: relay
+  pmu: pmu
+  tower_iot: line
+  telecom_controller: scada
+  water_plc: scada
+  water_rtu: scada
+  transport_scada: scada
+  iomt_gateway: scada
+  cctv_nvr: lt
+  streetlight_ccms: lt
+  ami_hes: meter
+  iccc_server: scada
+  cloud_workload: scada
+
+plans:
+  - id: PM-RTU
+    name: RTU health and cyber hygiene check
+    device_classes: [rtu, water_rtu]
+    interval_days: 180
+    duration_h: 3
+    skill: scada
+    checklist: [Verify RTU time sync source (NIC/NPL or GPS), Check IEC-104 master allow-list, Review event log for unknown masters,
+                Verify firmware hash against ledger, Battery and power supply check, Photograph cabinet seal]
+  - id: PM-IED
+    name: Protection relay settings audit
+    device_classes: [ied]
+    interval_days: 365
+    duration_h: 4
+    skill: relay
+    checklist: [Compare relay settings with approved baseline, Secondary injection test, Verify GOOSE subscriptions,
+                Check default credentials disabled, Record firmware version]
+  - id: PM-DTM
+    name: DT meter inspection
+    device_classes: [dt_meter, feeder_meter_agg]
+    interval_days: 365
+    duration_h: 1
+    skill: meter
+    checklist: [Check meter seal and terminal cover, Verify DLMS security level (HLS), Read tamper events, Photograph meter]
+  - id: PM-TM
+    name: Transformer monitor and DGA sampling
+    device_classes: [transformer_monitor]
+    interval_days: 90
+    duration_h: 2
+    skill: dt
+    checklist: [Oil level and temperature gauge check, Take DGA oil sample, Inspect bushings, Verify monitor telemetry]
+  - id: PM-PMU
+    name: PMU GPS and data quality check
+    device_classes: [pmu]
+    interval_days: 180
+    duration_h: 2
+    skill: pmu
+    checklist: [Verify GPS lock and antenna, Check C37.118 stream to PDC, Compare frequency with neighbouring PMU]
+  - id: PM-TWR
+    name: Tower sensor and structure patrol
+    device_classes: [tower_iot]
+    interval_days: 180
+    duration_h: 4
+    skill: line
+    checklist: [Inspect tilt sensor mounting, Check tower members and earthing, Verify sensor battery and comms]

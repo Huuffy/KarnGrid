@@ -1,0 +1,46 @@
+# Incident-side metadata for the 20 CERT-In Annexure-I categories. The category titles live in the shared
+# config/certin_categories.yaml (also used by sentinel); this file adds the roman numeral, OT applicability,
+# device-class groups and the suggestion rules.
+# `ot_applicable` marks the categories CERT-In control IR-08 requires an active playbook for.
+# `suggest` rules drive incidents' category suggestion (first match wins, evaluated in order); they are data,
+# never hard-coded per region.
+categories:
+  - {id: 1,  roman: i,     ot_applicable: true}
+  - {id: 2,  roman: ii,    ot_applicable: true}
+  - {id: 3,  roman: iii,   ot_applicable: true}
+  - {id: 4,  roman: iv,    ot_applicable: false}
+  - {id: 5,  roman: v,     ot_applicable: true}
+  - {id: 6,  roman: vi,    ot_applicable: false}
+  - {id: 7,  roman: vii,   ot_applicable: false}
+  - {id: 8,  roman: viii,  ot_applicable: true}
+  - {id: 9,  roman: ix,    ot_applicable: true}
+  - {id: 10, roman: x,     ot_applicable: false}
+  - {id: 11, roman: xi,    ot_applicable: false}
+  - {id: 12, roman: xii,   ot_applicable: false}
+  - {id: 13, roman: xiii,  ot_applicable: true}
+  - {id: 14, roman: xiv,   ot_applicable: false}
+  - {id: 15, roman: xv,    ot_applicable: false}
+  - {id: 16, roman: xvi,   ot_applicable: false}
+  - {id: 17, roman: xvii,  ot_applicable: false}
+  - {id: 18, roman: xviii, ot_applicable: false}
+  - {id: 19, roman: xix,   ot_applicable: false}
+  - {id: 20, roman: xx,    ot_applicable: false}
+
+# Device classes from fleet__device.class.
+device_class_groups:
+  ot: [rtu, ied, pmu, hmi, ems_scada, historian, transformer_monitor, water_plc, water_rtu, transport_scada, jump_host, vendor_vpn, telecom_controller]
+  iot: [dt_meter, feeder_meter_agg, tower_iot, cctv_nvr, streetlight_ccms, iomt_gateway, ami_hes, iccc_server]
+  cloud: [cloud_workload]
+
+# Category suggestion rules: evaluated top to bottom; `why` is shown to the operator.
+suggest:
+  - {category: 8,  techniques: [T0814, T1499, T1498], why: "denial-of-service technique observed"}
+  - {category: 5,  techniques: [T0863, T0866, T0867, T0882, T1486, T0828], why: "malicious code / ransomware technique observed"}
+  - {category: 7,  techniques: [T0865, T1566, T0856], why: "spoofing or phishing technique observed"}
+  - {category: 9,  device_group: ot, why: "affected device is OT/SCADA (Annexure I ix)"}
+  - {category: 13, device_group: iot, why: "affected device is IoT (Annexure I xiii)"}
+  - {category: 18, device_group: cloud, why: "affected workload is cloud-hosted (Annexure I xviii)"}
+  - {category: 1,  tactics: [TA0102], tactics_match: all, why: "only discovery/scanning techniques observed"}
+  - {category: 3,  techniques: [T0859, T0812, T0822, T0886, T0866], why: "unauthorised access technique observed"}
+  - {category: 9,  tactics: [TA0105, TA0106, TA0107, TA0104], why: "impact on control/process (Annexure I ix)"}
+  - {category: 2,  why: "default: compromise of critical systems"}

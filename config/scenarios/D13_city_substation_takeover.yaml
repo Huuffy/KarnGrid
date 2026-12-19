@@ -1,0 +1,24 @@
+# D13 City substation takeover (the Live attack demo's grid story, 1 Nov 2026). A vendor VPN login at 2 am, then
+# real IEC-104 rows (CIC IEC-104 dataset: recon, then C_SC/C_SE control commands) against the live RTU of a substation
+# that supplies hospitals and water pumping. Unless the operator isolates the RTU before the trip step, its breakers
+# open (RTU load and MW go to zero) and everything the substation supplies loses mains power; isolated in time, the
+# trip is averted and the attacker's later frames are refused (and can be diverted to a decoy).
+id: D13
+title: "Power grid: city substation takeover"
+attacks: [A2]
+seed: 313
+time_scale: 1.0
+duration_s: 480
+story: A vendor account logs in at 2 am, maps the substation's RTU over IEC-104, then sends breaker-open commands; if the RTU is not isolated within three minutes the substation trips and the hospitals and water pumps it supplies fall back to backup power.
+targets:
+  rtu: {select: {class: rtu, site_supplies: [health, water]}, pick: 1}
+steps:
+  - {id: vpn_login, at_s: 0, action: sec_event, target: rtu, kind: auth_success, count: 1, canonical_class: brute_force, details: {protocol: ssl_vpn, hour_local: 2, account: vendor-support}, techniques: [T0822, T0859]}
+  - {id: recon, at_s: 15, action: replay_flows, target: rtu, dataset: ml/ics_iec104/iec104_cic_15s, label: recon_scan, count: 20, rate_per_s: 1, techniques: [T0846, T0888]}
+  - {id: commands, at_s: 45, action: replay_flows, target: rtu, dataset: ml/ics_iec104/iec104_cic_15s, label: injection_command, count: 180, rate_per_s: 1, techniques: [T0855, T0831]}
+  - {id: trip, at_s: 180, action: grid_trip, target: rtu, cause: cyber, duration_s: 300, unless_isolated: rtu, metrics: {breaker_open: 1.0, load_pct: 0.0, mw: 0.0}, canonical_class: injection_command, techniques: [T0813, T0826]}
+  - {id: flood, at_s: 230, action: replay_flows, target: rtu, dataset: ml/ics_iec104/iec104_cic_15s, label: dos_ddos, count: 60, rate_per_s: 2, techniques: [T0815, T0814]}
+expected_detections:
+  sentinel:
+    - {step: recon, canonical_class: recon_scan, within_s: 60, min_priority: P3}
+    - {step: commands, canonical_class: injection_command, within_s: 60, min_priority: P1}

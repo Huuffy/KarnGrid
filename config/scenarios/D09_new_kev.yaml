@@ -1,0 +1,18 @@
+# D9 From a new CVE to a merged fix. The real KEV entry that affects the most fleet devices
+# (cyber__kev x fleet__device_vulnerability) arrives as a new advisory on intel.ioc.kev; intel, devsecops and
+# risk-ml take it from there.
+id: D9
+title: New KEV advisory affecting the fleet
+attacks: []
+seed: 909
+time_scale: 1.0
+duration_s: 120
+targets:
+  hes: {select: {class: ami_hes}, pick: 1}
+steps:
+  - {id: kev, at_s: 0, action: kev_advisory, target: hes}
+expected_detections:
+  intel:
+    - {step: kev, event: intel.ioc.kev, within_s: 10}
+  risk_ml:
+    - {step: kev, event: risk.updated, within_s: 300}

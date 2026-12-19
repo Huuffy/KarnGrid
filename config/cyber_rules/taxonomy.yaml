@@ -1,0 +1,37 @@
+# Sentinel scoring taxonomy. Per canonical class: impact (0-1) and kill-chain stage + weight.
+# Reportable classes open the CERT-In flow when a story is P1/P2. Change here, never in code.
+killchain_order: [recon, initial_access, execution, command_and_control, collection, exfiltration, impact]
+classes:
+  injection_command:   {impact: 1.0, stage: impact, stage_weight: 1.0, reportable: true}
+  tamper_fdi:          {impact: 1.0, stage: impact, stage_weight: 1.0, reportable: true}
+  ransomware:          {impact: 1.0, stage: impact, stage_weight: 1.0, reportable: true}
+  malware_backdoor_c2: {impact: 0.8, stage: command_and_control, stage_weight: 0.7, reportable: true}
+  mitm_spoof:          {impact: 0.8, stage: collection, stage_weight: 0.6, reportable: true}
+  data_exfil:          {impact: 0.7, stage: exfiltration, stage_weight: 0.8, reportable: true}
+  dos_ddos:            {impact: 0.7, stage: impact, stage_weight: 0.9, reportable: false}
+  protocol_abuse:      {impact: 0.6, stage: execution, stage_weight: 0.6, reportable: false}
+  botnet:              {impact: 0.6, stage: execution, stage_weight: 0.5, reportable: false}
+  brute_force:         {impact: 0.5, stage: initial_access, stage_weight: 0.4, reportable: false}
+  novel_attack:        {impact: 0.8, stage: unknown, stage_weight: 0.7, reportable: true}
+  other_attack:        {impact: 0.5, stage: unknown, stage_weight: 0.5, reportable: false}
+  recon_scan:          {impact: 0.3, stage: recon, stage_weight: 0.2, reportable: false}
+# Surfaces that are operational technology (CERT-In category ix) and device classes treated as OT / IoT.
+ot_surfaces: [iec104, dnp3, water, can, dlms, v2x, pmu]
+ot_device_classes: [rtu, ied, pmu, ems_scada, water_plc, transport_scada, historian]
+iot_device_classes: [dt_meter, tower_iot, cctv_nvr, streetlight_ccms, iomt_gateway, feeder_meter_agg]
+
+# Plain language for each class (Respond and the Live demo show these to operators outside security; wording only).
+plain:
+  injection_command: {name: "Unauthorised control commands", what: "Someone is sending commands (open a breaker, change a signal, switch a pump) to a device from a place that should never send them.", why: "Commands act on real equipment: lights go out, pumps stop, junctions misbehave.", first: "Block commands to the device (isolate at L3: monitoring continues) and confirm on site that it is in a safe state."}
+  tamper_fdi: {name: "Tampered readings or setpoints", what: "The values a device reports or follows (pressure, tank level, valve position, meter reading) no longer match reality.", why: "Operators and automation act on false data: tanks overflow, supply is cut, losses are hidden.", first: "Switch control to the standby device, isolate this one, and check the real values on site."}
+  ransomware: {name: "Ransomware", what: "Malware is encrypting files or systems and will demand payment.", why: "Services stop until systems are rebuilt from backup.", first: "Cut the machine off the network at once (L2) and protect the backups."}
+  malware_backdoor_c2: {name: "Hidden backdoor calling home", what: "A device is regularly talking to an outside server it has no reason to contact: a sign of a planted backdoor.", why: "The attacker can return at any time and take control or steal data.", first: "Isolate the device at L2 and block the outside address everywhere."}
+  mitm_spoof: {name: "Spoofed or intercepted traffic", what: "Messages to or from a device are being faked or read by someone in between.", why: "Operators can see a false picture or have their commands changed in transit.", first: "Isolate the device, check the network path, and rotate its keys."}
+  data_exfil: {name: "Data being stolen", what: "Unusually large or unusual data is leaving a system.", why: "Citizen or utility data may be leaked; CERT-In reporting applies.", first: "Block the outbound connection and preserve logs as evidence."}
+  dos_ddos: {name: "Flood (denial of service)", what: "A device or portal is being flooded with traffic so it cannot serve real users.", why: "Services slow down or stop for everyone.", first: "Rate-limit or block the flood sources at the edge; keep the service up behind protection."}
+  protocol_abuse: {name: "Misuse of an industrial protocol", what: "A device is being sent valid-looking but abnormal industrial messages.", why: "Often the step before taking control of equipment.", first: "Block the sender and watch the device closely."}
+  botnet: {name: "Device recruited into a botnet", what: "A camera, sensor or gateway shows the traffic pattern of known botnet malware.", why: "It can attack others or be a way into the network.", first: "Isolate it, reset it to factory firmware and change the default password."}
+  brute_force: {name: "Password guessing", what: "Many failed logins in a short time against a device or account.", why: "One right guess gives the attacker a way in.", first: "Lock the account, block the source, enforce strong passwords."}
+  novel_attack: {name: "Behaviour never seen before", what: "Traffic from this device looks unlike anything Karñ's models learned from normal or known-attack data (a possible new attack, or a new normal).", why: "Unknown attacks are caught this way, but it can also be an unusual but harmless change: check before acting hard.", first: "Look at the device's recent changes; watch it (L3 keeps monitoring) until it is explained."}
+  other_attack: {name: "Phishing or defacement", what: "Signs of a phishing page, defaced website or another web attack.", why: "Citizens can be tricked or the city's site misused.", first: "Take the page down or restore it, and block the source."}
+  recon_scan: {name: "Scanning (reconnaissance)", what: "Someone is mapping devices and open ports: looking for a way in.", why: "Usually the first step of an attack; nothing is broken yet.", first: "Block the scanning source and check the scanned devices are not exposed."}

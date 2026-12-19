@@ -1,0 +1,61 @@
+# Operational policy values (moved out of code, 31 Oct 2026: nothing hard-coded). Services read these at start-up.
+
+[identity]
+idle_session_s = 43200     # 12 h
+absolute_session_s = 604800  # 7 d
+absolute_session_admin_s = 86400  # 24 h for admins
+mfa_token_ttl_s = 300
+ws_ticket_ttl_s = 30
+lock_after_failures = 10
+ip_attempts_per_min = 10
+user_attempts_per_min = 5
+
+[alerts]
+sla_s = { critical = 900, high = 3600, medium = 14400, low = 86400, info = 259200 }
+correlate_min_alerts = 3
+correlate_window_s = 600
+repeat_flush_s = 30         # repeated readings of an open alert are counted in memory and written at most this often
+
+[realtime]
+resume_ring = 500
+events_per_flush_cap = 200
+heartbeat_s = 15
+
+[store]
+keep_snapshots = 3
+job_interval_s = 60
+retention_every_ticks = 60
+
+[store.retention_days]     # days kept per live table; a table not listed is kept indefinitely
+# raw per-reading telemetry only feeds the rollups and recent "is it reporting" checks; history lives in the rollups
+telemetry = 1
+telemetry_1m = 30
+telemetry_15m = 365
+risk_score = 90
+forecast = 365
+# security logs: never below thresholds.toml [compliance] log_retention_min_days (CERT-In 180 days), enforced in code
+security_event = 180
+sec_flow = 180
+
+[intel]                    # relevance matching
+weights = { cve = 1.0, product = 0.8, purl = 0.8, technique = 0.5, vendor = 0.3 }
+relevant_kinds = ["cve", "product", "purl", "technique"]
+ioc_lookback_days = 2
+ioc_batch = 500
+ioc_interval_s = 300
+
+[ingest]
+sec_event_cap_per_min = 10
+
+[judge]                    # Red/Blue/Judge loop (services/judge): digital twin only
+rounds_max = 3             # original -> replay after Blue's patch -> mutation
+eval_s = 150               # seconds each round runs before the judge scores it
+isolation_level = "L2"     # level Blue proposes for production isolation of a breached device
+
+[data]
+# Raw and interim sources moved off C: (tools/data/archive_paths.py, manifest in the archive root). The processing
+# pipeline reads a source from data/raw (or data/interim) when present, otherwise from these archive folders.
+raw_archive = "D:/t/karna_archive/data/raw"
+interim_archive = "D:/t/karna_archive/data/interim"
+# DuckDB spill space for ML training (large joins spill tens of GB; C: is near full)
+ml_duckdb_temp = "D:/t/karna_tmp/duckdb"

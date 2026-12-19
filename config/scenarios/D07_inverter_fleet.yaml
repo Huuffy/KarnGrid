@@ -1,0 +1,21 @@
+# D7 Rooftop-inverter fleet takeover (A18). The fleet has no individually modelled inverters, so the effect
+# lands where they connect: feeder aggregates in one state swell in voltage within 30 s, while the vendor-cloud
+# broker abuse is replayed from MQTTset (protocol_abuse) on those feeders' meters.
+id: D7
+title: Rooftop-inverter fleet takeover
+attacks: [A18]
+seed: 707
+time_scale: 1.0
+duration_s: 600
+story: Hundreds of inverters in one city change setpoints within 30 s from one vendor cloud; feeder voltage alarms; the fleet-correlation rule fires.
+targets:
+  feeders: {select: {class: feeder_meter_agg, sldc_code: GJ}, pick: 60}
+steps:
+  - {id: broker_abuse, at_s: 0, action: replay_flows, target: feeders, dataset: ml/iot_mqtt/mqttset_reduced, label: protocol_abuse, count: 60, rate_per_s: 4, techniques: [T0869, T0884]}
+  - {id: setpoints, at_s: 20, action: effect, target: feeders, kind: scale, metrics: {lt_v: 1.09, kv: 1.09}, spread_s: 30, duration_s: 300, canonical_class: tamper_fdi, techniques: [T0836, T0831]}
+expected_detections:
+  sentinel:
+    - {step: broker_abuse, canonical_class: protocol_abuse, within_s: 60, min_priority: P2}
+  alerts:
+    - {step: setpoints, rule: voltage_threshold, within_s: 60}
+    - {step: setpoints, rule: fleet_correlation, within_s: 120}

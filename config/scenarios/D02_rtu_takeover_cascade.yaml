@@ -1,0 +1,31 @@
+# D2 RTU takeover -> breaker trips -> cascade (A2 + A13). IEC-104 test-pool rows (C_SC/C_SE commands) on a
+# live RTU at a >= 400 kV Gujarat substation, entered through the state's vendor VPN; then the relays at that
+# substation open their breakers.
+id: D2
+title: RTU takeover, breaker trips, cascade
+attacks: [A2, A13]
+seed: 202
+time_scale: 1.0
+duration_s: 900
+story: IEC-104 IDS fires (T1692.001); breakers trip; blast radius shows lost MW and essential sites; CERT-In 6 h clock starts.
+targets:
+  rtu: {select: {class: rtu, sldc_code: GJ, min_kv: 400, site_has_class: ied}, pick: 1}
+  relays: {same_site_as: rtu, select: {class: ied}, pick: 3}
+  vendor_vpn: {live: false, select: {class: vendor_vpn, sldc_code: GJ}, pick: 1}
+steps:
+  - {id: vpn_login, at_s: 0, action: sec_event, target: vendor_vpn, kind: auth_success, count: 1, canonical_class: brute_force, details: {protocol: ssl_vpn, hour_local: 2, account: vendor-support}, techniques: [T0822, T0859]}
+  - {id: recon, at_s: 30, action: replay_flows, target: rtu, dataset: ml/ics_iec104/iec104_cic_15s, label: recon_scan, count: 30, rate_per_s: 1, techniques: [T0846, T0888]}
+  - {id: commands, at_s: 90, action: replay_flows, target: rtu, dataset: ml/ics_iec104/iec104_cic_15s, label: injection_command, count: 30, rate_per_s: 1, techniques: [T0855, T0831]}
+  - {id: trip, at_s: 120, action: grid_trip, target: relays, cause: cyber, duration_s: 600, stagger_s: 0.5, canonical_class: injection_command, techniques: [T0813, T0826]}
+  - {id: dos_view, at_s: 150, action: replay_flows, target: rtu, dataset: ml/ics_iec104/iec104_cic_15s, label: dos_ddos, count: 60, rate_per_s: 2, techniques: [T0815, T0814]}
+expected_detections:
+  sentinel:
+    - {step: recon, canonical_class: recon_scan, within_s: 60, min_priority: P3}
+    - {step: commands, canonical_class: injection_command, techniques: [T1692.001], within_s: 60, min_priority: P1}
+    - {step: dos_view, canonical_class: dos_ddos, within_s: 60, min_priority: P2}
+  alerts:
+    - {step: trip, rule: breaker_open, within_s: 30}
+    - {step: trip, rule: CP-1, within_s: 900}
+proactive:
+  lakshya_target: vendor_vpn
+  recommendation: remove_vendor_vpn

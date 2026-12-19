@@ -1,0 +1,26 @@
+# D10 Vendor-VPN breach -> lateral spread -> breach response. Initial access through a state's vendor VPN
+# concentrator, then one attacker_sim trajectory over that control area's real topology; every other state running
+# the same vendor's VPN is probed (supply-chain light-up).
+id: D10
+title: Vendor-VPN breach, lateral spread, breach response
+attacks: [A14, A2]
+seed: 1010
+time_scale: 1.0
+duration_s: 900
+targets:
+  vpn: {live: false, select: {class: vendor_vpn, sldc_code: RJ}, pick: 1}
+  same_vendor_vpns: {live: false, from_role_vendor: vpn, select: {class: vendor_vpn}, pick: 5}
+steps:
+  - {id: vpn_access, at_s: 0, action: replay_flows, target: vpn, dataset: ml/iot_xiiotid/x_iiotid, label: brute_force, count: 10, rate_per_s: 1, techniques: [T0822, T0859]}
+  - {id: supply_chain_probe, at_s: 15, action: replay_flows, target: same_vendor_vpns, dataset: ml/iot_xiiotid/x_iiotid, label: recon_scan, count: 25, rate_per_s: 1, techniques: [T0846, T0862]}
+  - {id: lateral, at_s: 30, action: attacker_campaign, target: vpn, rounds: 8, round_s: 45, max_hops: 40, techniques: [T0886]}
+expected_detections:
+  sentinel:
+    - {step: vpn_access, canonical_class: brute_force, within_s: 60, min_priority: P2}
+    - {step: supply_chain_probe, canonical_class: recon_scan, within_s: 60, min_priority: P3}
+    - {step: lateral, canonical_class: malware_backdoor_c2, within_s: 60, min_priority: P1}
+  alerts:
+    - {step: lateral, rule: CP-1, within_s: 900}
+proactive:
+  recommendation: patch
+  claim: applying the VPN patch what-if before the breach removes the initial-access edge

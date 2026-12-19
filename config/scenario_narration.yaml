@@ -1,0 +1,68 @@
+# Plain-language narration for the demo replays shown on Real attacks (frontend ReplayTheatre).
+# For each scenario: one intro line, and per step what the attacker does and what Karñ should notice.
+# Steps are the ids in config/scenarios/*.yaml. Wording only: detection logic stays in the scenario files.
+D1:
+  intro: "A botnet sweeps a state's smart-city cameras and streetlights, logs in where passwords were never changed, and turns them into attackers."
+  steps:
+    scan: {attacker: "Scans city cameras for open ports", watch: "Scan traffic from the internet (recon rule)"}
+    scan_towers: {attacker: "Scans tower IoT gateways", watch: "Scan traffic on the gateways"}
+    brute: {attacker: "Guesses passwords on the gateways", watch: "Burst of failed logins"}
+    default_login: {attacker: "Logs in with the factory password (admin)", watch: "Successful login with default credentials"}
+    recruit: {attacker: "Installs botnet malware on cameras", watch: "Botnet traffic pattern (real N-BaIoT data)"}
+    c2: {attacker: "Streetlight controllers call home to the botnet", watch: "Command-and-control beacons"}
+    flood: {attacker: "Infected cameras flood a target", watch: "Denial-of-service flood"}
+D2:
+  intro: "An attacker uses a vendor's VPN account at 2 am, maps a substation's RTU, sends real IEC-104 control commands and trips breakers: the Ukraine-2015 playbook on Indian substations."
+  steps:
+    vpn_login: {attacker: "Logs in through the vendor VPN at 2 am", watch: "Off-hours vendor login (watched, not alerted alone)"}
+    recon: {attacker: "Maps the RTU over IEC-104", watch: "Unusual IEC-104 interrogation (recon)"}
+    commands: {attacker: "Sends breaker-open commands", watch: "Malicious control commands (P1)"}
+    trip: {attacker: "Breakers open at the substation", watch: "Breaker trips plus a security event on the same site (cyber-physical)"}
+    dos_view: {attacker: "Floods the RTU so operators cannot see", watch: "Denial-of-service on the RTU"}
+D10:
+  intro: "A compromised vendor VPN is used to probe other sites that use the same vendor, then the attacker moves sideways through the control network."
+  steps:
+    vpn_access: {attacker: "Breaks into a vendor VPN", watch: "Password attack on the VPN"}
+    supply_chain_probe: {attacker: "Probes every site using the same vendor", watch: "Scans from the vendor's VPNs"}
+    lateral: {attacker: "Moves from device to device inside the network", watch: "Backdoor / command-and-control activity, then a cyber-physical correlation"}
+T1:
+  intro: "Real Car-Hacking CAN frames hit Delhi transit controllers: fuzzing, spoofed engine data, then a flood that knocks two controllers offline."
+  steps:
+    fuzz: {attacker: "Injects random CAN messages (fuzzing)", watch: "CAN IDs outside the vehicle's allowlist"}
+    spoof: {attacker: "Spoofs engine speed and gear data", watch: "Spoofed CAN values"}
+    dos: {attacker: "Floods the CAN bus", watch: "CAN flood (denial of service)"}
+    offline: {attacker: "Two controllers stop responding", watch: "Devices go silent (comms loss)"}
+T2:
+  intro: "Real HAI and BATADAL attack data drive a city's water PLCs and tank RTUs with false values, the way water plants were hit in the US in 2023."
+  steps:
+    recon: {attacker: "Scans the water network", watch: "Scan traffic (watched)"}
+    tamper: {attacker: "Feeds false sensor values to the pumping PLC", watch: "Process values that disagree with physics (tampering)"}
+    tank: {attacker: "Manipulates tank levels on the RTUs", watch: "Tank-level tampering"}
+    offline: {attacker: "An RTU drops off the network", watch: "Device goes silent (comms loss)"}
+T3:
+  intro: "Meters on four Gujarat feeders start reporting tampered readings (real SGCC theft patterns), the meter head-end server is compromised, then feeder voltage jumps 12%."
+  steps:
+    theft: {attacker: "Meters under-report what they measure (theft)", watch: "Theft pattern in the readings (ML model)"}
+    hes_compromise: {attacker: "Malware on the meter head-end server", watch: "Backdoor activity on the head-end"}
+    voltage: {attacker: "Feeder LT voltage pushed 12% high", watch: "LT voltage beyond ±10% (grid alert)"}
+T4:
+  intro: "City citizen portals are hit with real web attacks (SQL injection, XSS), phishing links that copy the portal, then a DDoS that takes one portal down."
+  steps:
+    web: {attacker: "SQL injection against the portal", watch: "Injection pattern in web requests"}
+    xss: {attacker: "Cross-site scripting attempts", watch: "XSS pattern in web requests"}
+    phish: {attacker: "Phishing links copying the portal", watch: "Look-alike phishing URLs"}
+    ddos: {attacker: "NTP-reflection DDoS", watch: "Traffic flood"}
+    down: {attacker: "One portal goes down", watch: "Workload goes silent"}
+Z1:
+  intro: "A ransomware family the models never saw during training hits water RTUs and the city command centre: the real test of 'unknown attack' detection."
+  steps:
+    rtu_ransom: {attacker: "Ransomware on water RTUs", watch: "Novelty detector: unknown pattern, not in training"}
+    iccc_ransom: {attacker: "Ransomware on the city command centre", watch: "Novelty detector on the command centre"}
+D13:
+  intro: "A hacker uses a vendor's VPN account at 2 am to take over the control unit (RTU) of a city substation and sends commands to open its breakers. If nobody isolates it within three minutes, the hospitals and water pumps it supplies lose mains power."
+  steps:
+    vpn_login: {attacker: "Logs in through a vendor's VPN account at 2 am", watch: "Off-hours vendor login"}
+    recon: {attacker: "Maps the substation's control unit over IEC-104", watch: "Unusual IEC-104 interrogation (scan)"}
+    commands: {attacker: "Sends breaker-open commands to the substation", watch: "Malicious control commands (P1)"}
+    trip: {attacker: "Breakers open: the substation goes dark (unless isolated in time)", watch: "Breaker open plus a cyber alert on the same site"}
+    flood: {attacker: "Floods the control link to blind the operators", watch: "Denial-of-service on IEC-104"}

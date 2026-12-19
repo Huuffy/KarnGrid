@@ -1,0 +1,13 @@
+# Source-name reconciliation: entity names used by data sources -> SLDC codes (ref__sldc). Data, not code.
+# POSOCO / Grid-India daily reports use abbreviations that differ from ref__sldc.state_ut.
+posoco_to_sldc:
+  "UP": ["UP"]
+  "MP": ["MP"]
+  "HP": ["HP"]
+  "J&K(UT) & Ladakh(UT)": ["JK", "LA"]
+  "DNH": ["DH"]
+  "DD": ["DH"]
+  "DNHDDPDCL": ["DH"]
+  "DVC": ["DVC"]
+  "Tamil Nadu": ["TN"]
+  "West Bengal": ["WB"]

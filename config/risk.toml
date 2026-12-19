@@ -1,0 +1,61 @@
+# Risk model parameters (05 "Risk formula", 15 A1–A4). Transparent formula used when M17 is not loaded;
+# when M17 is loaded its calibrated probability replaces the own-likelihood term. Change values here, never in code.
+
+[likelihood]   # noisy-OR evidence probabilities
+internet_exposed = 0.30
+kev_cve = 0.35
+per_cve = 0.02            # each correlated CVE (capped by max_cves)
+max_cves = 25
+default_creds = 0.25
+insecure_protocol = 0.05  # each unsecured OT/IoT protocol
+vendor_remote_access = 0.10
+eol = 0.10
+no_logging = 0.03
+live_alert_weight = 0.8   # sentinel alert confidence x this
+spread_rounds = 3
+
+[edge]         # p_exploit for attack-graph edges (edge weight = -log p)
+internet_to_exposed = 0.35
+vendor_vpn = 0.25
+lateral_base = 0.15
+lateral_insecure_bonus = 0.08   # per unsecured protocol on the target
+lateral_default_creds_bonus = 0.25
+lateral_kev_bonus = 0.25
+control_link = 0.20
+max_p = 0.95
+
+[impact]       # weights sum to 1
+w_criticality = 0.30
+w_mw = 0.25
+w_consumers = 0.15
+w_essential = 0.20
+w_n1 = 0.10
+horizon_h = 24            # essential-site weight is discounted by exp(-backup_h / horizon_h)
+# MW proxy per substation voltage class (estimated; shown as such)
+mw_by_kv = { "765" = 1500, "400" = 600, "220" = 250, "132" = 80, "110" = 60, "66" = 30, "33" = 10, "11" = 3 }
+sector_weight = { health = 1.0, water = 0.9, emergency = 0.8, telecom = 0.6, transport = 0.6, cloud = 0.7 }
+
+[score]
+chokepoint_bonus = 0.25
+green_below = 40
+red_above = 70
+
+[fix_cost]     # relative effort units for "risk removed per unit cost"
+patch = 3
+segment = 5
+rotate_creds = 1
+monitor = 2
+isolate = 4
+
+[diversion]
+reserve_pct = 5.0                     # spare generation each state can export (% of its demand)
+mw_per_line = { "765" = 2000, "800" = 2500, "400" = 600, "220" = 150 }   # corridor capacity estimate per inter-state circuit
+protected_sectors = ["health", "water"]
+
+[paths]
+# k-shortest paths run only inside the corridor of nodes whose source->node->target cost is within corridor_slack
+# (in -log p units, i.e. a factor of e^slack less likely than the best path) of the best path; results cached cache_s
+corridor_slack = 1.5   # measured 1 Nov: identical 96 paths to slack 4.0 on the full fleet, 7.6 s vs 27.9 s
+cache_s = 300
+# attack-path targets ("crown jewels")
+crown_jewel_classes = ["ems_scada", "historian", "water_plc", "iomt_gateway", "ami_hes", "iccc_server", "pmu"]

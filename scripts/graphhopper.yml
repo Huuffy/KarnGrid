@@ -1,0 +1,41 @@
+# Project Karna crew routing: GraphHopper 11.1, India car profile (WP-S6). Loopback only.
+# Import: scripts\graphhopper-import.ps1   Serve: scripts\infra.ps1 start graphhopper
+# MMAP keeps the served graph off the Java heap so the server fits the 1.2 GB budget.
+# The built graph lives on D:\t\karna_graphhopper\india-car. The .pbf is only needed to rebuild it; since 1 Nov 2026 it
+# is archived at D:\t\karna_archive\data\raw\osm (copy it back before running graphhopper-import.ps1).
+graphhopper:
+  datareader.file: data/raw/osm/india-latest.osm.pbf
+  graph.location: store/graphhopper/graph-cache
+  profiles:
+    - name: car
+      custom_model_files: [car.json]
+  profiles_ch:
+    - profile: car
+  profiles_lm: []
+  graph.encoded_values: car_access, car_average_speed, road_access
+  prepare.min_network_size: 200
+  prepare.subnetworks.threads: 1
+  prepare.ch.threads: 2
+  routing.snap_preventions_default: tunnel, bridge, ferry
+  routing.non_ch.max_waypoint_distance: 1000000
+  import.osm.ignored_highways: footway,construction,cycleway,path,steps,pedestrian,bridleway
+  graph.dataaccess.default_type: MMAP
+
+server:
+  application_connectors:
+    - type: http
+      port: 8989
+      bind_host: 127.0.0.1
+      max_request_header_size: 50k
+  request_log:
+    appenders: []
+  admin_connectors:
+    - type: http
+      port: 8990
+      bind_host: 127.0.0.1
+
+logging:
+  appenders:
+    - type: console
+      time_zone: UTC
+      log_format: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

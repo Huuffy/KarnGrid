@@ -1,0 +1,38 @@
+code,state_ut,rldc,sldc_operator,sldc_city,lat,lon,website,website_http_ok,stu,discoms
+PB,Punjab,NRLDC,PSTCL (Punjab State Transmission Corp Ltd),Patiala,30.3398,76.3869,https://www.punjabsldc.org,True,PSTCL,PSPCL
+HR,Haryana,NRLDC,HVPNL (Haryana Vidyut Prasaran Nigam Ltd),Panipat,29.3909,76.9635,https://hvpn.org.in,True,HVPNL,DHBVNL; UHBVNL
+RJ,Rajasthan,NRLDC,RVPN (Rajasthan Rajya Vidyut Prasaran Nigam Ltd),Jaipur,26.9124,75.7873,https://sldc.rajasthan.gov.in,False,RVPN,JdVVNL; JVVNL; AVVNL
+DL,Delhi,NRLDC,DTL (Delhi Transco Ltd),New Delhi,28.638,77.23,https://www.delhisldc.org,False,DTL,TPDDL; BRPL; BYPL; NDMC
+UP,Uttar Pradesh,NRLDC,UPPTCL / UP SLDC,Lucknow,26.8467,80.9462,https://www.upsldc.org,False,UPPTCL,NPCL (Noida Power); PVVNL; DVVNL; KESCO; MVVNL; PuVVNL
+UK,Uttarakhand,NRLDC,PTCUL (Power Transmission Corp of Uttarakhand Ltd),Rishikesh,30.0869,78.2676,https://ptcul.org,,PTCUL,UPCL
+HP,Himachal Pradesh,NRLDC,HPSLDC (HP State Load Despatch Society),Shimla,31.1048,77.1734,https://hpsldc.com,True,HPPTCL (HPSEBL also owns transmission),HPSEBL
+JK,Jammu & Kashmir,NRLDC,JKPTCL (J&K Power Transmission Corp Ltd),Jammu,32.7266,74.857,https://pdd.jk.gov.in,,JKPTCL,JPDCL (Jammu); KPDCL (Kashmir)
+LA,Ladakh,NRLDC,No separate SLDC confirmed; Grid-India PSP reports 'J&K(UT) & Ladakh(UT)' jointly; Ladakh PDD,Leh,34.1526,77.5771,,,Ladakh PDD,Ladakh PDD
+CH,Chandigarh,NRLDC,Chandigarh UT Electricity (CPDL),Chandigarh,30.7333,76.7794,https://chandigarh.gov.in,,Chandigarh Electricity Dept / CPDL,CPDL (Chandigarh)
+GJ,Gujarat,WRLDC,GETCO (Gujarat Energy Transmission Corp Ltd),Vadodara,22.3072,73.1812,https://www.sldcguj.com,True,GETCO,Torrent Power Ahmedabad; Torrent Power Surat; UGVCL; MGVCL; DGVCL; PGVCL
+MH,Maharashtra,WRLDC,MSETCL (Maharashtra State Electricity Transmission Co Ltd),Navi Mumbai (Airoli),19.159,72.9986,https://mahasldc.in,True,MSETCL,AEML (Adani Electricity Mumbai); MSEDCL; BEST; Tata Power Mumbai (distribution)
+MP,Madhya Pradesh,WRLDC,MPPTCL (MP Power Transmission Co Ltd),Jabalpur,23.1815,79.9864,https://www.sldcmpindia.com,True,MPPTCL,MPPaKVVCL (West); MPPoKVVCL (East); MPMKVVCL (Central)
+CG,Chhattisgarh,WRLDC,CSPTCL (Chhattisgarh State Power Transmission Co Ltd),Raipur,21.2514,81.6296,https://www.sldccg.com,True,CSPTCL,CSPDCL
+GA,Goa,WRLDC,"Electricity Department, Govt of Goa",Panaji,15.4909,73.8278,https://www.goaelectricity.gov.in,,Goa Electricity Dept,Goa Electricity Dept
+DH,Dadra & Nagar Haveli and Daman & Diu,WRLDC,DNHDDPCL (DNH&DD Power Corp Ltd),Silvassa,20.2738,73.0083,https://www.dnhddpcl.in,,DNHDDPCL,DNHDDPDCL (Torrent)
+AP,Andhra Pradesh,SRLDC,APTRANSCO,Vijayawada,16.5062,80.648,https://aptransco.co.in,,APTRANSCO,APCPDCL; APSPDCL; APEPDCL
+TG,Telangana,SRLDC,TGTRANSCO (Transmission Corp of Telangana Ltd),Hyderabad,17.385,78.4867,https://www.tgtransco.com,True,TGTRANSCO,TGSPDCL; TGNPDCL
+KA,Karnataka,SRLDC,KPTCL (Karnataka Power Transmission Corp Ltd),Bengaluru,12.9716,77.5946,https://kptclsldc.in,True,KPTCL,MESCOM; CHESCOM (CESC Mysore); HESCOM; GESCOM; BESCOM
+KL,Kerala,SRLDC,KSEBL (Kerala State Electricity Board Ltd),Kalamassery (Kochi),10.053,76.321,https://sldckerala.com,True,KSEBL,KSEBL; TCED (Thrissur Corp)
+TN,Tamil Nadu,SRLDC,TANTRANSCO (Tamil Nadu Transmission Corp Ltd),Chennai,13.0827,80.2707,https://tnebsldc.org,True,TANTRANSCO,TNPDCL (ex-TANGEDCO)
+PY,Puducherry,SRLDC,"Electricity Department, Govt of Puducherry",Puducherry,11.9416,79.8083,https://pedservices.py.gov.in,,Puducherry Electricity Dept,Puducherry Electricity Dept
+WB,West Bengal,ERLDC,WBSETCL (West Bengal State Electricity Transmission Co Ltd),Howrah,22.5958,88.2636,https://www.wbsldc.in,True,WBSETCL,IPCL (India Power Corp); WBSEDCL; CESC Ltd (Kolkata)
+OD,Odisha,ERLDC,OPTCL / SLDC Odisha,Bhubaneswar,20.2961,85.8245,https://www.sldcorissa.org.in,True,OPTCL,TPNODL; TPCODL; TPWODL; TPSODL
+BR,Bihar,ERLDC,BSPTCL (Bihar State Power Transmission Co Ltd),Patna,25.5941,85.1376,https://bsptcl.in,True,BSPTCL,NBPDCL; SBPDCL
+JH,Jharkhand,ERLDC,JUSNL (Jharkhand Urja Sancharan Nigam Ltd),Ranchi,23.3441,85.3096,https://jusnl.in,,JUSNL,JBVNL
+SK,Sikkim,ERLDC,"Energy & Power Department, Govt of Sikkim",Gangtok,27.3389,88.6065,https://sikkimpower.co.in,,Sikkim E&PD,Sikkim E&PD
+DVC,Damodar Valley Corporation (control area spanning WB + JH),ERLDC,DVC (central PSU with its own load despatch; state-equivalent control area),Kolkata/Howrah (UNVERIFIED; DVC also has a load despatch at Maithon),22.5726,88.3639,https://www.dvc.gov.in,True,DVC,
+AS,Assam,NERLDC,SLDC Assam / AEGCL (Assam Electricity Grid Corp Ltd),Guwahati (Kahilipara),26.1445,91.7362,https://assamsldc.in,True,AEGCL,APDCL
+ML,Meghalaya,NERLDC,MePTCL (Meghalaya Power Transmission Corp Ltd),Shillong,25.5788,91.8933,https://www.nerldc.in/ner_state/meghalaya/,,MePTCL,MePDCL
+TR,Tripura,NERLDC,TSECL (Tripura State Electricity Corp Ltd),Agartala,23.8315,91.2868,https://www.tsecl.in,,TSECL,TSECL
+MN,Manipur,NERLDC,MSPCL (Manipur State Power Co Ltd),Imphal,24.817,93.9368,https://mspcl.in,,MSPCL,MSPDCL
+MZ,Mizoram,NERLDC,"Power & Electricity Department, Govt of Mizoram",Aizawl,23.7271,92.7176,http://sldc.mizoram.gov.in/,,Mizoram P&ED,Mizoram P&ED
+NL,Nagaland,NERLDC,"Department of Power, Govt of Nagaland",Dimapur (UNVERIFIED; HQ Kohima),25.9091,93.7266,,,Nagaland DoP,Nagaland DoP
+AR,Arunachal Pradesh,NERLDC,"Department of Power, Govt of Arunachal Pradesh",Itanagar,27.0844,93.6053,https://www.arpdop.gov.in,,Arunachal DoP,Arunachal DoP
+AN,Andaman & Nicobar Islands,,No SLDC: isolated island grid (Electricity Dept A&N); Grid-India groups it under 'ISLANDS',Port Blair,11.6234,92.7265,https://vidyut.andaman.gov.in,,A&N Electricity Dept,A&N Electricity Dept
+LD,Lakshadweep,,No SLDC: isolated island grid (Lakshadweep Electricity Dept); Grid-India groups it under 'ISLANDS',Kavaratti,10.5626,72.6369,https://powerlak.gov.in,,Lakshadweep Electricity Dept,Lakshadweep Electricity Dept

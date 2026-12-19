@@ -1,0 +1,11 @@
+# Demo Cyber Crisis Management Plan (C-CMP) contacts (CEA 2021 Art 10; CERT-In Directions (ii) point of contact).
+# PEOPLE ARE SYNTHETIC: names are drawn from fleet_spec.yaml synthetic_names, phones are generated, emails use the
+# reserved .example domain. The organisation and address are the reporting entity's own (ref__nldc in the lake).
+# A real deployment replaces these through Incidents > C-CMP contacts (each change is audited).
+email_domain: "nldc.karna.example"
+roles:
+  certin_poc: {designation: "Point of Contact for CERT-In (Chief Manager, Cyber Security)", email: "certin.poc"}
+  CISO: {designation: "Chief Information Security Officer", email: "ciso"}
+  alt_CISO: {designation: "Alternate CISO", email: "ciso.alt"}
+  crisis_officer: {designation: "Cyber Crisis Management Officer", email: "crisis"}
+  standby: {designation: "Standby Security Engineer (24x7 shift)", email: "standby"}

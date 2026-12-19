@@ -1,0 +1,26 @@
+# T4 Municipal cloud portals: web attack, phishing and DDoS on city portals in Kerala (domain: municipal
+# cloud). Replays real labelled CSIC 2010 / CIC-IDS2017 web attacks, phishing URLs and CIC-DDoS2019 reflection on live
+# cloud workloads; one workload goes down. Ground truth: sim.truth.T4.
+id: T4
+title: "Municipal: portal web attack, phishing and DDoS in Kerala"
+attacks: [A-MUNI-WEB, A-MUNI-DDOS]
+seed: 204
+time_scale: 1.0
+duration_s: 360
+story: SQL injection and XSS against citizen portals, phishing links impersonating the portal, then an NTP-reflection DDoS takes one workload down; the operator isolates it at L2 and fails over.
+targets:
+  portals: {select: {class: cloud_workload, sldc_code: KL}, pick: 4}
+  ddos: {select: {class: cloud_workload, sldc_code: KL}, pick: 2}
+steps:
+  - {id: web, at_s: 0, action: replay_flows, target: portals, dataset: ml/m25_http/csic2010, label: anomalous_web, count: 40, rate_per_s: 2, techniques: [T0819]}
+  - {id: xss, at_s: 25, action: replay_flows, target: portals, dataset: ml/m25_http/cicids2017_web, label: xss, count: 20, rate_per_s: 1, techniques: [T0817]}
+  - {id: phish, at_s: 50, action: replay_flows, target: portals, dataset: ml/m27_url/urls_unified, label: phishing, count: 20, rate_per_s: 1, techniques: [T0865]}
+  - {id: ddos, at_s: 80, action: replay_flows, target: ddos, dataset: ml/m26_ddos/cicddos2019, label: reflection_ntp, count: 80, rate_per_s: 4, techniques: [T0814]}
+  - {id: down, at_s: 110, action: effect, target: ddos, kind: silence, duration_s: 180, canonical_class: dos_ddos, techniques: [T0814]}
+expected_detections:
+  sentinel:
+    - {step: web, canonical_class: injection_command, within_s: 60, min_priority: P3}
+    - {step: phish, canonical_class: other_attack, within_s: 60, min_priority: P3}
+    - {step: ddos, canonical_class: dos_ddos, within_s: 60, min_priority: P3}
+  alerts:
+    - {step: down, rule: STALE, within_s: 180}

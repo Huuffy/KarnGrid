@@ -1,0 +1,146 @@
+# Asset isolation. Every isolation is operator-approved (step-up), previewed,
+# reversible and audited. Nothing trips grid equipment or stops a water process automatically.
+two_person_min_criticality: 4      # criticality >= this needs a second operator to approve
+# Demo (1 Nov 2026, user request): one officer isolates directly during the live demo. Ignored unless KARNA_ENV=dev and
+# demo accounts are on; tests (KARNA_ENV=test) still prove the two-person rule.
+demo_single_officer: true
+default_ttl_s: 0                   # 0 = no timer: an isolation is released only by the field team's site report (verified clean)
+max_ttl_s: 604800                  # 7 days
+tick_s: 15                         # how often expired isolations are released
+
+levels:
+  L1:
+    name: Identity
+    action: Revoke the device's keys and sessions and block its MQTT user. Ingest ignores its telemetry and refuses commands.
+    telemetry: blocked
+    commands: blocked
+    lateral_movement: blocked
+  L2:
+    name: Network
+    action: Push a deny rule and move the device to the quarantine VLAN through the firewall/NAC adapter.
+    adapter: simulated   # the demo adapter records the rule; a real adapter implements the same interface
+    telemetry: blocked
+    commands: blocked
+    lateral_movement: blocked
+  L3:
+    name: Control plane
+    action: Block control commands to the device at the gateway/RTU. Monitoring continues; the process holds its last safe setpoints.
+    telemetry: allowed
+    commands: blocked
+    lateral_movement: blocked
+  L4:
+    name: Physical
+    action: Network isolation now (L2), plus the nearest crew is dispatched to disconnect on site with a route to the asset.
+    telemetry: blocked
+    commands: blocked
+    lateral_movement: blocked
+    dispatch: true
+
+# Process-safety note shown in the preview, by device class. Classes not listed use `default`.
+safety:
+  default: Device stops reporting to the control centre; check what depends on it before isolating.
+  rtu: Substation goes to local/manual control; the SLDC loses telemetry and remote switching for this bay.
+  ied: Protection relay keeps its local trip logic; remote settings changes and reports stop.
+  pmu: Wide-area monitoring loses this phasor point; state estimation uses neighbouring PMUs.
+  ems_scada: Control-room EMS node; isolate only with the shift in-charge on a backup console.
+  hmi: Operators lose this console; use another HMI before isolating.
+  historian: Historical logging pauses; operations are unaffected.
+  transformer_monitor: Transformer health readings stop; protection is unaffected.
+  water_plc: Pumps and valves hold their last setpoints (local/manual); check tank levels and chlorine dosing on site.
+  water_rtu: Remote readings from this water site stop; field staff must read levels locally.
+  dt_meter: Consumer metering data from this DT stops; billing estimates until release.
+  feeder_meter_agg: Feeder energy accounting pauses.
+  ami_hes: All meters behind this head-end stop reporting; disconnect/reconnect commands are refused.
+  transport_scada: Traffic or transit control falls back to fixed-time plans.
+  cctv_nvr: Camera recordings stay local; the control centre loses the live feed.
+  streetlight_ccms: Street lights stay on their local schedule.
+  iccc_server: City command centre service degrades; move operators to the standby node.
+  cloud_workload: Citizen portal service on this workload goes offline; fail over to the standby instance.
+  vendor_vpn: Vendor remote access stops; schedule vendor work on site.
+  jump_host: Remote engineering access stops.
+
+# Impact of isolating a device (GET /isolation/impact/{device_id}): what it is linked to, its route to the control
+# centre, what loses visibility or control, who can stand in for it, and what an hour of isolation costs.
+impact:
+  max_downstream: 30000           # devices walked below the device (e.g. an SLDC SCADA -> RTUs -> relays)
+  map_points: 300                  # affected devices / sites sent for the map
+  route_max_hops: 4
+  nearby_substitute_km: 25         # look for a same-class standby this close when the site has none
+  # How often each class reports (s): what "readings lost per hour" counts. Meters: 15-minute load profile (AMI norm);
+  # field controllers: the simulator's telemetry cadence.
+  report_interval_s: {default: 15, dt_meter: 900, feeder_meter_agg: 900}
+  # Who can stand in while the device is isolated. same_site: another healthy device of the class at the same site
+  # (duty/standby pairs, redundant relays, second HMI); nearby: a same-class device within nearby_substitute_km;
+  # none: nothing takes over (the function is lost or done manually).
+  substitute:
+    default: none
+    water_plc: same_site
+    ied: same_site
+    pmu: same_site
+    hmi: same_site
+    transformer_monitor: same_site
+    cloud_workload: same_site
+    rtu: same_site
+    cctv_nvr: same_site            # several recorders per city
+    # One head-end per DISCOM, one SCADA per SLDC, one ICCC per city in the fleet: a "nearby" one belongs to another
+    # organisation, so nothing stands in (a backup control centre is not modelled).
+    ami_hes: none
+    iccc_server: none
+    ems_scada: none
+
+# Cost of an isolation, per hour and one-off. PLANNING RATES for the demo: each utility sets its own here; Karñ
+# shows them as estimates with this basis, never as measured cost. Isolation never disconnects load, so there is no
+# energy-not-served term: the cost is people covering by hand, lost service, and the crew trip.
+cost:
+  basis: "Planning rates (config/isolation.yaml), not measured. A utility replaces them with its own."
+  currency: INR
+  staff_hour_inr: 450              # an operator or technician hour, with overheads
+  crew_callout_inr: 3000           # fixed cost of an L4 dispatch
+  crew_km_inr: 20                  # vehicle cost per km, there and back
+  road_factor: 1.4                 # straight-line distance -> road distance
+  crew_speed_kmph: 35
+  crew_size: 2                     # people in a dispatched crew (their travel hours are charged at staff_hour_inr)
+  failover_staff_hours: 1          # one-off effort to switch to a substitute
+  # Staff needed on site per hour while remote commands are blocked and no substitute takes over.
+  manual_cover_staff: {default: 0, rtu: 1, water_plc: 1, water_rtu: 0.5, transport_scada: 2, ems_scada: 2,
+                       iccc_server: 2, ami_hes: 1, telecom_controller: 0.5, iomt_gateway: 0.5,
+                       historian: 0.25,      # operators log key values by hand; archive gap for forensics
+                       jump_host: 0.25,      # engineers travel to site instead of remote maintenance
+                       tower_iot: 0.25}      # line patrol covers what the tower sensors reported
+  # Service lost per hour while the device is cut off from the network (L1, L2, L4) and nothing stands in.
+  service_loss:
+    cloud_workload: {what: "citizen portal transactions not served", unit: transaction, per_hour: 400, inr_per_unit: 15}
+    ami_hes: {what: "meter reads missed behind the head-end (bills estimated)", unit: meter_hour, per_downstream: true, inr_per_unit: 0.05}
+    feeder_meter_agg: {what: "feeder energy accounting gap (loss estimates)", unit: feeder_hour, per_hour: 1, inr_per_unit: 120}
+    transport_scada: {what: "junctions on fixed-time plans (extra delay to traffic)", unit: junction_hour, per_hour: 12, inr_per_unit: 250}
+    iccc_server: {what: "city command centre services degraded", unit: service_hour, per_hour: 1, inr_per_unit: 5000}
+    dt_meter: {what: "DT energy accounting gap (AT&C loss estimated for this transformer)", unit: dt_hour, per_hour: 1, inr_per_unit: 30}
+    streetlight_ccms: {what: "lamps fall back to local timers; no remote fault reports (outages found late)", unit: segment_hour, per_hour: 1, inr_per_unit: 40}
+
+# Cost if the attack is NOT stopped (shown beside the isolation cost on the Cyber demo page). PLANNING RATES like the
+# costs above: an estimate of what the attacker's goal costs if nobody acts within horizon_h (the CERT-In 6-hour
+# window), never a measured figure. per_hour_inr: running loss while the attacker holds the device (service lost,
+# people affected, manual workarounds); one_off_inr: the damage the technique aims for (equipment, data, recovery).
+# per_consumer_hour_inr adds a term per downstream consumer when the device feeds consumers.
+unstopped:
+  horizon_h: 6
+  basis: "Planning estimate (config/isolation.yaml unstopped), not measured: what the attack's goal costs if nobody acts for the horizon."
+  default: {what: "device under attacker control; its function is unreliable", per_hour_inr: 5000, one_off_inr: 200000, one_off_what: "forensics and rebuild of the device"}
+  by_class:
+    water_plc: {what: "pumps and valves follow false setpoints: zone supply cut or tanks overflow", per_hour_inr: 60000, one_off_inr: 1800000, one_off_what: "pump / valve damage and water-quality flushing"}
+    water_rtu: {what: "tank levels reported wrong: operators act on false data", per_hour_inr: 25000, one_off_inr: 400000, one_off_what: "overflow / dry-run damage and site inspection"}
+    rtu: {what: "substation control in the attacker's hands: breakers can be opened at will", per_hour_inr: 150000, one_off_inr: 2500000, one_off_what: "outage restoration and relay re-commissioning"}
+    ied: {what: "protection relay settings can be changed: faults may not clear", per_hour_inr: 120000, one_off_inr: 3000000, one_off_what: "equipment damage from an uncleared fault"}
+    ems_scada: {what: "state grid control centre compromised", per_hour_inr: 800000, one_off_inr: 20000000, one_off_what: "control-centre rebuild and grid restoration"}
+    transport_scada: {what: "junction signal plans can be changed: gridlock or unsafe phases", per_hour_inr: 90000, one_off_inr: 500000, one_off_what: "signal controller rebuild and traffic police deployment"}
+    cctv_nvr: {what: "city camera recorders used as attack relays; footage lost", per_hour_inr: 8000, one_off_inr: 300000, one_off_what: "recorder rebuild and lost evidence"}
+    ami_hes: {what: "head-end can send disconnect commands to many meters", per_hour_inr: 200000, one_off_inr: 5000000, one_off_what: "mass-disconnect restoration and billing correction"}
+    feeder_meter_agg: {what: "feeder energy data falsified: losses hidden", per_hour_inr: 6000, one_off_inr: 150000, one_off_what: "audit and re-metering"}
+    cloud_workload: {what: "citizen portal down or leaking data", per_hour_inr: 70000, one_off_inr: 4000000, one_off_what: "breach notification, recovery and penalties"}
+    iccc_server: {what: "city command centre services in attacker hands", per_hour_inr: 100000, one_off_inr: 6000000, one_off_what: "platform rebuild"}
+    streetlight_ccms: {what: "street lights switched off or on at will", per_hour_inr: 15000, one_off_inr: 200000, one_off_what: "controller rebuild"}
+    tower_iot: {what: "tower sensors used as botnet nodes", per_hour_inr: 4000, one_off_inr: 100000, one_off_what: "gateway re-flash"}
+    jump_host: {what: "attacker can reach control systems through it", per_hour_inr: 100000, one_off_inr: 1500000, one_off_what: "access rebuild and credential reset"}
+    pmu: {what: "grid measurements falsified", per_hour_inr: 30000, one_off_inr: 300000, one_off_what: "measurement audit"}
+    transformer_monitor: {what: "transformer readings falsified: overheating hidden", per_hour_inr: 20000, one_off_inr: 2500000, one_off_what: "transformer damage"}
+  per_consumer_hour_inr: 2

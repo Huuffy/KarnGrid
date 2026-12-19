@@ -1,0 +1,99 @@
+# Operational alert rules (alerts service, S4). Bands come from config/thresholds.toml; never put numbers for
+# RAG bands here. Cyber detections live in sentinel (config/cyber_rules/).
+# kinds: threshold | rate | stale | flatline | event_memory | ml_anomaly
+rules:
+  - id: FREQ-BAND
+    kind: threshold
+    metric: hz
+    band: frequency            # thresholds.toml [frequency]
+    for_s: 10
+    per: area                  # frequency is one interconnected signal: one alert per control area, not per device
+    title: "Frequency outside the IEGC band"
+  - id: VOLT-BAND
+    kind: threshold
+    metric: kv
+    band: voltage              # by the device's nominal kV ([voltage.*])
+    for_s: 30
+    skip_classes: [feeder_meter_agg]   # its kV is derived from the same meter voltage LT-VOLT already checks (no double alert)
+    title: "Voltage outside the CEA band"
+  - id: LT-VOLT
+    kind: threshold
+    metric: lt_v
+    band: voltage_lt
+    for_s: 900                 # amber (±6-10 %) must last 15 min: LT voltage swings with load every few minutes
+    for_s_red: 60              # beyond ±10 % opens after 1 min (a step that large is notable)
+    max_severity: medium       # consumer-side power quality, not a grid emergency: amber, never red. The simulated
+                               # meters replay real CEEW data from two UP cities, where ~29 % of readings exceed +10 %
+    title: "LT voltage outside 216-244 V"
+  - id: LOADING
+    kind: threshold
+    metric: load_pct
+    band: loading_pct
+    for_s: 60
+    title: "Line/transformer loading high"
+  - id: OIL-TEMP
+    kind: threshold
+    metric: oil_temp_c
+    band: top_oil
+    for_s: 60
+    title: "Transformer top-oil temperature high"
+  - id: WINDING-TEMP
+    kind: threshold
+    metric: winding_temp_c
+    band: winding
+    for_s: 60
+    title: "Transformer winding temperature high"
+  - id: DGA-C2H2
+    kind: threshold
+    metric: c2h2_ppm
+    band: c2h2
+    for_s: 0
+    title: "Acetylene in oil (arcing indicator)"
+  - id: TOWER-TILT
+    kind: threshold
+    metric: tilt_deg
+    band: tilt
+    for_s: 30
+    title: "Tower tilt"
+  - id: ROCOF
+    kind: rate
+    metric: hz
+    max_abs_per_s: 0.2         # Hz/s; sustained ROCOF above this is a red event
+    severity: high
+    title: "High rate of change of frequency"
+  - id: OIL-RISE
+    kind: rate
+    metric: oil_temp_c
+    max_abs_per_s: 0.05        # 3 °C/min
+    window_s: 600              # slope over 10 min: sample-to-sample rates read ±0.3 °C sensor noise as a trend
+    severity: medium
+    title: "Top-oil temperature rising fast"
+  - id: STALE
+    kind: stale
+    interval_s: 10             # telemetry is coalesced to 1 msg / 5 s per device; 3 missed 10 s slots = 30 s silence
+    auto_resolve: true         # device reporting again closes the alert (audited auto-recovery)
+    missed: 3                  # thresholds.toml [comms].stale_missed_intervals overrides
+    severity: medium
+    title: "Device stopped reporting"
+  - id: FLATLINE
+    kind: flatline
+    metrics: [kv, hz, load_pct, oil_temp_c, lt_v]
+    window_s: 3600             # unchanged for 1 h (longer than the 15-min resolution of replayed feeder data)
+    min_samples: 10
+    severity: medium
+    title: "Reading frozen (possible sensor fault or replayed data)"
+  - id: REC-1
+    kind: event_memory
+    memory: recurrence
+    severity: medium
+    title: "Recurrence watch: element likely to trip again (M34)"
+  - id: PRE-1
+    kind: event_memory
+    memory: precedent
+    severity: high
+    title: "Trip matches a past escalation (M34 precedent)"
+  - id: ML-ANOMALY
+    kind: ml_anomaly
+    min_score: 0.8
+    severity: medium
+    title: "Telemetry behaviour anomaly (M10/M30)"

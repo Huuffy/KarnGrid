@@ -1,0 +1,20 @@
+# D12 Heatwave + generator trip -> diversion -> predictive maintenance. Rajasthan's weather switches to its
+# real hottest hour on record (weather__hourly); the largest real plant in the state trips (grid__plants) and the
+# region's PMUs and RTUs see the frequency dip; transformers heat up through the thermal model.
+id: D12
+title: Heatwave and generator trip
+attacks: []
+seed: 1212
+time_scale: 1.0
+duration_s: 600
+targets:
+  area_rtu: {select: {class: rtu, sldc_code: RJ}, pick: 1}
+steps:
+  - {id: heatwave, at_s: 0, action: weather, target: area_rtu}
+  - {id: plant_trip, at_s: 60, action: plant_trip, target: area_rtu, loss_share: 0.6, duration_s: 120}
+expected_detections:
+  alerts:
+    - {step: plant_trip, rule: frequency_threshold, within_s: 30}
+    - {step: heatwave, rule: transformer_temperature, within_s: 600}
+  risk_ml:
+    - {step: plant_trip, event: forecast.updated, within_s: 600}

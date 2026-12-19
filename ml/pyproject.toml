@@ -1,0 +1,24 @@
+[project]
+name = "karna-ml"
+version = "1.0.0"
+description = "Karna ML: trainers, artefacts, registry and in-process serving for M1-M36"
+requires-python = ">=3.13"
+dependencies = ["duckdb>=1.4", "numpy>=2", "pandas>=2.2", "pyarrow>=17", "scikit-learn>=1.5", "lightgbm>=4.5",
+                "xgboost>=2.1", "shap>=0.54", "scipy>=1.14", "joblib>=1.4", "rapidfuzz>=3.10", "pyyaml>=6"]
+
+[project.optional-dependencies]
+train = ["torch>=2.4"]   # CPU only; M30-M32 training (numpy inference at runtime)
+
+[project.scripts]
+karna-ml = "karna_ml.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/karna_ml"]
+
+[tool.pytest.ini_options]
+addopts = "-q --import-mode=importlib"
+markers = ["lake: reads the real data lake via store/karna.duckdb", "slow: trains a model"]

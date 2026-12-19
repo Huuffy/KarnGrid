@@ -1,0 +1,115 @@
+# Backup-power endurance assumptions for essential-service sites (hours of service after loss of grid supply).
+# Used by tools/data/process/grid/osm_assets.py -> data/processed/grid/essential_sites.backup_hours
+# India has NO mandated backup-hours standard for these sectors, so every
+# value below is a documented ASSUMPTION anchored on the cited guidance. Change values here, never in code.
+#
+# Fields: battery_h = UPS/battery bridge, diesel_h = on-site generator fuel endurance, total_h = battery_h + diesel_h
+# (the value written to backup_hours), basis = citation / reasoning, confidence = high | medium | low.
+
+version = "2026-10-31"
+default_total_h = 0.0   # any sector/kind not listed: assume no on-site backup
+
+[telecom.tower]
+battery_h = 4.0
+diesel_h = 12.0
+total_h = 16.0
+basis = "GSMA 'Tower power India' (Green Power for Mobile) and TRAI QoS regulations 2024: BTS sites carry 2-4 h VRLA/Li-ion battery, then DG set typically 8-24 h fuel; we take 4 h battery + 12 h diesel."
+confidence = "medium"
+
+[telecom.mast]
+battery_h = 4.0
+diesel_h = 12.0
+total_h = 16.0
+basis = "Same as telecom.tower (GSMA tower power India; TRAI QoS 2024)."
+confidence = "medium"
+
+[telecom.exchange]
+battery_h = 4.0
+diesel_h = 12.0
+total_h = 16.0
+basis = "Same as telecom.tower; exchanges usually have larger DG sets, kept conservative at 4 h + 12 h."
+confidence = "low"
+
+[health.hospital]
+battery_h = 0.0
+diesel_h = 48.0
+total_h = 48.0
+basis = "NFPA 110 Level 1 / Class 48 (48 h fuel) for essential electrical systems; IPHS 2022 (MoHFW) requires 24x7 DG backup for DH/SDH/CHC; 08 range 24-96 h."
+confidence = "medium"
+
+[water.pumping_station]
+battery_h = 0.0
+diesel_h = 0.0
+total_h = 0.0
+basis = "Municipal pumping stations in India are mostly grid-only; service continues only from downstream storage (08: 'water pumping 0 h, storage only')."
+confidence = "medium"
+
+[water.water_treatment]
+battery_h = 0.0
+diesel_h = 2.0
+total_h = 2.0
+basis = "Assumption: WTPs keep a small DG for chemical dosing/controls and clear-water sump buffer ~2 h (CPHEEO Manual on Water Supply 2024 recommends standby power, no duration mandated)."
+confidence = "low"
+
+[water.wastewater_treatment]
+battery_h = 0.0
+diesel_h = 2.0
+total_h = 2.0
+basis = "Assumption: treated like water treatment (CPHEEO Sewerage Manual 2013: standby DG for critical pumps, duration not mandated)."
+confidence = "low"
+
+[water.water_tower]
+battery_h = 0.0
+diesel_h = 0.0
+total_h = 0.0
+basis = "No on-site generation; elevated storage drains by gravity independent of grid (buffer modelled separately, not as backup power)."
+confidence = "medium"
+
+[transport.metro_station]
+battery_h = 1.0
+diesel_h = 0.0
+total_h = 1.0
+basis = "Assumption: station UPS ~1 h for lighting/signalling/evacuation (NBC 2016 Part 4 emergency lighting >= 1 h); traction has no backup beyond dual grid feeds."
+confidence = "medium"
+
+[transport.rail_station]
+battery_h = 2.0
+diesel_h = 0.0
+total_h = 2.0
+basis = "Assumption: IR stations keep IPS/battery banks for signalling and announcements (~2 h); not specified in the brief."
+confidence = "low"
+
+[transport.airport]
+battery_h = 0.0
+diesel_h = 24.0
+total_h = 24.0
+basis = "ICAO Aerodrome Design Manual Part 5 / DGCA CAR Section 4 Series B: secondary power for AGL/ATC; Indian airports keep DG sets with ~24 h fuel (assumption)."
+confidence = "medium"
+
+[transport.airstrip]
+battery_h = 0.0
+diesel_h = 0.0
+total_h = 0.0
+basis = "Assumption: unmanned/minor airstrips have no permanent standby generation."
+confidence = "low"
+
+[emergency.police]
+battery_h = 0.0
+diesel_h = 12.0
+total_h = 12.0
+basis = "Assumption: police stations keep a small DG set/inverter for communications (~12 h); no national mandate."
+confidence = "low"
+
+[emergency.fire_station]
+battery_h = 0.0
+diesel_h = 12.0
+total_h = 12.0
+basis = "Assumption: as police; NBC 2016 Part 4 requires standby power for fire services, duration not specified."
+confidence = "low"
+
+[cloud.data_centre]
+battery_h = 0.25
+diesel_h = 48.0
+total_h = 48.0
+basis = "Uptime Institute Tier III/IV requires on-site generation with 12-96 h fuel; typical Indian Tier III DCs store 48 h (UPS bridge ~15 min ignored in total)."
+confidence = "medium"

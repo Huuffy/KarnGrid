@@ -1,0 +1,1006 @@
+{
+ "method": "independent manual reading of elements+details by a reviewer agent (blind to the rule output), 31 Oct 2026",
+ "taxonomy_version": "1.0.0",
+ "labels": [
+  {
+   "event_id": "695e2fe2e1b8f4de",
+   "cause": "breaker_ct_pt_failure",
+   "note": "R-phase CT damaged"
+  },
+  {
+   "event_id": "1dda8dcabb14b38d",
+   "cause": "islanding_radial",
+   "note": "radial Kohima link tripped, no cause stated"
+  },
+  {
+   "event_id": "e29889990b5e726c",
+   "cause": "protection_maloperation",
+   "note": "busbar trip from relay PSL logic problem"
+  },
+  {
+   "event_id": "f8aa602b5a01ad8c",
+   "cause": "fog_pollution",
+   "note": "faults under fog at Amona"
+  },
+  {
+   "event_id": "b640d1a3d409d51e",
+   "cause": "breaker_ct_pt_failure",
+   "note": "earth wire fell on circuits"
+  },
+  {
+   "event_id": "277dd9df0c8f890e",
+   "cause": "lightning_weather",
+   "note": "inclement weather reported"
+  },
+  {
+   "event_id": "36822bc613c03f37",
+   "cause": "breaker_ct_pt_failure",
+   "note": "jumper snapped creating bus fault"
+  },
+  {
+   "event_id": "1da7d7199bce1787",
+   "cause": "breaker_ct_pt_failure",
+   "note": "LBB operation of bus"
+  },
+  {
+   "event_id": "ce19f09bbb875cdc",
+   "cause": "earth_fault",
+   "note": "R-N fault on line"
+  },
+  {
+   "event_id": "0e8b3cae9f683a15",
+   "cause": "islanding_radial",
+   "note": "radial area separated, no trigger given"
+  },
+  {
+   "event_id": "caa285dccc46df90",
+   "cause": "protection_maloperation",
+   "note": "earth switch mal-operation tripped busbar"
+  },
+  {
+   "event_id": "8e97fa592596e623",
+   "cause": "generation_loss",
+   "note": "unit boiler MFT trip"
+  },
+  {
+   "event_id": "51404d3f8c914b41",
+   "cause": "breaker_ct_pt_failure",
+   "note": "breaker stuck low SF6"
+  },
+  {
+   "event_id": "ee9ba317f471bd4e",
+   "cause": "generation_loss",
+   "note": "GT electrical trip"
+  },
+  {
+   "event_id": "5f2d17bf82a83750",
+   "cause": "unknown",
+   "note": "restoration re-trip, no cause given"
+  },
+  {
+   "event_id": "d65fc6689f604d5b",
+   "cause": "generation_loss",
+   "note": "GT excitation trip"
+  },
+  {
+   "event_id": "732025f9c24c3c26",
+   "cause": "overload",
+   "note": "backup overcurrent and overload cascade"
+  },
+  {
+   "event_id": "80d6b39d64253a76",
+   "cause": "islanding_radial",
+   "note": "radial Kohima link tripped"
+  },
+  {
+   "event_id": "ef5d827347bd0528",
+   "cause": "generation_loss",
+   "note": "unit control system problem"
+  },
+  {
+   "event_id": "cd0ac7e8123e5ebc",
+   "cause": "hvdc",
+   "note": "DC line fault protection tripped poles"
+  },
+  {
+   "event_id": "e3f3e8da2f86db9e",
+   "cause": "earth_fault",
+   "note": "B-N fault"
+  },
+  {
+   "event_id": "5e7a012a8c0647bd",
+   "cause": "generation_loss",
+   "note": "unit auxiliary supply failure"
+  },
+  {
+   "event_id": "d87acfda8f0fb219",
+   "cause": "earth_fault",
+   "note": "B-N fault"
+  },
+  {
+   "event_id": "73f31e59b7a7c27d",
+   "cause": "hvdc",
+   "note": "HVDC filter tripping, bipole to standby"
+  },
+  {
+   "event_id": "5b6a36e93787b4d4",
+   "cause": "breaker_ct_pt_failure",
+   "note": "conductor snapped causing Y-N fault"
+  },
+  {
+   "event_id": "0f93ecb75e19b4f7",
+   "cause": "generation_loss",
+   "note": "unit tripped on over frequency"
+  },
+  {
+   "event_id": "b80c1e791d59b427",
+   "cause": "breaker_ct_pt_failure",
+   "note": "stuck breaker, LBB operated"
+  },
+  {
+   "event_id": "d23d487f645b92d2",
+   "cause": "fire",
+   "note": "fire in cable gallery"
+  },
+  {
+   "event_id": "3b72d0988c7168d5",
+   "cause": "islanding_radial",
+   "note": "radial Kohima link tripped"
+  },
+  {
+   "event_id": "d305a2bd820b6a05",
+   "cause": "earth_fault",
+   "note": "Y-N fault"
+  },
+  {
+   "event_id": "5d35f1b4e593d9c3",
+   "cause": "phase_fault",
+   "note": "R-Y fault"
+  },
+  {
+   "event_id": "4d6ae0ab8c4eddf0",
+   "cause": "islanding_radial",
+   "note": "radial area separated"
+  },
+  {
+   "event_id": "a6590b7ddc10ee28",
+   "cause": "islanding_radial",
+   "note": "radial Doyang-Sanis tripped"
+  },
+  {
+   "event_id": "321b365c38b669db",
+   "cause": "earth_fault",
+   "note": "R-N fault"
+  },
+  {
+   "event_id": "cbe4659bfa17147f",
+   "cause": "breaker_ct_pt_failure",
+   "note": "under-construction tower collapsed onto lines"
+  },
+  {
+   "event_id": "0afb54af52f4448f",
+   "cause": "unknown",
+   "note": "no cause stated"
+  },
+  {
+   "event_id": "503f52f9ca32ea5e",
+   "cause": "unknown",
+   "note": "no cause stated"
+  },
+  {
+   "event_id": "7bd495fd37677b24",
+   "cause": "islanding_radial",
+   "note": "radial Doyang-Sanis tripped"
+  },
+  {
+   "event_id": "95d5f83f384188a2",
+   "cause": "lightning_weather",
+   "note": "windstorm flying metal sheet"
+  },
+  {
+   "event_id": "52dd8a69f91c6695",
+   "cause": "protection_maloperation",
+   "note": "one-end trip with no fault observed"
+  },
+  {
+   "event_id": "28730b8624302807",
+   "cause": "islanding_radial",
+   "note": "radial Imphal link tripped"
+  },
+  {
+   "event_id": "8f4951e3b8599271",
+   "cause": "protection_maloperation",
+   "note": "tripped during relay time correction work"
+  },
+  {
+   "event_id": "b4f75536e25f9908",
+   "cause": "overload",
+   "note": "directional overcurrent on loaded ICTs"
+  },
+  {
+   "event_id": "c8107648c3cc8e5d",
+   "cause": "islanding_radial",
+   "note": "radial Pasighat line tripped"
+  },
+  {
+   "event_id": "21c5c5e9d046bd00",
+   "cause": "breaker_ct_pt_failure",
+   "note": "bus PT blasted"
+  },
+  {
+   "event_id": "f92fddd84cbbe376",
+   "cause": "hvdc",
+   "note": "HVDC filter tripping during pole testing"
+  },
+  {
+   "event_id": "c2df4a5951cec24f",
+   "cause": "islanding_radial",
+   "note": "radial Dimapur area separated"
+  },
+  {
+   "event_id": "016cec4cecd9e26a",
+   "cause": "breaker_ct_pt_failure",
+   "note": "isolator sparking, CB pole stuck"
+  },
+  {
+   "event_id": "db9796ca0a87d78e",
+   "cause": "breaker_ct_pt_failure",
+   "note": "breaker failed to open, busbar operated"
+  },
+  {
+   "event_id": "ca75bf5573881436",
+   "cause": "islanding_radial",
+   "note": "Doyang station separated, no trigger"
+  },
+  {
+   "event_id": "1d956b6cff4cea08",
+   "cause": "generation_loss",
+   "note": "units tripped, no further cause"
+  },
+  {
+   "event_id": "690ad388ea7672dd",
+   "cause": "breaker_ct_pt_failure",
+   "note": "pole discrepancy trip initiated"
+  },
+  {
+   "event_id": "cd15580df4324e71",
+   "cause": "islanding_radial",
+   "note": "radial Tenga line tripped"
+  },
+  {
+   "event_id": "2c7d6577be491b18",
+   "cause": "protection_maloperation",
+   "note": "DC earth faults caused gas zone trip"
+  },
+  {
+   "event_id": "58eddb7f69f59cfa",
+   "cause": "unknown",
+   "note": "busbar protection operated, cause not stated"
+  },
+  {
+   "event_id": "ec6bfd49d5176f3b",
+   "cause": "generation_loss",
+   "note": "unit flame failure"
+  },
+  {
+   "event_id": "c6c521adcc1b6da4",
+   "cause": "islanding_radial",
+   "note": "radial Kohima area separated"
+  },
+  {
+   "event_id": "71767a5299622ee3",
+   "cause": "earth_fault",
+   "note": "B-N fault plus busbar operation"
+  },
+  {
+   "event_id": "e68ec45c61956b9a",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CT burst"
+  },
+  {
+   "event_id": "3e0311d2a8e6a262",
+   "cause": "earth_fault",
+   "note": "Y-N faults"
+  },
+  {
+   "event_id": "cb7c5c5f81d7fe3a",
+   "cause": "earth_fault",
+   "note": "R-N fault, generation loss consequence"
+  },
+  {
+   "event_id": "7e3c31ba2053dbf0",
+   "cause": "earth_fault",
+   "note": "B-N fault with busbar operation"
+  },
+  {
+   "event_id": "be27334df355bb93",
+   "cause": "breaker_ct_pt_failure",
+   "note": "breaker failed to open, LBB"
+  },
+  {
+   "event_id": "3041ee233eb04bc1",
+   "cause": "lightning_weather",
+   "note": "kite thread caused bus fault"
+  },
+  {
+   "event_id": "3c7a454524ca27fc",
+   "cause": "breaker_ct_pt_failure",
+   "note": "flash on tie bay isolator"
+  },
+  {
+   "event_id": "49765569b97f87e9",
+   "cause": "earth_fault",
+   "note": "R-E fault trigger, overload consequence"
+  },
+  {
+   "event_id": "11962705ef256bcf",
+   "cause": "generation_loss",
+   "note": "low governor pressure unit trip"
+  },
+  {
+   "event_id": "1343a5d6f3a0bf07",
+   "cause": "protection_maloperation",
+   "note": "busbar operated with no fault"
+  },
+  {
+   "event_id": "fa007b8911c6e704",
+   "cause": "islanding_radial",
+   "note": "radial Ziro line tripped"
+  },
+  {
+   "event_id": "82288dc6198531cd",
+   "cause": "protection_maloperation",
+   "note": "busbar protection mal-operation"
+  },
+  {
+   "event_id": "b7e09df3fb01b451",
+   "cause": "earth_fault",
+   "note": "Y-N fault"
+  },
+  {
+   "event_id": "ba008e5812672229",
+   "cause": "islanding_radial",
+   "note": "radial Pasighat line tripped"
+  },
+  {
+   "event_id": "ffdce7dc2b7b72f4",
+   "cause": "islanding_radial",
+   "note": "radial Tenga line tripped"
+  },
+  {
+   "event_id": "b596926a79ca5089",
+   "cause": "islanding_radial",
+   "note": "radial Karong area separated"
+  },
+  {
+   "event_id": "05742c2080ed4ce3",
+   "cause": "earth_fault",
+   "note": "B-N fault plus AC supply failure"
+  },
+  {
+   "event_id": "c57401f4abf3b018",
+   "cause": "protection_maloperation",
+   "note": "suspected relay maloperation"
+  },
+  {
+   "event_id": "7a93425f8fc7b5a7",
+   "cause": "protection_maloperation",
+   "note": "CNAP protection mal-operation at HVDC"
+  },
+  {
+   "event_id": "12c4d0baf654990a",
+   "cause": "generation_loss",
+   "note": "auxiliary unit trip"
+  },
+  {
+   "event_id": "17c0376e9665a8bf",
+   "cause": "islanding_radial",
+   "note": "radial Manipur area separated"
+  },
+  {
+   "event_id": "582a2d9f02c021c0",
+   "cause": "protection_maloperation",
+   "note": "LBB maloperation due to DC leakage"
+  },
+  {
+   "event_id": "3f3a6dffd1e75eb8",
+   "cause": "earth_fault",
+   "note": "Y-E fault"
+  },
+  {
+   "event_id": "3eaf20c9f8acf700",
+   "cause": "phase_fault",
+   "note": "R-Y-N double phase fault"
+  },
+  {
+   "event_id": "cc1e6d7cadfd7f60",
+   "cause": "lightning_weather",
+   "note": "crow nest near CVT caused Y-B fault"
+  },
+  {
+   "event_id": "4d3e563701029a23",
+   "cause": "generation_loss",
+   "note": "gas compressor trip"
+  },
+  {
+   "event_id": "124d3857a0b33f85",
+   "cause": "generation_loss",
+   "note": "high exhaust steam pressure"
+  },
+  {
+   "event_id": "28619c1bab0dbc70",
+   "cause": "lightning_weather",
+   "note": "heavy rain and lightning"
+  },
+  {
+   "event_id": "28ca0cdac8d401e6",
+   "cause": "islanding_radial",
+   "note": "radial Zuangtui line tripped"
+  },
+  {
+   "event_id": "a6983dfe906899ed",
+   "cause": "unknown",
+   "note": "busbar operation, cause not stated"
+  },
+  {
+   "event_id": "e79f54d51db5127b",
+   "cause": "breaker_ct_pt_failure",
+   "note": "insulator failure on feeder"
+  },
+  {
+   "event_id": "332db12edf2452a8",
+   "cause": "islanding_radial",
+   "note": "radial Kameng line tripped"
+  },
+  {
+   "event_id": "17793e8e7f0d1926",
+   "cause": "phase_fault",
+   "note": "R-Y fault"
+  },
+  {
+   "event_id": "2918db5b96d16920",
+   "cause": "breaker_ct_pt_failure",
+   "note": "bus PT failure"
+  },
+  {
+   "event_id": "d12d757be4f10e5e",
+   "cause": "islanding_radial",
+   "note": "radial Pasighat line tripped"
+  },
+  {
+   "event_id": "8e450f80af0b0dd0",
+   "cause": "earth_fault",
+   "note": "B-N fault, busbar operation"
+  },
+  {
+   "event_id": "9c5b13658d2ec0e2",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CB blasted"
+  },
+  {
+   "event_id": "ea9fc2cd0fdbc264",
+   "cause": "earth_fault",
+   "note": "Y-N and R-N faults"
+  },
+  {
+   "event_id": "212c0b1d843a954e",
+   "cause": "earth_fault",
+   "note": "Y-N fault during charging"
+  },
+  {
+   "event_id": "18e9b640bcc05100",
+   "cause": "earth_fault",
+   "note": "Y-E fault with delayed clearance"
+  },
+  {
+   "event_id": "ab42d17c19cd1f6c",
+   "cause": "breaker_ct_pt_failure",
+   "note": "breaker failed to open, isolator sparks"
+  },
+  {
+   "event_id": "e16030a88c2439ed",
+   "cause": "lightning_weather",
+   "note": "inclement weather, overvoltage trips"
+  },
+  {
+   "event_id": "e9540a88933c49a1",
+   "cause": "generation_loss",
+   "note": "solar drop with no switching"
+  },
+  {
+   "event_id": "56abec7a78f31d10",
+   "cause": "fire",
+   "note": "fire in ICT"
+  },
+  {
+   "event_id": "d17a65fb0f00560d",
+   "cause": "phase_fault",
+   "note": "Y-B fault on only line"
+  },
+  {
+   "event_id": "19a344f1b0ad1599",
+   "cause": "fog_pollution",
+   "note": "heavy fog bus fault"
+  },
+  {
+   "event_id": "3391cd357eba0932",
+   "cause": "lightning_weather",
+   "note": "thunderstorm multiple faults"
+  },
+  {
+   "event_id": "f3dc689fde4ed38b",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CT bursting bus fault"
+  },
+  {
+   "event_id": "1af759c42fe68404",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CT blast"
+  },
+  {
+   "event_id": "97f89b00f25e30c5",
+   "cause": "breaker_ct_pt_failure",
+   "note": "broken earth wire fault"
+  },
+  {
+   "event_id": "6c576d828cea1d08",
+   "cause": "hvdc",
+   "note": "HVDC DC line fault all poles"
+  },
+  {
+   "event_id": "24b7e38c9c86b605",
+   "cause": "lightning_weather",
+   "note": "windstorm load loss overvoltage"
+  },
+  {
+   "event_id": "da3ef0e1feebd1e8",
+   "cause": "islanding_radial",
+   "note": "radial Leshka lines tripped"
+  },
+  {
+   "event_id": "d7ef0a48c0698670",
+   "cause": "islanding_radial",
+   "note": "radial Dimapur lines tripped"
+  },
+  {
+   "event_id": "3e738e4b22990554",
+   "cause": "breaker_ct_pt_failure",
+   "note": "B-phase jumper open"
+  },
+  {
+   "event_id": "f546ef994197e3ff",
+   "cause": "earth_fault",
+   "note": "R-N fault, bus coupler tripped"
+  },
+  {
+   "event_id": "4cad55e52bb78b59",
+   "cause": "breaker_ct_pt_failure",
+   "note": "LA burst"
+  },
+  {
+   "event_id": "980d66ec46a9887a",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CB pole burst"
+  },
+  {
+   "event_id": "3730d17598e8b42c",
+   "cause": "hvdc",
+   "note": "filter unbalance blocked bipole"
+  },
+  {
+   "event_id": "0ff1479fd38fe85e",
+   "cause": "generation_loss",
+   "note": "gas booster compressor trip"
+  },
+  {
+   "event_id": "0d9e2258b8afcd2c",
+   "cause": "breaker_ct_pt_failure",
+   "note": "insulator failure in TBC bay"
+  },
+  {
+   "event_id": "3bfa5a058df3892c",
+   "cause": "islanding_radial",
+   "note": "radial NRPP area separated"
+  },
+  {
+   "event_id": "3ffd5c06f89b9613",
+   "cause": "protection_maloperation",
+   "note": "loss of DC supply operated CTD"
+  },
+  {
+   "event_id": "88e21550d0012ab6",
+   "cause": "islanding_radial",
+   "note": "radial Lumshnong line tripped"
+  },
+  {
+   "event_id": "289695174756d498",
+   "cause": "earth_fault",
+   "note": "B-E fault"
+  },
+  {
+   "event_id": "57253036f1d79558",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CT failure, LBB operated"
+  },
+  {
+   "event_id": "88685f54cb974d29",
+   "cause": "islanding_radial",
+   "note": "radial Karong area separated"
+  },
+  {
+   "event_id": "ec82af64edea5022",
+   "cause": "islanding_radial",
+   "note": "radial Manipur area separated"
+  },
+  {
+   "event_id": "46c946f5441ea7ad",
+   "cause": "earth_fault",
+   "note": "Y-N bus fault"
+  },
+  {
+   "event_id": "20217a5e2213c760",
+   "cause": "islanding_radial",
+   "note": "radial Dhaligaon lines tripped"
+  },
+  {
+   "event_id": "f883ef62007410c1",
+   "cause": "earth_fault",
+   "note": "Y-E fault"
+  },
+  {
+   "event_id": "22bb6c002f383a04",
+   "cause": "islanding_radial",
+   "note": "radial Lumshnong line tripped"
+  },
+  {
+   "event_id": "67c642053c5c53e0",
+   "cause": "hvdc",
+   "note": "HVDC T-zone protection blocked poles"
+  },
+  {
+   "event_id": "f35c3cd418ff2375",
+   "cause": "islanding_radial",
+   "note": "radial Along lines tripped"
+  },
+  {
+   "event_id": "edce2a56a1b63af8",
+   "cause": "breaker_ct_pt_failure",
+   "note": "bus coupler conductor snapped"
+  },
+  {
+   "event_id": "a62c74c94edb7400",
+   "cause": "islanding_radial",
+   "note": "radial Karong-Kohima tripped"
+  },
+  {
+   "event_id": "7527dcfdcd80e26b",
+   "cause": "unknown",
+   "note": "busbar operation, no cause stated"
+  },
+  {
+   "event_id": "c894c6defc20b4d3",
+   "cause": "breaker_ct_pt_failure",
+   "note": "insulator failure"
+  },
+  {
+   "event_id": "c7ccf4906c8eabe2",
+   "cause": "earth_fault",
+   "note": "R-N fault on only line"
+  },
+  {
+   "event_id": "305514dfe9184508",
+   "cause": "earth_fault",
+   "note": "B-N fault"
+  },
+  {
+   "event_id": "f60bbeb844ff762a",
+   "cause": "islanding_radial",
+   "note": "radial Churachandpur line tripped"
+  },
+  {
+   "event_id": "e8b0c141c1f431fa",
+   "cause": "islanding_radial",
+   "note": "radial Sonabil line tripped, SPS followed"
+  },
+  {
+   "event_id": "41da8b79e2c0d7f9",
+   "cause": "protection_maloperation",
+   "note": "I>2 set without time delay, logic issue"
+  },
+  {
+   "event_id": "e8e4a5f2d134f79b",
+   "cause": "generation_loss",
+   "note": "inverter malfunction closed butterfly valve"
+  },
+  {
+   "event_id": "557bb7522833a9df",
+   "cause": "islanding_radial",
+   "note": "radial Wokha area separated"
+  },
+  {
+   "event_id": "87ccb9fd708f36ad",
+   "cause": "earth_fault",
+   "note": "Y-N fault on only source"
+  },
+  {
+   "event_id": "c628555e36614b53",
+   "cause": "islanding_radial",
+   "note": "radial Lumshnong line tripped"
+  },
+  {
+   "event_id": "315fe064cda0f732",
+   "cause": "breaker_ct_pt_failure",
+   "note": "jumper snapped, busbar relay failed"
+  },
+  {
+   "event_id": "1f442c5e4be0d7f2",
+   "cause": "islanding_radial",
+   "note": "radial Serchhip line tripped"
+  },
+  {
+   "event_id": "f285d0841d759d8c",
+   "cause": "islanding_radial",
+   "note": "radial Kohima area separated"
+  },
+  {
+   "event_id": "29bfa88484a38245",
+   "cause": "protection_maloperation",
+   "note": "LBB maloperation"
+  },
+  {
+   "event_id": "f8e9afa54d6f9839",
+   "cause": "generation_loss",
+   "note": "unit trip led to overvoltage line trips"
+  },
+  {
+   "event_id": "7ed5a2cf26d0a872",
+   "cause": "protection_maloperation",
+   "note": "no fault seen, maloperation"
+  },
+  {
+   "event_id": "57691a937b34d7d0",
+   "cause": "islanding_radial",
+   "note": "radial Dhaligaon lines tripped"
+  },
+  {
+   "event_id": "3e874cc553fbd9d7",
+   "cause": "lightning_weather",
+   "note": "heavy downpour tripped lines"
+  },
+  {
+   "event_id": "b19903c92a18bbd9",
+   "cause": "islanding_radial",
+   "note": "radial Umiam lines tripped"
+  },
+  {
+   "event_id": "fc47bbdd05bad73c",
+   "cause": "earth_fault",
+   "note": "R-N fault with delayed clearance"
+  },
+  {
+   "event_id": "54bbdf84c211e927",
+   "cause": "protection_maloperation",
+   "note": "96 relay maloperation"
+  },
+  {
+   "event_id": "9fd175190d3a56a7",
+   "cause": "fire",
+   "note": "vegetation fire under line"
+  },
+  {
+   "event_id": "522e83fefcaac78f",
+   "cause": "earth_fault",
+   "note": "B-N bus fault"
+  },
+  {
+   "event_id": "b1842522adb57cdf",
+   "cause": "islanding_radial",
+   "note": "radial Rengpang line tripped"
+  },
+  {
+   "event_id": "9dd970f240bac086",
+   "cause": "protection_maloperation",
+   "note": "relay missing Y voltage, wiring error"
+  },
+  {
+   "event_id": "04b311769d33fccf",
+   "cause": "protection_maloperation",
+   "note": "R-Y fault plus relay overreach at Mundka"
+  },
+  {
+   "event_id": "1380b41ea51ff7a7",
+   "cause": "unknown",
+   "note": "multiple lines tripped, no cause stated"
+  },
+  {
+   "event_id": "10c7262f5f058945",
+   "cause": "islanding_radial",
+   "note": "radial Rengpang line tripped"
+  },
+  {
+   "event_id": "8dc10b353dec9f35",
+   "cause": "earth_fault",
+   "note": "unspecified bus fault"
+  },
+  {
+   "event_id": "4120fb549dc82d7c",
+   "cause": "islanding_radial",
+   "note": "radial Lumshnong lines tripped"
+  },
+  {
+   "event_id": "b3569e45678391d8",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CT failure"
+  },
+  {
+   "event_id": "70a3551241b734e0",
+   "cause": "protection_maloperation",
+   "note": "one-end trip, no indications"
+  },
+  {
+   "event_id": "6ee416a4a4d17510",
+   "cause": "protection_maloperation",
+   "note": "suspected SPS maloperation"
+  },
+  {
+   "event_id": "317434bbdbee4843",
+   "cause": "earth_fault",
+   "note": "cascading line faults, overload consequence"
+  },
+  {
+   "event_id": "74e0c3f5ad71489c",
+   "cause": "breaker_ct_pt_failure",
+   "note": "LA failure"
+  },
+  {
+   "event_id": "7da3eb086bb8133f",
+   "cause": "breaker_ct_pt_failure",
+   "note": "trip plunger mechanical issue"
+  },
+  {
+   "event_id": "40dc481378a6d852",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CVT damage"
+  },
+  {
+   "event_id": "da21045978732659",
+   "cause": "islanding_radial",
+   "note": "radial Umrangsho line tripped"
+  },
+  {
+   "event_id": "1ffbaff23cc58852",
+   "cause": "islanding_radial",
+   "note": "radial Haflong line tripped"
+  },
+  {
+   "event_id": "a896b9fa924da6f1",
+   "cause": "protection_maloperation",
+   "note": "inadvertent CB closing on earth switch"
+  },
+  {
+   "event_id": "f705f4ff71cd3da4",
+   "cause": "islanding_radial",
+   "note": "radial Bairabi line tripped"
+  },
+  {
+   "event_id": "9d74f5a133fb0acc",
+   "cause": "islanding_radial",
+   "note": "radial Turial line tripped"
+  },
+  {
+   "event_id": "b96eb97ed35ad5f6",
+   "cause": "breaker_ct_pt_failure",
+   "note": "isolator failure"
+  },
+  {
+   "event_id": "f2e102045dca42d7",
+   "cause": "phase_fault",
+   "note": "Y-B fault"
+  },
+  {
+   "event_id": "3325b7d26fd06591",
+   "cause": "protection_maloperation",
+   "note": "human error during panel work"
+  },
+  {
+   "event_id": "8d1c9c7fb86e3bed",
+   "cause": "islanding_radial",
+   "note": "radial Monarchak line tripped"
+  },
+  {
+   "event_id": "2f3c5b47a3b2e17a",
+   "cause": "islanding_radial",
+   "note": "radial Leshka lines tripped"
+  },
+  {
+   "event_id": "0ad6eb05fb521a1a",
+   "cause": "earth_fault",
+   "note": "R-E fault"
+  },
+  {
+   "event_id": "4f67bb853afb0157",
+   "cause": "earth_fault",
+   "note": "R-phase fault"
+  },
+  {
+   "event_id": "608ca7364c05e0f7",
+   "cause": "protection_maloperation",
+   "note": "broken conductor trip, nothing found"
+  },
+  {
+   "event_id": "397596b9e3e367fa",
+   "cause": "protection_maloperation",
+   "note": "CT shorting link left installed"
+  },
+  {
+   "event_id": "8a39bb7dfd0af009",
+   "cause": "protection_maloperation",
+   "note": "auxiliary relay malfunction"
+  },
+  {
+   "event_id": "3549733970f55816",
+   "cause": "breaker_ct_pt_failure",
+   "note": "CT burst"
+  },
+  {
+   "event_id": "161108e8309f028b",
+   "cause": "protection_maloperation",
+   "note": "suspected directional O/C maloperation"
+  },
+  {
+   "event_id": "fd5f444c1343113e",
+   "cause": "earth_fault",
+   "note": "R-G fault"
+  },
+  {
+   "event_id": "d6476b1f9610051c",
+   "cause": "islanding_radial",
+   "note": "radial Rengpang line tripped"
+  },
+  {
+   "event_id": "158ef80243f7f0aa",
+   "cause": "islanding_radial",
+   "note": "radial Khupi area separated"
+  },
+  {
+   "event_id": "6b4d2702b1ec0265",
+   "cause": "unknown",
+   "note": "differential trip, reason not shared"
+  },
+  {
+   "event_id": "2cea9c0dc7e167e7",
+   "cause": "earth_fault",
+   "note": "B-G fault near bus"
+  },
+  {
+   "event_id": "887da7d65f1e5a9c",
+   "cause": "islanding_radial",
+   "note": "radial Rengpang line tripped"
+  },
+  {
+   "event_id": "0efd638a9c78bdf6",
+   "cause": "islanding_radial",
+   "note": "radial Tuirial line tripped"
+  },
+  {
+   "event_id": "d260f7de0494d11d",
+   "cause": "overload",
+   "note": "SPS on ICT loading"
+  },
+  {
+   "event_id": "3b2b661ed0a0a4db",
+   "cause": "protection_maloperation",
+   "note": "zone 3 trip with no fault"
+  },
+  {
+   "event_id": "50a29a33b54ab900",
+   "cause": "earth_fault",
+   "note": "B-E fault"
+  },
+  {
+   "event_id": "4b582b6b0c6b0edb",
+   "cause": "breaker_ct_pt_failure",
+   "note": "disc insulator failure"
+  }
+ ]
+}

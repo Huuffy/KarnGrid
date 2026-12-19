@@ -1,0 +1,243 @@
+# M36-U common flow-feature schema. Each dataset projects its own columns onto these features with a
+# DuckDB SQL expression (units converted). A missing feature is NULL -> NaN, and `avail_<group>` flags plus
+# `n_available` form the availability mask. Source-dataset id is NEVER a feature.
+#
+# Units: durations and inter-arrival in seconds, sizes in bytes, rates per second.
+#   CICFlowMeter (IEC-104 CIC, DNP3 CIC, CIC-DDoS2019, CIC-IDS2017, CIC-IoT-DIAD): durations/IAT in microseconds
+#   Zeek conn (TON_IoT, IoT-23, X-IIoTID): seconds;  Argus (WUSTL-IIoT, WUSTL-EHMS, 5G-NIDD): seconds
+#   Edge-IIoTset, MQTTset, ECU-IoHT are packet-level: one packet = one "flow" with fwd_pkts = 1
+version: 1
+features: [duration_s, fwd_pkts, bwd_pkts, fwd_bytes, bwd_bytes, pkts_per_s, bytes_per_s, pkt_len_mean, pkt_len_std,
+           iat_mean_s, iat_std_s, syn, ack, fin, rst, psh, proto, dst_port_class, service_class]
+derived: [tot_pkts, tot_bytes, bytes_per_pkt, fwd_pkt_share, fwd_byte_share]
+groups:
+  timing: [duration_s, iat_mean_s, iat_std_s, pkts_per_s, bytes_per_s]
+  volume: [fwd_pkts, bwd_pkts, fwd_bytes, bwd_bytes]
+  size: [pkt_len_mean, pkt_len_std]
+  flags: [syn, ack, fin, rst, psh]
+  endpoint: [proto, dst_port_class, service_class]
+port_class_sql: >-
+  CASE WHEN {p} IS NULL THEN NULL WHEN {p} IN (80, 443, 8080, 8443, 8000, 8888) THEN 1 WHEN {p} = 53 THEN 2
+       WHEN {p} IN (1883, 8883) THEN 3 WHEN {p} = 502 THEN 4 WHEN {p} = 2404 THEN 5 WHEN {p} = 20000 THEN 6
+       WHEN {p} IN (22, 23, 2323) THEN 7 WHEN {p} IN (139, 445, 3389, 5900) THEN 8 WHEN {p} < 1024 THEN 9
+       WHEN {p} < 49152 THEN 10 ELSE 11 END
+proto_sql: >-
+  CASE WHEN {p} IS NULL THEN NULL WHEN lower(CAST({p} AS VARCHAR)) IN ('6', 'tcp') THEN 6
+       WHEN lower(CAST({p} AS VARCHAR)) IN ('17', 'udp') THEN 17 WHEN lower(CAST({p} AS VARCHAR)) IN ('1', 'icmp', 'ipv6-icmp') THEN 1
+       ELSE 0 END
+service_sql: >-
+  CASE WHEN {s} IS NULL OR {s} IN ('-', '', 'none') THEN 0 WHEN {s} ILIKE '%http%' OR {s} ILIKE '%ssl%' THEN 1
+       WHEN {s} ILIKE '%dns%' THEN 2 WHEN {s} ILIKE '%mqtt%' THEN 3 WHEN {s} ILIKE '%modbus%' THEN 4 WHEN {s} ILIKE '%ssh%' THEN 7
+       ELSE 9 END
+
+datasets:
+  iec104_cic:
+    view: ml__ics_iec104__iec104_cic_15s
+    expert: [M1, iec104_cic]
+    map: &cicflow_us
+      duration_s: flow_duration / 1e6
+      fwd_pkts: tot_fwd_pkts
+      bwd_pkts: tot_bwd_pkts
+      fwd_bytes: tot_len_fwd_pkts
+      bwd_bytes: tot_len_bwd_pkts
+      pkts_per_s: flow_pkts_s
+      bytes_per_s: (tot_len_fwd_pkts + tot_len_bwd_pkts) / greatest(flow_duration / 1e6, 1e-6)
+      pkt_len_mean: pkt_len_mean
+      pkt_len_std: pkt_len_std
+      iat_mean_s: flow_iat_mean / 1e6
+      iat_std_s: flow_iat_std / 1e6
+      proto: "6"
+      dst_port_class: "port:dst_port"
+  dnp3_cic:
+    view: ml__ics_dnp3__dnp3_cic_120s
+    expert: [M2, dnp3]
+    map:
+      <<: *cicflow_us
+      syn: syn_flag_cnt
+      ack: ack_flag_cnt
+      psh: psh_flag_cnt
+      proto: "proto:protocol"
+  cicddos2019:
+    view: ml__m26_ddos__cicddos2019
+    expert: [M26, cicddos2019]
+    map: &cic2019
+      duration_s: flow_duration / 1e6
+      fwd_pkts: total_fwd_packets
+      bwd_pkts: total_backward_packets
+      fwd_bytes: fwd_packets_length_total
+      bwd_bytes: bwd_packets_length_total
+      pkts_per_s: flow_packets_s
+      bytes_per_s: flow_bytes_s
+      pkt_len_mean: packet_length_mean
+      pkt_len_std: packet_length_std
+      iat_mean_s: flow_iat_mean / 1e6
+      iat_std_s: flow_iat_std / 1e6
+      syn: syn_flag_count
+      ack: ack_flag_count
+      fin: fin_flag_count
+      rst: rst_flag_count
+      psh: psh_flag_count
+      proto: "proto:protocol"
+  cicids2017_web:
+    view: ml__m25_http__cicids2017_web
+    expert: [M25, cicids2017_web]
+    map: *cic2019
+  diad:
+    view: ml__iot_diad__cic_iot_diad2024_sample
+    expert: null                     # OOD set: never an expert, only M36-U (LODO) sees it
+    map:
+      duration_s: flow_duration / 1e6
+      fwd_pkts: total_fwd_packet
+      bwd_pkts: total_bwd_packets
+      fwd_bytes: total_length_of_fwd_packet
+      bwd_bytes: total_length_of_bwd_packet
+      pkts_per_s: flow_packets_s
+      bytes_per_s: flow_bytes_s
+      pkt_len_mean: packet_length_mean
+      pkt_len_std: packet_length_std
+      iat_mean_s: flow_iat_mean / 1e6
+      iat_std_s: flow_iat_std / 1e6
+      syn: syn_flag_count
+      ack: ack_flag_count
+      fin: fin_flag_count
+      rst: rst_flag_count
+      psh: psh_flag_count
+      proto: "proto:protocol"
+      dst_port_class: "port:dst_port"
+  ton_iot:
+    view: ml__iot_ton__ton_iot_network
+    expert: [M3, ton_iot]
+    map:
+      duration_s: duration
+      fwd_pkts: src_pkts
+      bwd_pkts: dst_pkts
+      fwd_bytes: src_ip_bytes
+      bwd_bytes: dst_ip_bytes
+      pkts_per_s: (src_pkts + dst_pkts) / greatest(duration, 1e-6)
+      bytes_per_s: (src_ip_bytes + dst_ip_bytes) / greatest(duration, 1e-6)
+      pkt_len_mean: (src_ip_bytes + dst_ip_bytes) / greatest(src_pkts + dst_pkts, 1)
+      proto: "proto:proto"
+      dst_port_class: "port:dst_port"
+      service_class: "service:service"
+  iot23:
+    view: ml__iot_iot23__iot23_conn
+    expert: [M3, iot23]
+    map:
+      duration_s: duration
+      fwd_pkts: orig_pkts
+      bwd_pkts: resp_pkts
+      fwd_bytes: orig_ip_bytes
+      bwd_bytes: resp_ip_bytes
+      pkts_per_s: (orig_pkts + resp_pkts) / greatest(duration, 1e-6)
+      bytes_per_s: (orig_ip_bytes + resp_ip_bytes) / greatest(duration, 1e-6)
+      pkt_len_mean: (orig_ip_bytes + resp_ip_bytes) / greatest(orig_pkts + resp_pkts, 1)
+      proto: "proto:proto"
+      dst_port_class: "port:resp_p"
+      service_class: "service:service"
+  x_iiotid:
+    view: ml__iot_xiiotid__x_iiotid
+    expert: [M3, x_iiotid]
+    map:
+      duration_s: TRY_CAST(duration AS DOUBLE)
+      fwd_pkts: TRY_CAST(scr_pkts AS DOUBLE)
+      bwd_pkts: TRY_CAST(des_pkts AS DOUBLE)
+      fwd_bytes: TRY_CAST(scr_ip_bytes AS DOUBLE)
+      bwd_bytes: TRY_CAST(des_ip_bytes AS DOUBLE)
+      pkts_per_s: TRY_CAST(paket_rate AS DOUBLE)
+      bytes_per_s: TRY_CAST(byte_rate AS DOUBLE)
+      pkt_len_mean: TRY_CAST(total_bytes AS DOUBLE) / greatest(TRY_CAST(total_packet AS DOUBLE), 1)
+      syn: is_syn_only::DOUBLE
+      ack: is_pure_ack::DOUBLE
+      fin: fin_or_rst::DOUBLE
+      proto: "proto:protocol"
+      dst_port_class: "port:des_port"
+      service_class: "service:service"
+  wustl_iiot:
+    view: ml__iot_wustl__wustl_iiot_2021
+    expert: [M3, wustl_iiot]
+    map:
+      duration_s: dur
+      fwd_pkts: src_pkts
+      bwd_pkts: dst_pkts
+      fwd_bytes: src_bytes
+      bwd_bytes: dst_bytes
+      pkts_per_s: rate
+      bytes_per_s: tot_bytes / greatest(dur, 1e-6)
+      pkt_len_mean: tot_bytes / greatest(tot_pkts, 1)
+      iat_mean_s: (sint_pkt + dint_pkt) / 2000.0
+      proto: "proto:proto"
+      dst_port_class: "port:dport"
+  nidd_5g:
+    view: ml__telecom_5g__nidd_5g
+    expert: [M6, nidd_5g]
+    map:
+      duration_s: dur
+      fwd_pkts: src_pkts
+      bwd_pkts: dst_pkts
+      fwd_bytes: src_bytes
+      bwd_bytes: dst_bytes
+      pkts_per_s: rate
+      bytes_per_s: tot_bytes / greatest(dur, 1e-6)
+      pkt_len_mean: tot_bytes / greatest(tot_pkts, 1)
+      proto: "proto:proto"
+  wustl_ehms:
+    view: ml__iomt_wustl_ehms__wustl_ehms_2020
+    expert: [M5, wustl_ehms]
+    map:
+      duration_s: dur
+      fwd_bytes: src_bytes
+      bwd_bytes: dst_bytes
+      fwd_pkts: tot_pkts
+      pkts_per_s: rate
+      bytes_per_s: tot_bytes / greatest(dur, 1e-6)
+      pkt_len_mean: tot_bytes / greatest(tot_pkts, 1)
+      iat_mean_s: (sint_pkt + dint_pkt) / 2000.0
+      proto: "6"
+  ciciot2023:
+    view: ml__iot_ciciot2023__ciciot2023_partial
+    expert: [M3, ciciot2023]
+    map:
+      duration_s: flow_duration
+      pkts_per_s: rate
+      pkt_len_mean: tot_size
+      pkt_len_std: std
+      syn: syn_count
+      ack: ack_count
+      fin: fin_count
+      rst: rst_count
+      psh: psh_flag_number
+      proto: "CASE WHEN tcp > 0 THEN 6 WHEN udp > 0 THEN 17 WHEN icmp > 0 THEN 1 ELSE 0 END"
+      service_class: "CASE WHEN http > 0 OR https > 0 THEN 1 WHEN dns > 0 THEN 2 WHEN ssh > 0 THEN 7 ELSE 0 END"
+  edge_iiot:
+    view: ml__iot_edge__edge_iiotset_ml
+    expert: [M3, edge_iiot]
+    map:
+      fwd_pkts: "1"
+      fwd_bytes: tcp_len + coalesce(mqtt_len, 0)
+      pkt_len_mean: tcp_len + coalesce(mqtt_len, 0)
+      syn: tcp_connection_syn
+      ack: tcp_flags_ack
+      fin: tcp_connection_fin
+      rst: tcp_connection_rst
+      proto: "CASE WHEN tcp_len > 0 OR tcp_flags > 0 THEN 6 WHEN udp_port > 0 THEN 17 ELSE 0 END"
+      dst_port_class: "port:tcp_dstport"
+      service_class: "CASE WHEN mqtt_msgtype > 0 THEN 3 WHEN http_content_length > 0 THEN 1 WHEN dns_qry_name_len > 0 THEN 2 ELSE 0 END"
+  mqttset:
+    view: ml__iot_mqtt__mqttset_reduced
+    expert: [M3, mqttset]
+    map:
+      fwd_pkts: "1"
+      fwd_bytes: tcp_len
+      pkt_len_mean: tcp_len
+      iat_mean_s: tcp_time_delta
+      proto: "6"
+      dst_port_class: "3"
+      service_class: "3"
+  ecu_ioht:
+    view: ml__iomt_ecu_ioht__ecu_ioht
+    expert: [M5, ecu_ioht]
+    map:
+      fwd_pkts: "1"
+      fwd_bytes: length
+      pkt_len_mean: length
+      proto: "proto:protocol"

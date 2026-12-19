@@ -1,0 +1,368 @@
+# Canonical label map for the ICS / IoT / sector ML training sets (models M1–M7, M9, M3b, M3c, M4,
+# M12–M14, M18). Consumed by tools/data/process/ml/*.py and by ml/pipelines/* (label harmonisation unit
+# test: every source label must map into `canonical`).
+#
+#   label_raw  = the source label exactly as published (string)
+#   label      = one of `canonical` (cyber datasets) or the dataset's own `classes` (non-cyber
+#                asset-health datasets: transformer RUL/HI, line fault, DT failure)
+#   label_fine = per-protocol fine label where useful (IEC-104 ASDU type, DNP3 function, MSU scenario…)
+#
+# Mapping rationale:
+#   * scans / fingerprinting / enumeration / fuzzing / unauthorised reads & interrogations -> recon_scan
+#   * floods, slow-rate DoS, replay floods (RDOS), MITM-induced DoS                         -> dos_ddos
+#   * traffic produced by a named IoT botnet (Mirai, Gafgyt, Torii, Okiru, Hakai…)          -> botnet
+#   * password guessing / dictionary                                                         -> brute_force
+#   * unauthorised control commands (IEC-104 C_SC/C_SE/C_RP, DNP3 restart/stop/init,
+#     remote trip), SQLi/XSS/command injection/upload                                         -> injection_command
+#   * ARP/DNS spoofing, MITM, message replay                                                 -> mitm_spoof
+#   * backdoor, reverse shell, C&C, TCP relay pivot                                          -> malware_backdoor_c2
+#   * false-data injection, data alteration, relay-setting change, CAN value spoofing,
+#     meter tamper/theft                                                                       -> tamper_fdi
+#   * misuse of a legitimate industrial/IoT protocol feature (MQTT broker subscription,
+#     Modbus register reading, malformed MQTT)                                               -> protocol_abuse
+version: 1
+canonical: [normal, recon_scan, dos_ddos, botnet, brute_force, injection_command, mitm_spoof,
+            malware_backdoor_c2, ransomware, data_exfil, tamper_fdi, protocol_abuse, other_attack]
+
+datasets:
+  ics_iec104:
+    model: M1
+    label_raw_column: Label
+    map:
+      NORMAL: normal
+      c_ci_na_1: recon_scan          # unauthorised counter-interrogation command
+      c_rd_na_1: recon_scan          # unauthorised read command
+      c_rp_na_1: injection_command   # reset-process command
+      c_sc_na_1: injection_command   # single command (breaker operate) – Industroyer-style
+      c_se_na_1: injection_command   # set-point command
+      c_ci_na_1_DoS: dos_ddos
+      c_rd_na_1_DoS: dos_ddos
+      c_rp_na_1_DoS: dos_ddos
+      c_sc_na_1_DoS: dos_ddos
+      c_se_na_1_DoS: dos_ddos
+      m_sp_na_1_DoS: dos_ddos        # flood of monitor single-point frames
+    fine: {NORMAL: iec104_normal, c_ci_na_1: iec104_c_ci_na_1, c_rd_na_1: iec104_c_rd_na_1, c_rp_na_1: iec104_c_rp_na_1,
+           c_sc_na_1: iec104_c_sc_na_1, c_se_na_1: iec104_c_se_na_1, c_ci_na_1_DoS: iec104_c_ci_na_1_dos,
+           c_rd_na_1_DoS: iec104_c_rd_na_1_dos, c_rp_na_1_DoS: iec104_c_rp_na_1_dos, c_sc_na_1_DoS: iec104_c_sc_na_1_dos,
+           c_se_na_1_DoS: iec104_c_se_na_1_dos, m_sp_na_1_DoS: iec104_m_sp_na_1_dos}
+    licence: CC BY 4.0
+    citation: "P. Radoglou-Grammatikis et al., IEC 60870-5-104 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7108614"
+    raw_paths: [data/raw/ics_iec104]
+    refetch: {type: zenodo, record: 7108614, cmd: "curl -L -o data/raw/ics_iec104/balanced.7z \"https://zenodo.org/records/7108614/files/Balanced_IEC104_Train_Test_CSV_Files.7z?download=1\" && 7z x data/raw/ics_iec104/balanced.7z -odata/interim/ics_iec104"}
+
+  ics_dnp3:
+    model: M2
+    label_raw_column: Label
+    drop: ["No Label"]
+    map:
+      NORMAL: normal
+      COLD_RESTART: injection_command
+      WARM_RESTART: injection_command
+      DISABLE_UNSOLICITED: injection_command
+      INIT_DATA: injection_command
+      STOP_APP: injection_command
+      DNP3_ENUMERATE: recon_scan
+      DNP3_INFO: recon_scan
+      ARP_POISONING: mitm_spoof
+      REPLAY: mitm_spoof
+      MITM_DOS: dos_ddos
+    fine: {NORMAL: dnp3_normal, COLD_RESTART: dnp3_fc13_cold_restart, WARM_RESTART: dnp3_fc14_warm_restart,
+           DISABLE_UNSOLICITED: dnp3_fc21_disable_unsolicited, INIT_DATA: dnp3_fc15_init_data, STOP_APP: dnp3_fc18_stop_app,
+           DNP3_ENUMERATE: dnp3_enumerate, DNP3_INFO: dnp3_info, ARP_POISONING: dnp3_arp_poisoning, REPLAY: dnp3_replay,
+           MITM_DOS: dnp3_mitm_dos}
+    licence: CC BY 4.0
+    citation: "P. Radoglou-Grammatikis et al., DNP3 Intrusion Detection Dataset, Zenodo 2022, doi:10.5281/zenodo.7348493"
+    raw_paths: [data/raw/ics_dnp3]
+    refetch: {type: zenodo, record: 7348493, cmd: "curl -L -o data/raw/ics_dnp3/dnp3.7z \"https://zenodo.org/records/7348493/files/DNP3_Intrusion_Detection_Dataset_Final.7z?download=1\" && 7z x data/raw/ics_dnp3/dnp3.7z -odata/interim/ics_dnp3"}
+
+  ics_msu:
+    model: M4
+    label_raw_column: "marker (triple set: Attack / Natural / NoEvents)"
+    # canonical label is derived from the multiclass scenario number (ARFF), which refines `Attack`
+    scenario_map:
+      natural_slg_fault: {scenarios: [1, 2, 3, 4, 5, 6], label: normal}
+      natural_line_maintenance: {scenarios: [13, 14], label: normal}
+      no_event: {scenarios: [41], label: normal}
+      attack_data_injection: {scenarios: [7, 8, 9, 10, 11, 12], label: tamper_fdi}
+      attack_remote_trip_command_injection: {scenarios: [15, 16, 17, 18, 19, 20], label: injection_command}
+      attack_relay_setting_change: {scenarios: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 35, 36, 37, 38, 39, 40], label: tamper_fdi}
+    triple_to_label: {Attack: "per scenario", Natural: normal, NoEvents: normal}
+    licence: "academic use; cite MSU/ORNL (no explicit licence)"
+    citation: "T. Morris, S. Pan, U. Adhikari, R. Borges et al., Power System Attack Datasets, Mississippi State Univ. & ORNL, 2014"
+    raw_paths: [data/raw/ics_msu]
+    refetch: {type: url, verified: false, url: "https://sites.google.com/a/uah.edu/tommy-morris-uah/ics-data-sets", cmd: "manual download of 'Power System Datasets' (binaryAllNaturalPlusNormalVsAttacks.7z, triple.7z, multiclass.7z) from the URL into data/raw/ics_msu, then 7z x -odata/interim/ics_msu"}
+
+  iot_edge:
+    model: M3
+    label_raw_column: Attack_type
+    map:
+      Normal: normal
+      Backdoor: malware_backdoor_c2
+      DDoS_HTTP: dos_ddos
+      DDoS_ICMP: dos_ddos
+      DDoS_TCP: dos_ddos
+      DDoS_UDP: dos_ddos
+      Fingerprinting: recon_scan
+      MITM: mitm_spoof
+      Password: brute_force
+      Port_Scanning: recon_scan
+      Ransomware: ransomware
+      SQL_injection: injection_command
+      Uploading: injection_command
+      Vulnerability_scanner: recon_scan
+      XSS: injection_command
+    licence: CC BY-NC-SA 4.0 (Kaggle)
+    citation: "M. A. Ferrag et al., Edge-IIoTset, IEEE Access 10 (2022), doi:10.1109/ACCESS.2022.3165809"
+    raw_paths: [data/raw/kaggle_edgeiiot]
+    refetch: {type: kaggle, slug: mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot, cmd: "kaggle datasets download mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot -f \"Edge-IIoTset dataset/Selected dataset for ML and DL/ML-EdgeIIoT-dataset.csv\" -p \"data/raw/kaggle_edgeiiot/Edge-IIoTset dataset/Selected dataset for ML and DL\" --unzip"}
+
+  iot_ton:
+    model: M3
+    label_raw_column: type
+    map: {normal: normal, backdoor: malware_backdoor_c2, ddos: dos_ddos, dos: dos_ddos, injection: injection_command,
+          mitm: mitm_spoof, password: brute_force, ransomware: ransomware, scanning: recon_scan, xss: injection_command}
+    licence: CC BY 4.0 (Kaggle mirror; cite UNSW)
+    citation: "N. Moustafa, TON_IoT datasets, UNSW Canberra (2021); A. Alsaedi et al., IEEE Access 8 (2020)"
+    raw_paths: [data/raw/sector_smart_city/train_test_network.csv]
+    refetch: {type: kaggle, slug: arnobbhowmik/ton-iot-network-dataset, cmd: "kaggle datasets download -d arnobbhowmik/ton-iot-network-dataset -f train_test_network.csv -p data/raw/sector_smart_city --unzip"}
+
+  telecom_5g:
+    model: M6
+    label_raw_column: Attack Type
+    map: {Benign: normal, HTTPFlood: dos_ddos, ICMPFlood: dos_ddos, SYNFlood: dos_ddos, UDPFlood: dos_ddos,
+          SlowrateDoS: dos_ddos, SYNScan: recon_scan, TCPConnectScan: recon_scan, UDPScan: recon_scan}
+    licence: CC BY 4.0
+    citation: "S. Samarakoon et al., 5G-NIDD: A Comprehensive Network Intrusion Detection Dataset Generated over 5G Wireless Network, IEEE DataPort 2022"
+    raw_paths: [data/raw/telecom_5g_nidd]
+    refetch: {type: kaggle, slug: humera11/5g-nidd-dataset, cmd: "kaggle datasets download humera11/5g-nidd-dataset -p data/raw/telecom_5g_nidd --unzip", alt: "https://ieee-dataport.org/open-access/5g-nidd-comprehensive-network-intrusion-detection-dataset-generated-over-5g-wireless"}
+
+  iot_xiiotid:
+    model: M3 / M3b
+    label_raw_column: class1
+    map:
+      Normal: normal
+      BruteForce: brute_force
+      Dictionary: brute_force
+      C&C: malware_backdoor_c2
+      Reverse_shell: malware_backdoor_c2
+      TCP Relay: malware_backdoor_c2
+      Discovering_resources: recon_scan
+      Generic_scanning: recon_scan
+      Scanning_vulnerability: recon_scan
+      fuzzing: recon_scan
+      Exfiltration: data_exfil
+      Fake_notification: tamper_fdi
+      False_data_injection: tamper_fdi
+      MQTT_cloud_broker_subscription: protocol_abuse
+      Modbus_register_reading: protocol_abuse
+      MitM: mitm_spoof
+      RDOS: dos_ddos
+      crypto-ransomware: ransomware
+      insider_malcious: other_attack
+    # class2 = kill-chain stage, kept as column `label_stage` (snake_case of the source value)
+    stage_map: {Normal: normal, Reconnaissance: reconnaissance, Weaponization: weaponization, Exploitation: exploitation,
+                "Lateral _movement": lateral_movement, "C&C": command_and_control, Exfiltration: exfiltration,
+                Tampering: tampering, RDOS: dos, crypto-ransomware: ransomware}
+    licence: "academic use; cite authors"
+    citation: "M. Al-Hawawreh, E. Sitnikova, N. Aboutorab, X-IIoTID: A Connectivity-Agnostic and Device-Agnostic Intrusion Data Set for Industrial IoT, IEEE IoT J. 9(5) 2022"
+    raw_paths: [data/raw/iot_xiiotid]
+    refetch: {type: kaggle, slug: munaalhawawreh/xiiotid-iiot-intrusion-dataset, cmd: "kaggle datasets download munaalhawawreh/xiiotid-iiot-intrusion-dataset -p data/raw/iot_xiiotid --unzip"}
+
+  iot_wustl:
+    model: M3
+    label_raw_column: Traffic
+    map: {normal: normal, DoS: dos_ddos, Reconn: recon_scan, CommInj: injection_command, Backdoor: malware_backdoor_c2}
+    licence: "academic use; cite WUSTL"
+    citation: "M. Zolanvari, M. Teixeira, L. Gupta, K. Khan, R. Jain, WUSTL-IIOT-2021, Washington Univ. in St. Louis (2021)"
+    raw_paths: [data/raw/iot_wustl_iiot2021]
+    refetch: {type: kaggle, slug: annaamalaiu/wustl-iiot-2021-dataset, cmd: "kaggle datasets download annaamalaiu/wustl-iiot-2021-dataset -p data/raw/iot_wustl_iiot2021 --unzip", alt: "https://www.cse.wustl.edu/~jain/iiot2/index.html"}
+
+  iot_ciciot2023:
+    model: M3
+    label_raw_column: label
+    map:
+      BenignTraffic: normal
+      Backdoor_Malware: malware_backdoor_c2
+      BrowserHijacking: injection_command
+      CommandInjection: injection_command
+      SqlInjection: injection_command
+      XSS: injection_command
+      Uploading_Attack: injection_command
+      DDoS-ACK_Fragmentation: dos_ddos
+      DDoS-HTTP_Flood: dos_ddos
+      DDoS-ICMP_Flood: dos_ddos
+      DDoS-ICMP_Fragmentation: dos_ddos
+      DDoS-PSHACK_Flood: dos_ddos
+      DDoS-RSTFINFlood: dos_ddos
+      DDoS-SYN_Flood: dos_ddos
+      DDoS-SlowLoris: dos_ddos
+      DDoS-SynonymousIP_Flood: dos_ddos
+      DDoS-TCP_Flood: dos_ddos
+      DDoS-UDP_Flood: dos_ddos
+      DDoS-UDP_Fragmentation: dos_ddos
+      DoS-HTTP_Flood: dos_ddos
+      DoS-SYN_Flood: dos_ddos
+      DoS-TCP_Flood: dos_ddos
+      DoS-UDP_Flood: dos_ddos
+      DNS_Spoofing: mitm_spoof
+      MITM-ArpSpoofing: mitm_spoof
+      DictionaryBruteForce: brute_force
+      Mirai-greeth_flood: botnet
+      Mirai-greip_flood: botnet
+      Mirai-udpplain: botnet
+      Recon-HostDiscovery: recon_scan
+      Recon-OSScan: recon_scan
+      Recon-PingSweep: recon_scan
+      Recon-PortScan: recon_scan
+      VulnerabilityScan: recon_scan
+    licence: "CIC (cite); Kaggle partial mirror"
+    citation: "E. C. P. Neto et al., CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment, Sensors 23(13) 2023"
+    raw_paths: [data/raw/iot_ciciot2023]
+    refetch: {type: kaggle, slug: subhajournal/iotintrusion, cmd: "kaggle datasets download subhajournal/iotintrusion -p data/raw/iot_ciciot2023 --unzip", alt: "https://www.unb.ca/cic/datasets/iotdataset-2023.html"}
+
+  iot_nbaiot:
+    model: M3c
+    label_raw_column: "file name (2.<class>.csv)"
+    map: {benign: normal, gafgyt.junk: botnet, gafgyt.scan: botnet, mirai.scan: botnet,
+          gafgyt.combo: botnet, gafgyt.tcp: botnet, gafgyt.udp: botnet, mirai.ack: botnet, mirai.syn: botnet,
+          mirai.udp: botnet, mirai.udpplain: botnet}
+    fine: {benign: benign, gafgyt.junk: gafgyt_junk, gafgyt.scan: gafgyt_scan, mirai.scan: mirai_scan}
+    licence: CC BY 4.0 (UCI)
+    citation: "Y. Meidan et al., N-BaIoT: Network-based Detection of IoT Botnet Attacks Using Deep Autoencoders, IEEE Pervasive Computing 17(3) 2018"
+    raw_paths: [data/raw/iot_nbaiot]
+    refetch: {type: kaggle, slug: mkashifn/nbaiot-dataset, cmd: "for f in 2.benign.csv 2.gafgyt.junk.csv 2.gafgyt.scan.csv 2.mirai.scan.csv features.csv device_info.csv data_summary.csv README.md; do kaggle datasets download mkashifn/nbaiot-dataset -f $f -p data/raw/iot_nbaiot --unzip; done", alt: "https://archive.ics.uci.edu/dataset/442"}
+
+  iot_iot23:
+    model: M3
+    label_raw_column: "detailed-label (or 'Benign' when label is benign)"
+    map:
+      Benign: normal
+      PartOfAHorizontalPortScan: recon_scan
+      PartOfAHorizontalPortScan-Attack: recon_scan
+      DDoS: dos_ddos
+      C&C: botnet
+      C&C-Torii: botnet
+      C&C-HeartBeat: botnet
+      C&C-Mirai: botnet
+      C&C-FileDownload: botnet
+      C&C-HeartBeat-Attack: botnet
+      C&C-HeartBeat-FileDownload: botnet
+      C&C-PartOfAHorizontalPortScan: botnet
+      Okiru: botnet
+      Okiru-Attack: botnet
+      Torii: botnet
+      FileDownload: malware_backdoor_c2
+      Attack: other_attack
+    licence: "CC BY (Stratosphere Lab); cite authors"
+    citation: "S. Garcia, A. Parmisano, M. J. Erquiaga, IoT-23: A labeled dataset with malicious and benign IoT network traffic, Zenodo 2020, doi:10.5281/zenodo.4743746"
+    raw_paths: [data/raw/iot_iot23]
+    refetch: {type: url, cmd: "B=https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset/IndividualScenarios; for c in CTU-IoT-Malware-Capture-34-1 CTU-IoT-Malware-Capture-20-1 CTU-IoT-Malware-Capture-3-1 CTU-IoT-Malware-Capture-44-1 CTU-IoT-Malware-Capture-8-1 CTU-Honeypot-Capture-4-1 CTU-Honeypot-Capture-5-1; do curl -sSL \"$B/$c/bro/conn.log.labeled\" -o data/raw/iot_iot23/$c.conn.log.labeled; done"}
+
+  iot_mqtt:
+    model: M3
+    label_raw_column: target
+    map: {legitimate: normal, dos: dos_ddos, flood: dos_ddos, slowite: dos_ddos, malformed: protocol_abuse, bruteforce: brute_force}
+    fine: {legitimate: mqtt_legitimate, dos: mqtt_dos, flood: mqtt_flood, slowite: mqtt_slowite, malformed: mqtt_malformed, bruteforce: mqtt_bruteforce}
+    licence: "academic use; cite authors (Kaggle mirror)"
+    citation: "I. Vaccari et al., MQTTset, a New Dataset for Machine Learning Techniques on MQTT, Sensors 20(22) 2020"
+    raw_paths: [data/raw/iot_mqttset]
+    refetch: {type: kaggle, slug: cnrieiit/mqttset, cmd: "for f in Data/FINAL_CSV/mqttdataset_reduced.csv Data/FINAL_CSV/test30_reduced.csv Data/CSV/bruteforce.csv Data/CSV/flood.csv Data/CSV/malformed.csv Data/CSV/slowite.csv; do kaggle datasets download cnrieiit/mqttset -f $f -p data/raw/iot_mqttset --unzip; done"}
+
+  iot_diad:
+    model: M3
+    label_raw_column: "folder name (Benign / BruteForce) + file stem"
+    map: {Benign: normal, BruteForce: brute_force}
+    fine: {Benign: benign, BruteForce: dictionary_brute_force}
+    licence: "CIC (cite)"
+    citation: "M. Rabbani et al., CIC IoT-DIAD 2024, Canadian Institute for Cybersecurity, UNB (2024)"
+    raw_paths: [data/raw/iot_cic_diad2024]
+    refetch: {type: url, verified: false, url: "https://www.unb.ca/cic/datasets/iot-diad-2024.html", cmd: "download Benign/BenignTraffic3.pcap_Flow.csv and BruteForce/DictionaryBruteForce.pcap_Flow.csv (flow-based CSVs) from the CIC IoT-DIAD 2024 download portal into data/raw/iot_cic_diad2024/CIC-IoT-DIAD2024/<folder>/"}
+
+  cloud_beth:
+    model: M9
+    label_raw_column: "sus,evil"
+    map: {"sus=0,evil=0": normal, "sus=1,evil=0": normal, "sus=1,evil=1": malware_backdoor_c2, "sus=0,evil=1": malware_backdoor_c2}
+    licence: CC0 (Kaggle) / cite authors
+    citation: "K. Highnam et al., BETH Dataset: Real Cybersecurity Data for Anomaly Detection Research, ICML UDL workshop 2021"
+    raw_paths: [data/raw/cloud_beth]
+    refetch: {type: kaggle, slug: katehighnam/beth-dataset, cmd: "kaggle datasets download katehighnam/beth-dataset -p data/raw/cloud_beth --unzip"}
+
+  iomt_wustl_ehms:
+    model: M5
+    label_raw_column: Attack Category
+    map: {normal: normal, Spoofing: mitm_spoof, Data Alteration: tamper_fdi}
+    licence: "academic use; cite WUSTL"
+    citation: "A. A. Hady et al., Intrusion Detection System for Healthcare Systems Using Medical and Network Data: A Comparison Study, IEEE Access 8 (2020)"
+    raw_paths: [data/raw/sector_healthcare/wustl-ehms-2020_with_attacks_categories.csv]
+    refetch: {type: url, cmd: "curl -L -o data/raw/sector_healthcare/wustl-ehms-2020_with_attacks_categories.csv https://www.cse.wustl.edu/~jain/ehms/ftp/wustl-ehms-2020_with_attacks_categories.csv"}
+
+  iomt_ecu_ioht:
+    model: M5
+    label_raw_column: Type of attack
+    map: {No Attack: normal, Smurf Attack: dos_ddos, DoS Attack: dos_ddos, Nmap Port Scan: recon_scan, ARP Spoofing: mitm_spoof}
+    licence: CC BY-NC-ND 4.0 (Kaggle)
+    citation: "M. Ahmed et al., ECU-IoHT: A dataset for analyzing cyberattacks in Internet of Health Things, Ad Hoc Networks 122 (2021)"
+    raw_paths: [data/raw/sector_healthcare/ECU_IoHT.xlsx]
+    refetch: {type: kaggle, slug: kpraveenkumar566/ecu-ioht, cmd: "kaggle datasets download -d kpraveenkumar566/ecu-ioht -f ECU_IoHT.xlsx -p data/raw/sector_healthcare --unzip"}
+
+  can_ciciov:
+    model: M7
+    label_raw_column: specific_class
+    map: {BENIGN: normal, DoS: dos_ddos, RPM: tamper_fdi, GAS: tamper_fdi, SPEED: tamper_fdi, STEERING_WHEEL: tamper_fdi}
+    fine: {BENIGN: can_benign, DoS: can_dos, RPM: can_spoof_rpm, GAS: can_spoof_gas, SPEED: can_spoof_speed, STEERING_WHEEL: can_spoof_steering}
+    licence: "CIC (cite); Kaggle mirror"
+    citation: "E. C. P. Neto et al., CICIoV2024: Advancing realistic IDS approaches against DoS and spoofing attack in IoV CAN bus, Internet of Things 26 (2024)"
+    raw_paths: [data/raw/sector_transport/ciciov2024]
+    refetch: {type: kaggle, slug: pushpakattarde/ciciov2024decimalcsv, cmd: "kaggle datasets download -d pushpakattarde/ciciov2024decimalcsv -p data/raw/sector_transport/ciciov2024 --unzip", alt: "https://www.unb.ca/cic/datasets/iov-dataset-2024.html"}
+
+  ami_theft_sgcc:
+    model: M18
+    label_raw_column: FLAG
+    map: {"0": normal, "1": tamper_fdi}
+    licence: "research use (licence unclear; cite SGCC/Zheng et al.)"
+    citation: "Z. Zheng et al., Wide and Deep Convolutional Neural Networks for Electricity-Theft Detection to Secure Smart Grids, IEEE TII 14(4) 2018 (SGCC data)"
+    raw_paths: [data/raw/iot_ami_sgcc_theft]
+    refetch: {type: kaggle, slug: bensalem14/sgcc-dataset, cmd: "kaggle datasets download bensalem14/sgcc-dataset -p data/raw/iot_ami_sgcc_theft --unzip"}
+
+  # ------------------------------------------------------------------ non-cyber asset-health sets
+  transformer_rul:
+    model: M12
+    label_raw_column: "category (labels_fdd_*.csv); regression target rul_days = predicted (labels_rul_*.csv)"
+    classes: [normal, partial_discharge, low_energy_discharge, low_temp_overheating]
+    map: {"1": normal, "2": partial_discharge, "3": low_energy_discharge, "4": low_temp_overheating}
+    map_note: "VERIFIED 2026-10-31 against the Kaggle page: 1 normal mode; 2 partial discharge (local dielectric breakdown in gas-filled cavities); 3 low-energy discharge (sparking/arcing in poor contacts, core/tank/winding discharges, switching); 4 low-temperature overheating (< 300 C, cooling-channel oil-flow disruption). Source PTs are nuclear-plant transformers. rul_days is the RUL in sample POINTS as published (unit not calendar days); M12 reports it as relative RUL"
+    licence: CC0
+    citation: "Y. Katser, Power Transformers FDD and RUL dataset, Kaggle (2022)"
+    raw_paths: [data/raw/kaggle_transformer_rul]
+    refetch: {type: kaggle, slug: yuriykatser/power-transformers-fdd-and-rul, cmd: "kaggle datasets download yuriykatser/power-transformers-fdd-and-rul -p data/raw/kaggle_transformer_rul --unzip"}
+
+  transformer_hi:
+    model: M12
+    label_raw_column: "Health index (continuous, regression target)"
+    classes: [very_poor, poor, fair, good, very_good]
+    bands: {very_poor: [0, 30], poor: [30, 50], fair: [50, 70], good: [70, 85], very_good: [85, 101]}
+    licence: ODbL
+    citation: "Sample Power Transformers Health Condition Dataset (easonlai), Kaggle; after Arias Velásquez & Mejía Lara, Data in Brief 2020"
+    raw_paths: [data/raw/kaggle_transformer_hi]
+    refetch: {type: kaggle, slug: easonlai/sample-power-transformers-health-condition-dataset, cmd: "kaggle datasets download easonlai/sample-power-transformers-health-condition-dataset -p data/raw/kaggle_transformer_hi --unzip"}
+
+  line_fault:
+    model: M14
+    label_raw_column: "classData: G,C,B,A bits as 'GCBA=xxxx'; detect: Output (S)"
+    classes: [no_fault, fault, lg, ll, llg, lll, lllg]
+    map: {"GCBA=0000": no_fault, "GCBA=1001": lg, "GCBA=0110": ll, "GCBA=1011": llg, "GCBA=0111": lll, "GCBA=1111": lllg,
+          "S=0": no_fault, "S=1": fault}
+    licence: CC0
+    citation: "E. Sathya Prakash, Electrical Fault detection and classification, Kaggle (2021)"
+    raw_paths: [data/raw/kaggle_line_fault]
+    refetch: {type: kaggle, slug: esathyaprakash/electrical-fault-detection-and-classification, cmd: "kaggle datasets download esathyaprakash/electrical-fault-detection-and-classification -p data/raw/kaggle_line_fault --unzip"}
+
+  dt_failure:
+    model: M13
+    label_raw_column: "Burned transformers <year> (0/1)"
+    classes: [ok, failed]
+    map: {"0": ok, "1": failed}
+    licence: CC BY 4.0
+    citation: "D. A. Bravo M., C. Lozano et al., Dataset of Distribution Transformers at Cauca Department (Colombia), Mendeley Data v4, doi:10.17632/yzyj46xpmy.4"
+    raw_paths: [data/raw/dt_failure_mendeley]
+    refetch: {type: mendeley, id: yzyj46xpmy, cmd: ".venv/Scripts/python -I tools/data/fetch_mendeley.py yzyj46xpmy data/raw/dt_failure_mendeley"}

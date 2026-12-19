@@ -1,0 +1,21 @@
+# Z1 Zero-day: an attack family the model has never seen. Ransomware was withheld from all M36 training (registry
+# gate novelty.withheld_detection), so the classifier cannot name it; only the novelty detector (unknown pattern,
+# not in training) and behaviour rules can catch it. Replays real labelled ransomware rows (Edge-IIoTset, TON_IoT) on
+# live water RTUs and a city ICCC server. Ground truth: sim.truth.Z1.
+id: Z1
+title: "Zero-day: unseen ransomware family on water RTUs and a city ICCC"
+attacks: [A-ZERO-DAY]
+seed: 301
+time_scale: 1.0
+duration_s: 300
+story: An attack family absent from training hits water RTUs and the city command centre; the model cannot classify it, the novelty detector raises 'unknown pattern, not in training'; the analyst isolates, extracts IOCs and labels it so the model learns it.
+targets:
+  rtus: {select: {class: water_rtu, sldc_code: PB}, pick: 3}
+  iccc: {select: {class: iccc_server, sldc_code: MH}, pick: 1}
+steps:
+  - {id: rtu_ransom, at_s: 0, action: replay_flows, target: rtus, dataset: ml/iot_edge/edge_iiotset_ml, label: ransomware, count: 40, rate_per_s: 1, techniques: [T0809, T0828]}
+  - {id: iccc_ransom, at_s: 30, action: replay_flows, target: iccc, dataset: ml/iot_ton/ton_iot_network, label: ransomware, count: 30, rate_per_s: 1, techniques: [T0809]}
+expected_detections:
+  sentinel:
+    - {step: rtu_ransom, canonical_class: novel_attack, within_s: 120, min_priority: P3}
+    - {step: iccc_ransom, canonical_class: novel_attack, within_s: 120, min_priority: P3}

@@ -1,0 +1,26 @@
+# D6 Decoy tripwire. Recon near a state's RTUs, then real TCP touches on the decoy service
+# (loopback only): BusyBox-style Telnet 2323 with Mirai default credentials, a Modbus/TCP read on 5020, and an MQTT
+# CONNECT on the fake broker 1884 using a planted honeytoken (fake HES service credential).
+id: D6
+title: Decoy tripwire
+attacks: [A1, A15]
+seed: 606
+time_scale: 1.0
+duration_s: 300
+story: An attacker touches the decoy RTU; instant incident; neighbours' risk rises; segmentation drops region risk.
+targets:
+  neighbours: {select: {class: rtu, sldc_code: MH}, pick: 3}
+steps:
+  - {id: recon, at_s: 0, action: replay_flows, target: neighbours, dataset: ml/iot_wustl/wustl_iiot_2021, label: recon_scan, count: 15, rate_per_s: 1, techniques: [T0846]}
+  - {id: telnet_touch, at_s: 20, action: decoy_touch, decoy_area: MH, protocol: telnet, port: 2323, send: ["admin\r\n", "admin\r\n", "enable\r\n", "cat /proc/cpuinfo\r\n"], techniques: [T0812, T0886]}
+  - {id: modbus_touch, at_s: 40, action: decoy_touch, decoy_area: MH, protocol: modbus, port: 5020, send_hex: ["000100000006010300000010"], techniques: [T0861]}
+  - {id: mqtt_honeytoken, at_s: 60, action: decoy_touch, decoy_area: MH, protocol: mqtt, port: 1884, honeytoken: hes_service, techniques: [T0859]}
+expected_detections:
+  sentinel:
+    - {step: telnet_touch, canonical_class: decoy_touch, within_s: 5, min_priority: P1}
+    - {step: modbus_touch, canonical_class: decoy_touch, within_s: 5, min_priority: P1}
+    - {step: mqtt_honeytoken, canonical_class: decoy_touch, within_s: 5, min_priority: P1}
+  decoy:
+    - {step: telnet_touch, event: decoy.touch.telnet, within_s: 5}
+    - {step: modbus_touch, event: decoy.touch.modbus, within_s: 5}
+    - {step: mqtt_honeytoken, event: decoy.touch.honeytoken, within_s: 5}

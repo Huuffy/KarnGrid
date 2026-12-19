@@ -1,0 +1,24 @@
+[project]
+name = "karna"
+version = "0.1.0"
+description = "Project Karna: national grid and smart-city cyber-risk command centre"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.uv.workspace]
+members = ["libs/*", "services/*"]
+
+[tool.pytest.ini_options]
+addopts = "-q --import-mode=importlib"
+asyncio_mode = "auto"
+testpaths = ["libs", "services", "tools/tests"]
+markers = [
+  "infra: needs native infrastructure (brokers) running",
+  "lake: reads the real data lake in data/processed via store/karna.duckdb",
+  "integration: multi-service flows",
+]
+filterwarnings = ["ignore::DeprecationWarning:pyotp.*"]
+
+[tool.coverage.run]
+source = ["libs", "services"]
+omit = ["*/tests/*"]

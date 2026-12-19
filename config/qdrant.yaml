@@ -1,0 +1,20 @@
+# Project Karna vector store: Qdrant 1.20 Windows binary (collections for intel, techniques,
+# precautions, playbooks). Loopback only; telemetry off. Started by scripts\infra.ps1 with cwd = repo root.
+log_level: WARN
+
+storage:
+  storage_path: ./store/qdrant/storage
+  snapshots_path: ./store/qdrant/snapshots
+  on_disk_payload: true
+  performance:
+    max_search_threads: 2
+  optimizers:
+    default_segment_number: 2
+
+service:
+  host: 127.0.0.1
+  http_port: 6333
+  grpc_port: 6334
+  enable_cors: false
+
+telemetry_disabled: true

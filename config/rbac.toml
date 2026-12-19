@@ -1,0 +1,87 @@
+# Permission groups and permissions. Every route declares one permission via
+# karna_common.auth.require(); unknown permissions are denied. Scope (national / region / area) is separate
+# and enforced by the scoped repository layer.
+
+[permissions]
+"hierarchy:read" = "View the grid hierarchy and RAG rollup"
+"asset:read" = "View substations, lines, plants, essential sites and devices"
+"telemetry:read" = "View live and historical telemetry"
+"alert:read" = "View alerts"
+"alert:act" = "Acknowledge, review, assign, escalate and resolve alerts"
+"incident:read" = "View incidents"
+"incident:act" = "Run incident playbooks and add evidence"
+"incident:submit" = "Generate and submit the CERT-In report"
+"task:read" = "View maintenance tasks and the Gantt"
+"task:act" = "Create, assign and complete any task in scope"
+"task:act:own" = "Update and complete own assigned tasks"
+"risk:read" = "View risk scores, paths, forecasts and AI views"
+"risk:apply" = "Record an applied fix from the what-if engine"
+"diversion:approve" = "Approve a power-diversion plan"
+"cyber:read" = "View vulnerabilities, posture and supply chain"
+"device:quarantine" = "Quarantine or release a device; rotate device keys"
+"firmware:approve" = "Approve a firmware installation"
+"compliance:read" = "View compliance scores and evidence"
+"compliance:attest" = "Record a manual control attestation"
+"ledger:read" = "View ledger status and verify anchors"
+"ledger:anchor" = "Anchor hashes on the ledger (service-to-service and admins; never PII)"
+"audit:read" = "Read the audit log"
+"audit:export" = "Export the audit log"
+"user:manage" = "Create users and change roles or scopes"
+"key:rotate" = "Rotate signing keys"
+"scenario:run" = "Start, stop and reset demo scenarios"
+"attack:launch" = "Launch the attack console on the Cyber demo page (demo flag only; replays on the digital twin)"
+"crew:pii:read" = "See unmasked crew phone numbers (audited)"
+"code:scan" = "Run code and cloud scans"
+"code:fix-pr" = "Open a fix pull request on a branch"
+"cloud:scan" = "Run cloud posture scans"
+"news:read" = "Read the threat-news feed"
+"security:read" = "View the security centre (sessions, security events)"
+"profile:read" = "Read own profile and sessions; step up; get a WebSocket ticket"
+"connector:read" = "View data connectors and their runs"
+"connector:run" = "Trigger a data connector run"
+"cyberalert:read" = "View cyber alerts, attack stories, coverage and metrics (sentinel)"
+"cyberalert:act" = "Acknowledge, assign, give a verdict on and escalate cyber alerts"
+"cyberalert:admin" = "Change detection rules, suppressions and on-call rosters"
+"ioc:block" = "Block an indicator of compromise at the gateway or WAF"
+"device:isolate" = "Request and approve asset isolation L1-L4 (config/isolation.yaml)"
+"isolation:report" = "File the on-site report that releases an isolation (verified clean) or keeps it"
+"isolation:override" = "Administrators: release an isolation without a site report (written reason, audited)"
+
+[groups.admin]
+label = "Administrator"
+permissions = ["*"]
+
+[groups.act]
+label = "Operator / analyst"
+permissions = [
+  "profile:read", "hierarchy:read", "asset:read", "telemetry:read", "alert:read", "alert:act", "incident:read", "incident:act",
+  "incident:submit", "task:read", "task:act", "risk:read", "risk:apply", "diversion:approve", "cyber:read",
+  "compliance:read", "compliance:attest", "ledger:read", "crew:pii:read", "code:scan", "news:read", "connector:read",
+  "cyberalert:read", "cyberalert:act", "ioc:block", "device:isolate", "isolation:report", "attack:launch", "ledger:anchor",
+]
+
+[groups.field]
+label = "Field engineer"
+permissions = [
+  "profile:read", "hierarchy:read", "asset:read", "telemetry:read", "alert:read", "task:read", "task:act:own", "news:read",
+  "cyberalert:read", "isolation:report",
+]
+
+[groups.audit]
+label = "Auditor"
+permissions = [
+  "profile:read", "hierarchy:read", "asset:read", "alert:read", "incident:read", "task:read", "risk:read", "cyber:read",
+  "compliance:read", "ledger:read", "audit:read", "audit:export", "news:read", "security:read",
+  "cyberalert:read",
+]
+
+[step_up]
+# RFC 9470: these need a token with acr=urn:karna:step-up issued within max_age_s.
+max_age_s = 600
+# Demo (1 Nov 2026, user request): skip the "confirm it is you" prompt while demo accounts are on. Ignored when
+# KARNA_ENV is not dev (prod, test) or demo accounts are off; permissions and the audit log still apply to every action.
+demo_waive = true
+permissions = [
+  "user:manage", "key:rotate", "device:quarantine", "firmware:approve", "incident:submit", "audit:export",
+  "risk:apply", "diversion:approve", "code:fix-pr", "cyberalert:admin", "ioc:block", "device:isolate", "isolation:override",
+]

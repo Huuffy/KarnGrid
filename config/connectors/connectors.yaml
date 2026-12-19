@@ -1,0 +1,63 @@
+# Scheduled public-data connectors. Polite by design: one connector at a time, a fixed delay
+# between requests, an identifying User-Agent, files already fetched are skipped, and any 403/429/503 stops the
+# run (no retry around push-back). Times are IST. Parsers are the ones in tools/data/ (single source of truth).
+user_agent: "Karna-research/0.1 (+https://github.com/Huuffy)"
+delay_s: 3.0
+timeout_s: 120
+out_dir: data/interim/connectors     # parsed, DV-checked outputs; the lake rebuild (tools/data) promotes them
+
+connectors:
+  grid_india_psp:
+    kind: grid_india
+    enabled: true
+    file_type: DAILY_PSP_REPORT
+    ext: .xls
+    parser: parse_psp_timeseries
+    schedule: {every_h: 24, at_ist: "10:30"}     # PSP for day D is published on D+1 morning
+    lookback_days: 3
+    dv: {min_rows: 90, freq_min_hz: 49.0, freq_max_hz: 51.0, demand_min_mw: 50000}
+  grid_india_frequency:
+    kind: grid_india
+    enabled: true
+    file_type: DAILY_FREQUENCY_PROFILE
+    ext: .pdf
+    parser: extract_frequency_trace
+    schedule: {every_h: 24, at_ist: "11:00"}
+    lookback_days: 3
+    dv: {avg_min_hz: 49.8, avg_max_hz: 50.2}
+  grid_india_grid_events:
+    kind: grid_india
+    enabled: true
+    file_type: MONTHLY_GRID_DISTURBANCE
+    ext: .pdf
+    parser: parse_grid_disturbance
+    schedule: {every_h: 168, at_ist: "12:00"}    # monthly report; checked weekly
+    lookback_days: 45
+    dv: {min_rows: 1, min_ts_parsed_pct: 90}
+  certin_ciad:
+    kind: certin
+    enabled: true
+    parser: fetch_certin_advisories
+    schedule: {every_h: 24, at_ist: "09:00"}
+    max_new_per_run: 25
+    dv: {severities: [Low, Medium, High, Critical]}
+  cisa_kev:
+    kind: kev
+    enabled: true
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    schedule: {every_h: 24, at_ist: "08:00"}
+    dv: {}
+  first_epss:
+    kind: epss
+    enabled: true
+    url: https://epss.empiricalsecurity.com/epss_scores-current.csv.gz
+    schedule: {every_h: 24, at_ist: "08:30"}
+    dv: {min_rows: 1}
+  open_meteo:
+    kind: open_meteo
+    enabled: true
+    url: https://archive-api.open-meteo.com/v1/archive
+    parser: fetch_open_meteo
+    schedule: {every_h: 24, at_ist: "07:00"}
+    days_back: 2                                 # archive API lags ~2 days
+    dv: {temp_min_c: -30, temp_max_c: 55}

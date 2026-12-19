@@ -1,0 +1,23 @@
+# D8 Mirai on Indian edge devices -> grid-office pivot (A1 + A14). Egress from an NVR to a real
+# URLhaus-listed host on an Indian network (intel__urlhaus_in), botnet C2 (IoT-23), relay/proxy traffic and relayed
+# logins (X-IIoTID) against the SLDC jump host.
+id: D8
+title: Mirai on Indian edge devices, grid-office pivot
+attacks: [A1, A14]
+seed: 808
+time_scale: 1.0
+duration_s: 600
+story: URLhaus-matched egress from a DISCOM office NVR; relayed logins; next-hop prediction points at the SLDC jump host.
+targets:
+  nvr: {select: {class: cctv_nvr, sldc_code: MH}, pick: 1}
+  jump_host: {select: {class: jump_host, sldc_code: MH}, pick: 1}
+steps:
+  - {id: urlhaus_egress, at_s: 0, action: sec_event, target: nvr, kind: ioc_egress, count: 3, rate_per_s: 0.2, details_from: urlhaus_in, canonical_class: malware_backdoor_c2, techniques: [T0883, T0869]}
+  - {id: c2, at_s: 20, action: replay_flows, target: nvr, dataset: ml/iot_iot23/iot23_conn, label: botnet, count: 30, rate_per_s: 1, techniques: [T0869]}
+  - {id: relay_proxy, at_s: 60, action: replay_flows, target: nvr, dataset: ml/iot_xiiotid/x_iiotid, label: malware_backdoor_c2, count: 20, rate_per_s: 1, techniques: [T0884]}
+  - {id: relayed_logins, at_s: 120, action: replay_flows, target: jump_host, dataset: ml/iot_xiiotid/x_iiotid, label: brute_force, count: 30, rate_per_s: 1, techniques: [T0859, T0886]}
+expected_detections:
+  sentinel:
+    - {step: urlhaus_egress, canonical_class: malware_backdoor_c2, within_s: 60, min_priority: P2}
+    - {step: c2, canonical_class: botnet, within_s: 60, min_priority: P2}
+    - {step: relayed_logins, canonical_class: brute_force, within_s: 60, min_priority: P1}

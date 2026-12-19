@@ -1,0 +1,309 @@
+# Real attacks on the four target domains and the grid (shown on the Real attacks page).
+# Facts come only from the cited public sources (checked 1 Nov 2026); where sources disagree, the caveat says so.
+# Each attack maps to how Karna IDENTIFIES it (rules / models that fire on its techniques), PREVENTS it (the weakness
+# it used, with a live count of our own devices that share it) and MITIGATES it (response steps, isolation level,
+# CERT-In category), plus the real-data scenario that replays its technique on the digital twin.
+# exposure: register filters (domain / classes / flags) counted live from the asset register.
+# Live attack demo page: one card per system. scenario = the replay (config/scenarios), attack = the real attack above it
+# mirrors (its weaknesses, live exposure and mitigation fill the Prevent step).
+live_demo:
+  - {target: water, scenario: T2, attack: US-ALIQUIPPA-2023}
+  - {target: grid, scenario: D13, attack: UA-2015}
+  - {target: its, scenario: T1, attack: US-JEEP-2015}
+  - {target: ami, scenario: T3, attack: PR-AMI-2012}
+  - {target: muni, scenario: T4, attack: US-ATLANTA-2018}
+attacks:
+# Order: Indian incidents first (the platform is for Indian utilities), then the best-documented international cases.
+  - id: IN-SLDC-2022
+    title: "Intrusions at Indian State Load Despatch Centres"
+    target: grid
+    date: "Sep 2021 to early 2022 (reported Apr 2022)"
+    where: "At least 7 SLDCs in northern India, near Ladakh"
+    kind: attack
+    summary: "A China-linked group tracked as TAG-38 placed the ShadowPad backdoor on systems at state load despatch centres. It controlled them through hijacked internet-facing DVRs and IP cameras abroad, which made the traffic look like ordinary IoT traffic."
+    impact: "No outage reported; assessed as intelligence gathering or pre-positioning. The Power Ministry called them unsuccessful probing attempts."
+    steps:
+      - {stage: "Command and control", what: "Backdoor talks to compromised DVR / IP camera relays", technique: T0869}
+      - {stage: "Collection", what: "Information gathering on grid control systems", technique: T0811}
+    identify:
+      - {signal: "Regular beacons from a control-centre host to the same outside address", by: "SR-BEACON", kind: rule}
+      - {signal: "Traffic to a known-bad address (threat intel feeds)", by: "SR-IOC-EGRESS", kind: rule}
+      - {signal: "Touch on a decoy SLDC host that no legitimate user ever opens", by: "SR-DECOY", kind: rule}
+    prevent:
+      - {weakness: "Internet-exposed cameras and DVRs (the relay network was built from them)", control: "No internet exposure for CCTV; change default passwords", flag: exposed}
+      - {weakness: "Control-centre hosts that can reach the internet", control: "Egress filtering at the SLDC boundary", flag: vendor_remote}
+    exposure: {domain: grid, classes: [ems_scada, historian, jump_host, hmi], flags: [vendor_remote]}
+    mitigate:
+      - "Isolate the beaconing host at L1 (cut its access) while keeping SCADA operations on the standby console"
+      - "Block the relay addresses at the gateway; hunt for the same indicator across all SLDCs"
+      - "Report to CERT-In and CSIRT-Power; share indicators with ISAC-Power"
+    isolation_level: L1
+    certin_category: 1
+    replay: {scenario: D10, why: "Vendor-VPN breach with lateral spread inside the control network"}
+    sources:
+      - {name: "The Hacker News, Chinese hackers target Indian power grid (Apr 2022)", url: "https://thehackernews.com/2022/04/chinese-hacker-groups-continue-to.html"}
+      - {name: "ThePrint, report on grid intrusions near Ladakh", url: "https://theprint.in/world/suspected-chinese-hackers-collected-intelligence-from-countrys-grid-near-ladakh-says-report/906061"}
+    caveat: "Victim organisations were not named. Attribution is Recorded Future's; China denies involvement."
+
+  - id: IN-AIIMS-2022
+    title: "Ransomware on a national hospital's e-services"
+    target: muni
+    date: "23 Nov 2022"
+    where: "AIIMS New Delhi (NIC-run e-Hospital servers), India"
+    kind: attack
+    summary: "Ransomware hit the e-Hospital servers, corrupting the primary and first backup servers. Outpatient registration, appointments, billing and lab reports went manual for days."
+    impact: "Services run manually for about two weeks; CERT-In, Delhi Police and the Home Ministry investigated."
+    steps:
+      - {stage: "Impact", what: "Servers and backups encrypted", technique: T0826}
+    identify:
+      - {signal: "Ransomware behaviour on hosts", by: "M9 / M36", kind: model}
+      - {signal: "Unknown pattern not seen in training", by: "M36 novelty", kind: model}
+    prevent:
+      - {weakness: "Backups reachable from the same network", control: "Offline, tested backups", flag: has_cves}
+    exposure: {domain: muni, classes: [cloud_workload], flags: [has_cves]}
+    mitigate:
+      - "Isolate the affected servers at L2; move registration to manual and paper"
+      - "Report to CERT-In within 6 hours (category 5); restore from offline backups"
+    isolation_level: L2
+    certin_category: 5
+    replay: {scenario: Z1, why: "Ransomware replayed as a zero-day on a city command centre"}
+    sources:
+      - {name: "ThePrint, FIR registered after AIIMS Delhi services hit", url: "https://theprint.in/india/fir-registered-after-aiims-delhi-services-hit-due-to-suspected-ransomware-attack-on-server/1234205"}
+      - {name: "Business Today, AIIMS Delhi server down, ransomware suspected", url: "https://www.businesstoday.in/latest/story/aiims-delhis-server-down-since-morning-ransomware-attack-suspected-353964-2022-11-23"}
+    caveat: "A reported Rs 200 crore ransom demand was denied by Delhi Police; the demand is contested."
+
+  - id: IN-COWIN-2023
+    title: "Personal data from a national vaccination portal on a Telegram bot"
+    target: muni
+    date: "12 Jun 2023"
+    where: "CoWIN portal, India"
+    kind: attack
+    summary: "A Telegram bot returned registrants' names and identity-document numbers when given a phone number. The government said CoWIN was not directly breached and the data came from earlier stolen data; some researchers disagreed."
+    impact: "Bot taken down; the Health Ministry asked CERT-In to examine the matter."
+    steps:
+      - {stage: "Collection", what: "Personal data exposed through a lookup bot", technique: T0811}
+    identify:
+      - {signal: "Unusual bulk lookups against a portal", by: "M25 web request model", kind: model}
+      - {signal: "Phishing or data-leak URLs pointing at the portal", by: "M27 URL model / SR-IOC-EGRESS", kind: model}
+    prevent:
+      - {weakness: "Portal workloads with known flaws", control: "Rate limits and OTP checks on lookups; patch the portal stack", flag: has_cves}
+    exposure: {domain: muni, classes: [cloud_workload], flags: [has_cves]}
+    mitigate:
+      - "Report as a data leak (CERT-In category 12) and notify the Data Protection Board and affected people under the DPDP Act"
+      - "Block the bot's access path; rotate exposed API keys"
+    isolation_level: L1
+    certin_category: 12
+    replay: {scenario: T4, why: "Web attack and phishing URL replay on city portals"}
+    sources:
+      - {name: "ThePrint, IT Ministry on CoWIN Telegram bot", url: "https://theprint.in/tech/cowin-data-breach-it-ministry-says-bot-on-telegram-breached-parts-of-the-app-launches-probe/1623681"}
+      - {name: "MediaNama, CoWIN data leak via Telegram bot", url: "https://www.medianama.com/2023/06/223-cowin-data-leak-telegram-bot-reveals-personal-details/"}
+    caveat: "Disputed: the government says the portal was not breached and the data came from an earlier leak."
+  - id: UA-2015
+    title: "Ukraine power grid blackout"
+    target: grid
+    date: "23 Dec 2015"
+    where: "Three distribution companies, western Ukraine"
+    kind: attack
+    summary: "Attackers who had been inside the utilities' IT networks for months took over operators' SCADA workstations and opened breakers remotely, then wiped machines and bricked the serial-to-Ethernet converters so substations could not be controlled remotely."
+    impact: "Power cut to more than 225,000 customers for several hours; field crews restored power manually."
+    steps:
+      - {stage: "Initial access", what: "Spear-phishing with malicious Office documents (BlackEnergy 3)", technique: T0865}
+      - {stage: "Lateral movement", what: "Stolen credentials and VPN access into the control network", technique: T0859}
+      - {stage: "Impact", what: "Remote use of the HMI to open breakers at substations", technique: T0855}
+      - {stage: "Inhibit recovery", what: "KillDisk wiped hosts; serial-to-Ethernet converter firmware overwritten", technique: T0857}
+    identify:
+      - {signal: "Control command from a host that is not the SCADA master", by: "SR-IEC104-UNAUTH-CMD", kind: rule}
+      - {signal: "Firmware on a device does not match the ledger record", by: "SR-FW-MISMATCH", kind: rule}
+      - {signal: "Breaker trip with a security event on the same device within minutes (cyber, not weather)", by: "CP-1 correlation", kind: correlation}
+      - {signal: "Trip pattern the 8,321-event memory has not seen for this element", by: "M34 grid event memory", kind: model}
+    prevent:
+      - {weakness: "Remote access into the control network with reusable passwords", control: "Vendor and remote access only through jump hosts with MFA", flag: vendor_remote}
+      - {weakness: "Devices whose firmware can be replaced unsigned", control: "Signed firmware and ledger-checked hashes", flag: unsigned_fw}
+    exposure: {domain: grid, classes: [hmi, jump_host, vendor_vpn, rtu], flags: [vendor_remote]}
+    mitigate:
+      - "Isolate the compromised HMI or jump host at L2 (network); keep substations on local control"
+      - "Dispatch crews to the affected substations for manual operation (L4 where a device must be disconnected)"
+      - "Preserve evidence, rotate all control-network credentials, restore converters from known-good firmware"
+    isolation_level: L2
+    certin_category: 9
+    replay: {scenario: D2, why: "RTU takeover, breaker trips and cascade on real substations"}
+    sources:
+      - {name: "MITRE ATT&CK for ICS: 2015 Ukraine Electric Power Attack (C0028)", url: "https://attack.mitre.org/campaigns/C0028/"}
+      - {name: "The Register, DHS confirms BlackEnergy (2016)", url: "https://www.theregister.com/2016/03/04/ukraine_blackenergy_confirmation/"}
+    caveat: "Customer counts differ by source (about 225,000 to 230,000). The exact role of BlackEnergy is debated; MITRE attributes the campaign to Sandworm."
+
+  - id: PR-AMI-2012
+    title: "Smart meter tampering at a Puerto Rico utility"
+    target: ami
+    date: "From 2009 (FBI bulletin made public Apr 2012)"
+    where: "Puerto Rico, United States"
+    kind: attack
+    summary: "Insiders and former meter-maker employees reprogrammed smart meters through the optical port with a cheap converter and a laptop, so meters recorded far less energy than was used. They were paid to do it and trained others."
+    impact: "The FBI estimated losses of up to about $400 million a year; altered meters cut bills by 50 to 75 percent; a spot check found about 10 percent of meters altered."
+    steps:
+      - {stage: "Initial access", what: "Physical access to the meter's optical port"}
+      - {stage: "Impact", what: "Meter configuration changed to under-record consumption", technique: T0836}
+    identify:
+      - {signal: "Meter readings that do not add up to what the distribution transformer supplied (energy balance)", by: "M18 theft model / SGCC theft patterns", kind: model}
+      - {signal: "Bursts of disconnect or configuration commands to meters", by: "SR-DLMS-DISCONNECT-BURST", kind: rule}
+      - {signal: "Tampered readings with an LT-voltage anomaly on the same feeder", by: "CP-1 correlation", kind: correlation}
+    prevent:
+      - {weakness: "Meters still on default credentials", control: "Per-meter keys (DLMS high-level security)", flag: default_creds}
+      - {weakness: "Meter firmware that is not signed", control: "Signed firmware and tamper events reported to the head-end", flag: unsigned_fw}
+    exposure: {domain: ami, classes: [dt_meter, feeder_meter_agg, ami_hes], flags: [default_creds]}
+    mitigate:
+      - "Flag the feeder and its meters; send a field crew to inspect seals and optical ports (L4 for meters found altered)"
+      - "Re-key the affected meters from the head-end and correct the billing"
+    isolation_level: L4
+    certin_category: 13
+    replay: {scenario: T3, why: "Real SGCC theft patterns replayed on live feeders, with a head-end compromise"}
+    sources:
+      - {name: "KrebsOnSecurity, FBI: Smart Meter Hacks Likely to Spread (Apr 2012)", url: "https://krebsonsecurity.com/2012/04/fbi-smart-meter-hacks-likely-to-spread/"}
+    caveat: "The $400 million figure is an FBI estimate, not a confirmed loss. The utility was not named in the bulletin."
+
+  - id: US-ALIQUIPPA-2023
+    title: "Water booster station PLC taken over"
+    target: water
+    date: "25 Nov 2023"
+    where: "Municipal Water Authority of Aliquippa, Pennsylvania, United States"
+    kind: attack
+    summary: "An IRGC-linked group calling itself CyberAv3ngers logged into an internet-facing Unitronics PLC/HMI at a booster station using the default password and default port, and defaced its screen. Similar PLCs at other water utilities were hit in the same campaign."
+    impact: "The authority lost remote control of the booster station and ran it manually; it said drinking water was not at risk."
+    steps:
+      - {stage: "Initial access", what: "Internet-exposed PLC reached on its default port", technique: T0883}
+      - {stage: "Initial access", what: "Logged in with the default password", technique: T0812}
+      - {stage: "Impact", what: "HMI defaced; operators lost remote view and control", technique: T0829}
+    identify:
+      - {signal: "Login with factory-default credentials", by: "SR-DEFAULT-CREDS", kind: rule}
+      - {signal: "Write to a PLC from an unexpected host", by: "SR-MODBUS-WRITE", kind: rule}
+      - {signal: "Valves no longer follow their commands", by: "SR-WATER-VALVE rules (HAI process data)", kind: rule}
+    prevent:
+      - {weakness: "PLCs reachable from the internet", control: "Disconnect PLCs from the internet; remote access only through a VPN with MFA", flag: exposed}
+      - {weakness: "Default PLC passwords", control: "Change default passwords on every PLC", flag: default_creds}
+    exposure: {domain: water, classes: [water_plc, water_rtu], flags: [exposed]}
+    mitigate:
+      - "Isolate the PLC at L3 (block commands, keep monitoring) so pumps hold their last safe setpoints"
+      - "Send the crew to run the station manually and restore the PLC program from a known-good backup"
+      - "Change the password, close the internet exposure, then file the site report to release"
+    isolation_level: L3
+    certin_category: 9
+    replay: {scenario: T2, why: "Real HAI 23.05 setpoint-tampering data replayed on live water PLCs"}
+    sources:
+      - {name: "SecurityWeek, ICS at multiple US water facilities targeted", url: "https://www.securityweek.com/ics-at-multiple-us-water-facilities-targeted-by-hackers-affiliated-with-iranian-government/"}
+      - {name: "WaterISAC advisory on the Aliquippa incident", url: "https://www.waterisac.org/tlpclear-water-utility-control-system-cyber-incident-advisory-icsscada-incident-municipal"}
+    caveat: "Joint advisory AA23-335A (CISA, FBI, NSA, EPA, INCD) covers the wider campaign."
+
+  - id: US-SFMTA-2016
+    title: "Ransomware on San Francisco's transit system"
+    target: its
+    date: "25 Nov 2016"
+    where: "San Francisco Municipal Transportation Agency (Muni), United States"
+    kind: attack
+    summary: "Ransomware (reported as an HDDCryptor / Mamba variant) encrypted thousands of the agency's computers, including systems behind the ticket machines. The agency shut the machines and opened the fare gates."
+    impact: "Free rides over a holiday weekend; ticketing restored in about two days. A ransom of about $73,000 was demanded and not paid."
+    steps:
+      - {stage: "Execution", what: "Disk-encrypting ransomware spread across the agency's Windows machines", technique: T0863}
+      - {stage: "Impact", what: "Ticketing and back-office systems unavailable", technique: T0826}
+    identify:
+      - {signal: "Ransomware or malware behaviour on hosts (BETH-trained host model)", by: "M9 cloud host anomaly / M36", kind: model}
+      - {signal: "Unknown pattern not seen in training", by: "M36 novelty", kind: model}
+      - {signal: "Traffic to known-bad addresses", by: "SR-IOC-EGRESS", kind: rule}
+    prevent:
+      - {weakness: "Unpatched systems with known-exploited vulnerabilities", control: "Patch known-exploited CVEs first", flag: kev}
+      - {weakness: "Flat network between IT and transit control", control: "Segment transit control from office IT"}
+    exposure: {domain: its, classes: [transport_scada, iccc_server], flags: [has_cves]}
+    mitigate:
+      - "Isolate infected hosts at L2; run transit on fixed-time plans and manual fare collection"
+      - "Restore from offline backups; do not pay"
+    isolation_level: L2
+    certin_category: 5
+    replay: {scenario: Z1, why: "Ransomware rows (Edge-IIoTset, TON_IoT) replayed on a city command centre"}
+    sources:
+      - {name: "SecurityWeek, Ransomware attack disrupts San Francisco rail system", url: "https://www.securityweek.com/ransomware-attack-disrupts-san-francisco-rail-system/"}
+      - {name: "GovTech, San Francisco transit agency recovers", url: "https://www.govtech.com/security/San-Francisco-Transit-Agency-Recovers-From-Ransomware-Attack.html"}
+    caveat: "The machine count (2,112) and ransom amount come from the attacker's claims and press reports."
+
+  - id: US-DCCCTV-2017
+    title: "Police CCTV recorders held by ransomware"
+    target: its
+    date: "12 to 15 Jan 2017"
+    where: "Metropolitan Police Department, Washington DC, United States"
+    kind: attack
+    summary: "Ransomware infected 123 of the police department's 187 network video recorders days before a presidential inauguration. Cameras stopped recording until the recorders were wiped and rebooted."
+    impact: "Public CCTV footage not recorded for about three days; no ransom paid. Two Romanian nationals were later charged."
+    steps:
+      - {stage: "Initial access", what: "Recorders reachable from the internet", technique: T0883}
+      - {stage: "Impact", what: "Recorders encrypted; no video recorded", technique: T0826}
+    identify:
+      - {signal: "Botnet or malware traffic from a camera recorder", by: "M3 IoT network IDS (N-BaIoT, IoT-23)", kind: model}
+      - {signal: "Recorder stops reporting", by: "STALE failure rule", kind: rule}
+    prevent:
+      - {weakness: "CCTV recorders on the internet", control: "Keep recorders off the internet", flag: exposed}
+      - {weakness: "Default passwords on recorders", control: "Change default credentials", flag: default_creds}
+    exposure: {domain: its, classes: [cctv_nvr], flags: [exposed]}
+    mitigate:
+      - "Isolate the recorders at L2; wipe and re-image; keep recordings local until clean"
+    isolation_level: L2
+    certin_category: 13
+    replay: {scenario: D1, why: "Botnet sweep on smart-city cameras and streetlights with real IoT attack data"}
+    sources:
+      - {name: "Dark Reading, Ransomware attack on CCTV cameras in Washington DC", url: "https://darkreading.com/cyber-risk/ransomware-attack-on-cctv-cameras-in-washington-dc-ahead-of-trump-inauguration"}
+      - {name: "The Hacker News, police camera hacking (Dec 2017)", url: "https://thehackernews.com/2017/12/police-camera-hacking.html"}
+    caveat: "One report gives 127 of 183 recorders; most give 123 of 187."
+
+  - id: US-JEEP-2015
+    title: "Car taken over remotely through its infotainment unit"
+    target: its
+    date: "July 2015"
+    where: "St. Louis highway demonstration, United States"
+    kind: research_demonstration
+    summary: "Security researchers Charlie Miller and Chris Valasek took control of a Jeep Cherokee from 10 miles away through a flaw in the Uconnect head unit and the cellular network: wipers, radio, accelerator, and brakes at low speed. It was a planned demonstration, not a crime."
+    impact: "Fiat Chrysler recalled 1.4 million vehicles for a software update; the carrier blocked the remote access path."
+    steps:
+      - {stage: "Initial access", what: "Remote exploit of the connected head unit", technique: T0866}
+      - {stage: "Impact", what: "Commands sent to driving systems on the vehicle network", technique: T0855}
+    identify:
+      - {signal: "Frames with arbitration IDs outside the vehicle's allowlist", by: "SR-CAN-UNKNOWN-ID", kind: rule}
+      - {signal: "CAN bus flooded with the highest-priority ID", by: "SR-CAN-DOS", kind: rule}
+      - {signal: "Spoofed gear / engine-speed frames (legitimate IDs, false values)", by: "M7 CAN IDS (Car-Hacking dataset)", kind: model}
+    prevent:
+      - {weakness: "Connected units that can reach driving systems", control: "Gateway between infotainment and control networks", flag: vendor_remote}
+    exposure: {domain: its, classes: [transport_scada], flags: [vendor_remote]}
+    mitigate:
+      - "Isolate the vehicle controller at L3 (block commands, keep monitoring); pull the vehicle from service"
+      - "Push the vendor fix; verify the gateway rules"
+    isolation_level: L3
+    certin_category: 13
+    replay: {scenario: T1, why: "Real Car-Hacking CAN frames (DoS, fuzzing, spoofing) on Delhi transit controllers"}
+    sources:
+      - {name: "SecurityWeek, Fiat Chrysler recalls 1.4 million cars following Jeep hack", url: "https://www.securityweek.com/fiat-chrysler-recalls-14-million-cars-following-jeep-hack/"}
+    caveat: "Research demonstration done with the reporter's consent. Public reports do not detail the internal vehicle network path."
+
+  - id: US-ATLANTA-2018
+    title: "Ransomware takes down a city's online services"
+    target: muni
+    date: "22 Mar 2018"
+    where: "City of Atlanta, United States"
+    kind: attack
+    summary: "SamSam ransomware encrypted city systems. Residents could not pay bills online; online water-bill and court payments stayed down for months."
+    impact: "About $2.7 million in emergency contracts; later estimates up to $17 million. The about $51,000 ransom was not paid."
+    steps:
+      - {stage: "Initial access", what: "Exploited exposed, unpatched servers and weak remote access", technique: T0819}
+      - {stage: "Impact", what: "City portals and back-office systems encrypted", technique: T0826}
+    identify:
+      - {signal: "Injection or exploit patterns against portal servers", by: "SR-WEB-INJECT-URL / SR-WEB-INJECT-BODY", kind: rule}
+      - {signal: "Malware and ransomware behaviour on cloud hosts", by: "M9 / M36", kind: model}
+    prevent:
+      - {weakness: "Internet-facing servers with known-exploited CVEs", control: "Patch known-exploited CVEs first; close remote desktop to the internet", flag: kev}
+    exposure: {domain: muni, classes: [cloud_workload], flags: [exposed]}
+    mitigate:
+      - "Isolate infected workloads at L2 and fail over to the standby portal"
+      - "Restore from offline backups; notify citizens if personal data was touched (DPDP)"
+    isolation_level: L2
+    certin_category: 10
+    replay: {scenario: T4, why: "Real CSIC 2010 / CIC-IDS2017 web attacks and CIC-DDoS2019 floods on city portals"}
+    sources:
+      - {name: "Dark Reading, Atlanta's ransomware attack cost around $2.6M", url: "https://www.darkreading.com/application-security/atlanta-s-ransomware-attack-cost-around-2-6m-report"}
+      - {name: "Engadget, Atlanta may spend another $9.5 million", url: "https://www.engadget.com/2018/06/06/atlanta-ransomware-attack-struck-mission-critical-services/"}
+    caveat: "Cost totals differ because they cover different periods and cost types."
+

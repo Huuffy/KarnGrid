@@ -1,0 +1,26 @@
+# D11 Stealthy drift (Stuxnet-style, 15 A10). A compromised controller pushes a transformer slowly out of its
+# envelope (top-oil and winding temperatures creep up while load is flat; every reading stays inside its band) and the
+# protecting relay's readings are replayed from a recorded 60 s window. At 5 min the relay trips the transformer
+# unless the foothold has been isolated (quarantined in ingest by an operator with step-up).
+id: D11
+title: Stealthy drift
+attacks: [A4]
+seed: 1111
+time_scale: 1.0
+duration_s: 420
+targets:
+  transformer: {select: {class: transformer_monitor, sldc_code: TN, site_has_class: ied}, pick: 1}
+  relay: {same_site_as: transformer, select: {class: ied}, pick: 1}
+  foothold: {same_site_as: transformer, select: {class: transformer_monitor}, pick: 1}
+steps:
+  - {id: relay_replay, at_s: 0, action: effect, target: relay, kind: replay, metrics: {current_a: 1, load_pct: 1, kv: 1}, lead_s: 60, window_s: 60, canonical_class: tamper_fdi, techniques: [T0856, T0832]}
+  - {id: thermal_drift, at_s: 60, action: effect, target: transformer, kind: drift, metrics: {oil_temp_c: 0.05, winding_temp_c: 0.07}, cap: {oil_temp_c: 15, winding_temp_c: 21}, canonical_class: tamper_fdi, techniques: [T0836, T0831]}
+  - {id: failure, at_s: 360, action: fail_unless_isolated, target: relay, unless_isolated: foothold, metrics: {breaker_open: 1, current_a: 0, load_pct: 0}, techniques: [T0826]}
+expected_detections:
+  m30:
+    - {step: relay_replay, event: stealthy_flag, within_s: 90}
+    - {step: thermal_drift, event: stealthy_flag, within_s: 180}
+  m10:
+    - {step: thermal_drift, event: none, within_s: 300}
+  sentinel:
+    - {step: thermal_drift, canonical_class: tamper_fdi, within_s: 300, min_priority: P1}
